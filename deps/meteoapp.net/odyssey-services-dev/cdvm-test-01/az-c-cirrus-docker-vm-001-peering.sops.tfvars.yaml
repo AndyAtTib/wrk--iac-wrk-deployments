@@ -1,7 +1,8 @@
-peering_config: null
+peering_config:
+    remote_vnet_id: ENC[AES256_GCM,data:4TmYFXU+vsCM/Fpob3eP8F/tlvLrluFSp7MT3MRO0j13So5y90Yk+xkyeGGnRF280qS9buy0rWOE35OhAKkrkn8h7VX4vE7Juu5s+GVni7ey1xmdEe386hNSg69HC2RjLm4g4Cgw/aSB0ZLhhQrB6MonCkEgts6d/CGGU+W74c2TJvWzLC7Ys318uPM5UwBcaGKpY/wyfbyQME6NepknRd4Jf+T9TqpRlX0=,iv:dfaz0YNdAq3Z/TOYxirz7iKMn5jF0qzV6f6qa6JquUk=,tag:PsHfbODjiCRFwBiwSbDx1w==,type:str]
 sops:
-    lastmodified: "2026-08-11T20:36:53Z"
-    mac: ENC[AES256_GCM,data:dCJVdaHZXa28ImJHghQ+0FfzrgcJ2/cjrpVD0lyV9dtSvwpTxTR5LgbYRsvDW7GcczzHjCRSJ60weghEETIRw9SWPg25OCssXNI5OEGOpRP5ews3c7h93SZfI21sIIZfGDvh76mQuZlnVCNiqFccJLMAyhIeJfJHN0pKU0zyfSY=,iv:LpkGV1THtRAsY/3A3hFquX8O1O2BTMAoPgJLI0sWxnQ=,tag:AsPj5OUG7IOvOZg9l2nKjA==,type:str]
+    lastmodified: "2026-08-22T14:44:14Z"
+    mac: ENC[AES256_GCM,data:GX8KAZTM/kweONHx1dNK1rCYsYYMYbMK9F7Hzix4KLLjhmKjeO27UPnLu6JT08DV1D+GmakiLRn43++W93B5BJ4umGS9cLpzhTR23Pkzebq2na3jftvY8ZGT85DxdHp8jziFFTDd6Nch/JXunkoSU4jXXPw/AWk5Gwze10DHI7M=,iv:7SzMErTQQ6Re09nkrF2VSOUx2vZliw84nnsvnwdZ7rg=,tag:6OX9+qjSgwoEAk8S/tTlbQ==,type:str]
     pgp:
         - created_at: "2026-05-14T23:05:20Z"
           enc: |-
