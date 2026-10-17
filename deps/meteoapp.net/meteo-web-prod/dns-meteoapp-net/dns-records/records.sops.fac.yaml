@@ -140,12 +140,13 @@ records:
     - zone_def: ENC[AES256_GCM,data:iTyAJ1vV4d+fzyTVhDD7eFj2i8mOam/EFHuE+OZ0zkQvzBy6+9F3sO/XQZyjJ/nI97CPVrU8,iv:sHGUdv5YKoaboxUVI4lhDL6mOShPwpv6tcvHyVkBGo0=,tag:e4z33G7CAI/DgS/XnlytMQ==,type:str]
     - zone_def: ENC[AES256_GCM,data:Ao9Eo1fZVsRvuFGmGzQ90Qs7ILUeGgYU3jya1/QgACArJPnryfHPeiBsqiX8YF/9J0S6fdY=,iv:xl0stKXjhna0al6I4H/9pWHrR6oVhzaMM0wi1scFraM=,tag:OSLyPQpp74H1IfhF1AfpSQ==,type:str]
     - zone_def: ENC[AES256_GCM,data:e0AQbe5cbeO2jDwGLj1A+rSiLUm+fIR+/of6+UJuljWdizVNtnpedfx7jx3eRUJrlZI66/I=,iv:bFGVDBSuaUIWTs/sSlus4D5Ud05V7YTSuJQvX7aSW0c=,tag:H/4lNUHTBgVtN1HjRA/Qkg==,type:str]
+    - zone_def: ENC[AES256_GCM,data:DVqboiVHqIQVXpI6y2NWgl6l6uRJNx4l87yowvxRmHWqnx32vhqR2lblCZf/2UxsnQDBc0YbieFu5UQJTYQsRU/z22trpXEkA9F63UBQz/QAMda0mGTsHDppmkTwTV5v5Hr7,iv:N7eoB6nnJ0fm0cp8Cvkwn5m388SKgfhMsy/hw+C99L8=,tag:Ve2YPM4kQU9vVixlsZRKFw==,type:str]
     - ENC[AES256_GCM,data:lusuEgpl8fDPnJs=,iv:Byz1OAIGKERWlQc4ko6+CJ6botdh0NmtUhHn0e9IZck=,tag:edUG+jOOH/EOCcpDe2FPQA==,type:comment]
     - zone_def: ENC[AES256_GCM,data:PlEL3LTaBTSTjOFHokjg4t9BOe8QAIDDQBk=,iv:PyuGA//YoXTWKexbU6pgAAKyyLHj0y14sVmhTujWCUY=,tag:Z0xFQ+deZqJSWku0TYHvSA==,type:str]
     - zone_def: ENC[AES256_GCM,data:95Zh110NNGrEVrlfUzocS/+jJMf+KoEYERTKnns9+pHTmd8YSg==,iv:Mb9JBNJkcznJ33YVv2dQLv745F6l5V44uHPGupaIh9M=,tag:kddfb0OqJ+mAp9h3LBHVlQ==,type:str]
 sops:
-    lastmodified: "2026-12-17T17:35:18Z"
-    mac: ENC[AES256_GCM,data:EVjdeLFDURHPu7nk5+7aW5oyoxGv33zRAe19UHbElBN6cHjGLELSAqFYjy+8gGVmGYtiXU+uFR7oaY/Cha9clSYrWrp6N1jcyS0R9TwZJgQU1yLFILNnD9wwKcQHtleSFdaeBzR56NDyo/3i7oTG2Jv+37cntmWf2vkvzRnh5Zc=,iv:WpXMUr7GKzGiCQa6nKQdAJCaJxHjPhLRxJr5KSoCSdk=,tag:di7NxehjKyBup/K8iCZiuQ==,type:str]
+    lastmodified: "2026-12-22T18:47:23Z"
+    mac: ENC[AES256_GCM,data:pTAID0OSgnepqXB6SS2KDJIy71NlXMIyGfMNVbFFdRolDbgcqkIuMYuBTc/h7s6nGH4NotpekxubG8QGphg2JgzmTx7qFZelnD2350wCWMD0OhTlAWudEiMgavwh1tss49wF2Mf6/LuQqbcsmfhOM41Z/Sq/4QfFffQPtAFbq1s=,iv:XETi13oZevFEUE3wWyUsgMokPN/d0oAIUoz90dgh110=,tag:HJKQfmACzXCDkUDO6Q6FJg==,type:str]
     pgp:
         - created_at: "2026-05-14T22:08:04Z"
           enc: |-
