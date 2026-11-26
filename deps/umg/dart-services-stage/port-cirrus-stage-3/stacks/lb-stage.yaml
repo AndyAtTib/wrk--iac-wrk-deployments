@@ -1,0 +1,46 @@
+version: '3.5'
+
+services:
+  traefik:
+    image: "{{IMAGE_TRAEFIK}}"
+    command: --docker=true
+      --docker.swarmmode=true
+      --docker.watch=true
+      --docker.exposedbydefault=true
+      --docker.domain=traefik
+      --defaultentrypoints='http,https,ws,wss'
+      --entrypoints='Name:http Address::80 Redirect.EntryPoint:https'
+      --entrypoints='Name:https Address::443 TLS'
+      --api=true
+      --acme=true
+      --acme.storage=/data/acme.json
+      --acme.entryPoint=https
+      --acme.httpChallenge.entryPoint=http
+      --acme.email={{ACME_EMAIL}}
+      --acme.onhostrule=true
+      --acme.acmelogging=true
+      --accessLog
+    ports:
+      - "80:80"
+      - "443:443"
+    networks:
+      - web
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - traefik_acme2:/data
+    deploy:
+      labels:
+        - traefik.enable=true
+        - traefik.frontend.rule=Host:{{HOSTNAME_CIRRUS_LB_SWARM}}
+        - traefik.port=8080
+        - traefik.frontend.entryPoints=http,https
+        - traefik.frontend.auth.basic.users={{TRAEFIK_USER}}:{{TRAEFIK_PASSWORD}}
+        - traefik.docker.network=web
+
+volumes:
+  traefik_acme:
+  traefik_acme2:
+
+networks:
+  web:
+    external: true
