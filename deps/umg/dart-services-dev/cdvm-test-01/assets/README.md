@@ -4,9 +4,10 @@ First-boot bootstrap for cdvm-test-01. Rendered by Terraform as a template (c-ci
 cloud_init_file - see "VM init files" in that config's README):
 - `${ST_NAME}`, `${ST_CON_NAME}`, `${SUB_ID}` and `${RG_NAME}` are the init-files storage account's
   name, container, subscription and resource group;
-- `${compose_file}`, `${acme_gts_staging}`, `${acme_gts}`, `${acme_le_staging}` and `${acme_le}` are the
-  uploaded paths of the layout file's vm_init_files entries with those keys. The layout file
-  must define exactly these keys: one referenced here but missing there fails the plan;
+- `${compose_file}`, `${acme_gts_staging}`, `${acme_gts}`, `${acme_le_staging}`, `${acme_le}` and
+  `${ansible_site}` are the uploaded paths of the layout file's vm_init_files entries with those
+  keys. The layout file must define exactly these keys: one referenced here but missing there
+  fails the plan;
 - a literal `$${` or `%%{` must be written `$$${` / `%%%{`. Plain `$var` shell variables need
   nothing (the script below only uses that form) and Jinja's `{{ }}` passes through untouched.
 
@@ -19,7 +20,8 @@ community.docker.nsenter connection executes every task inside the host's namesp
 host's python (Ubuntu 26.04's 3.14 is within ansible-core 2.21's target range), filesystem,
 network and systemd - exactly as a locally installed Ansible would.
 - ansible-pull was not used: it needs a git remote reachable from the VM, whereas the
-storage account is already the file channel and the playbook is small enough to ship in custom_data.
+storage account is already the file channel, and the playbook travels through it as the
+`ansible_site` init file.
 
 The playbook downloads the init files, as the VM's managed identity, straight to their final
 paths: each vm_init_files entry gives the blob, its `dest` and its `mode` (owner root; missing
@@ -39,19 +41,30 @@ ufw is deliberately NOT configured: Docker publishes container ports through ipt
 table ahead of the filter chain, so a ufw rule would not gate them; the subnet NSG is the gate.
 
 Re-run after boot with `sudo /opt/cirrus/bin/run-ansible.sh` (extra arguments go to ansible-playbook,
-e.g. -v); the image is reused, `docker rmi cirrus-ansible:local` forces a rebuild. Output goes
-to `/var/log/cloud-init-output.log` at first boot.
+e.g. -v); the image is reused, `docker rmi cirrus-ansible:local` forces a rebuild. Each run
+downloads the playbook again, so a site.yml changed and uploaded by an apply takes effect on the
+next run without rebuilding the VM. The list of init files and their destinations is in
+custom_data (the vars file), so adding one still needs a new VM. Output goes to
+`/var/log/cloud-init-output.log` at first boot.
 
 ## site.yml
 
-site.yml is hosted as a public gitlab snippet in order to reduce the size of the cloud-init file. We use
-the terraform template to create the vars file for that script. The script is dupliated in the `ansible/site.yml`
-file, and verified using `shasum -c site.yml.256`, where the checksum file is hardcoded into the cloud-init
-file. The checksum is generated using:
+The playbook is kept out of custom_data to save space: `ansible/site.yml` in this folder ships as
+the `ansible_site` init file, uploaded verbatim to the locked-down init-files storage account like
+the other init files. The layout file therefore needs this vm_init_files entry:
 
-```bash
-pushd $(dirname $fn); bn=$(basename $fn); echo "$(shasum -a 256 $bn)" > $bn.sha256; sha256sum -c $bn.sha256; popd
+```yaml
+  - key: ansible_site
+    path: <layout>/assets/ansible/site.yml
 ```
+
+It uploads as `assets/ansible/site.yml`, which is what `${ansible_site}` renders to. The entry is
+not in the vars file's `vm_init_files`: run-ansible.sh downloads the playbook before Ansible
+runs, and the playbook downloads everything else.
+
+The storage account replaces the earlier public snippet and its hash pin: only the uploaders and
+the VM's identity can reach the blob, so there is nothing to verify, and a changed playbook
+replaces its blob on the next apply instead of changing custom_data.
 
 ## Files written
 
@@ -77,7 +90,7 @@ The only Terraform-rendered Ansible file: the init-files storage account and, ke
 the layout file's vm_init_files, each file's uploaded path within the container (`blob`), its
 destination on the VM (`dest`) and its mode (`mode`).
 
-`path: /opt/cirrus-ansible/site.yml`
+`/opt/cirrus-ansible/site.yml` (not written by cloud-init: run-ansible.sh downloads it)
 
 First-boot configuration of the VM. Every task runs on the host (see inventory.yml).
 
@@ -98,14 +111,26 @@ First-boot configuration of the VM. Every task runs on the host (see inventory.y
 
 `path: /opt/cirrus/bin/run-ansible.sh`
 
-Before anything else it downloads the playbook from the GitLab snippet
-(https://gitlab.com/-/snippets/6071269/raw/main/site.yml) over the placeholder site.yml, with
-retries, then checks it with `sha256sum -c site.yml.sha256` in /opt/cirrus-ansible. A failed
-download or a hash mismatch stops the script with an error before the image is built: on a
-mismatch the downloaded file is deleted so it cannot be run by hand later. Changing the
-playbook therefore means updating the snippet and the hash in site.yml.sha256 together.
+Before anything else it downloads the playbook, the `ansible_site` blob, to
+/opt/cirrus-ansible/site.yml as the VM's managed identity, the same way the playbook downloads
+the other init files: a storage token from IMDS (`curl`, read with `jq`), then a Blob REST GET
+with the token. The blob path is URL-encoded segment by segment with jq's `@uri`. The download
+goes to `site.yml.part` and replaces site.yml only when it completes, so a failed re-run keeps the
+last playbook. Token and download are retried together, 20 times 15 s, because IMDS can lag at
+boot and the identity's Storage Blob Data Reader assignment can take minutes to propagate after a
+from-scratch apply. When the retries run out, the script stops with an error before the image is
+built.
 
-Build the controller image on first use, then run the playbook against this VM.
+Both calls have a time limit (`--connect-timeout 10 --max-time 60`), so a stalled connection
+cannot hang the first boot. A timeout is retried like any other failure, and curl names the
+cause on stderr. When the retries run out, `fail` ends the script with the error on stderr,
+which is `/var/log/cloud-init-output.log` at first boot, and in the journal
+(`journalctl -t run-ansible`).
+
+Build the controller image on first use, then run the playbook against this VM. The build is
+retried, 5 times 30 s apart, because it pulls the base image from Docker Hub and installs
+Ansible from PyPI, and a brief failure of either would otherwise end the first boot; when the
+retries run out, `fail` ends the script with a logged error.
 `--pid=host --privileged` are what the nsenter connection needs to enter the host's
 namespaces; the default bridge network is enough for the controller side, since every task
 runs in the host's network namespace.
