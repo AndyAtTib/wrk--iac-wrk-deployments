@@ -1,0 +1,134 @@
+#cloud-config
+
+package_update: true
+package_upgrade: true
+
+packages:
+  - curl
+  - wget
+  - docker.io
+  - docker-buildx
+  - docker-compose-v2
+  - jq
+  - yq
+
+groups:
+  - docker
+
+system_info:
+  default_user:
+    groups: [docker]
+
+write_files:
+  - path: /opt/cirrus-ansible/image/Dockerfile
+    permissions: "0600"
+    content: |
+      FROM python:3.13-slim
+      ENV PIP_NO_CACHE_DIR=1 \
+          PIP_DISABLE_PIP_VERSION_CHECK=1 \
+          PIP_ROOT_USER_ACTION=ignore
+      RUN pip install ansible-core==2.21.5 \
+       && ansible-galaxy collection install community.docker:==5.4.0
+
+  - path: /opt/cirrus-ansible/ansible.cfg
+    permissions: "0600"
+    content: |
+      [defaults]
+      inventory = /ansible/inventory.yml
+      nocolor = true
+      callback_result_format = yaml
+      retry_files_enabled = false
+
+  - path: /opt/cirrus-ansible/inventory.yml
+    permissions: "0600"
+    content: |
+      ---
+      all:
+        hosts:
+          vm:
+            ansible_connection: community.docker.nsenter
+            ansible_python_interpreter: /usr/bin/python3
+
+  - path: /opt/cirrus-ansible/vars/vm-init-files.yml
+    permissions: "0600"
+    content: |
+      ---
+      vm_init_storage_account: "${ST_NAME}"
+      vm_init_storage_container: "${ST_CON_NAME}"
+      vm_init_subscription_id: "${SUB_ID}"
+      vm_init_resource_group: "${RG_NAME}"
+      vm_init_files:
+        acme_gts_staging:
+          blob: "${acme_gts_staging}"
+          dest: /opt/cirrus-acme-gts-staging/acme.json
+          mode: "0600"
+        acme_gts:
+          blob: "${acme_gts}"
+          dest: /opt/cirrus-acme-gts/acme.json
+          mode: "0600"
+        acme_le_staging:
+          blob: "${acme_le_staging}"
+          dest: /opt/cirrus-acme-le-staging/acme.json
+          mode: "0600"
+        acme_le:
+          blob: "${acme_le}"
+          dest: /opt/cirrus-acme-le/acme.json
+          mode: "0600"
+        compose_file:
+          blob: "${compose_file}"
+          dest: /opt/cirrus/docker-compose.yaml
+          mode: "0400"
+      vm_init_final_compose: "/opt/cirrus/docker-compose.yaml"
+
+  - path: /opt/cirrus-ansible/site.yml.sha256
+    permissions: "0600"
+    content: |
+      6e76810bf3ae8e92fecf3f9a9f71193f579b8b5dbc2778263962ddf427a327e3  site.yml
+
+  - path: /opt/cirrus-ansible/site.yml
+    permissions: "0600"
+    content: |
+      ---
+      # placeholder file from cloud-init
+
+  - path: /opt/cirrus/bin/run-ansible.sh
+    permissions: "0700"
+    content: |
+      #!/usr/bin/env bash
+      set -euo pipefail
+
+      umask 077
+      dir=/opt/cirrus-ansible
+      image=cirrus-ansible:local
+      chmod 0700 "$dir" /opt/cirrus/bin
+
+      site_url=https://gitlab.com/-/snippets/6071269/raw/main/site.yml
+
+      if ! curl -fsSL --retry 5 --retry-delay 10 --retry-all-errors -o "$dir/site.yml" "$site_url"; then
+        echo "ERROR: failed to download site.yml from $site_url" >&2
+        exit 1
+      fi
+
+      pushd "$dir" >/dev/null
+      # gitlab serves raw with CRLF endings, so convert them
+      sed -i $'s/\r$//' site.yml
+      if ! sha256sum -c site.yml.sha256; then
+        rm -f site.yml
+        echo "ERROR: site.yml from $site_url does not match $dir/site.yml.sha256 - refusing to run it" >&2
+        exit 1
+      fi
+      popd >/dev/null
+
+      if ! docker image inspect "$image" >/dev/null 2>&1; then
+        docker build --pull -t "$image" "$dir/image"
+      fi
+
+      exec docker run --rm --name cirrus-ansible \
+        --pid=host --privileged \
+        -v "$dir":/ansible:ro \
+        -e ANSIBLE_CONFIG=/ansible/ansible.cfg \
+        "$image" ansible-playbook /ansible/site.yml "$@"
+
+runcmd:
+  - systemctl enable --now docker
+  - /opt/cirrus/bin/run-ansible.sh
