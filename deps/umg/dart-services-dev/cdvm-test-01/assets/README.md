@@ -4,10 +4,14 @@ First-boot bootstrap for cdvm-test-01. Rendered by Terraform as a template (c-ci
 cloud_init_file - see "VM init files" in that config's README):
 - `${ST_NAME}`, `${ST_CON_NAME}`, `${SUB_ID}` and `${RG_NAME}` are the init-files storage account's
   name, container, subscription and resource group;
-- `${compose_file}`, `${acme_gts_staging}`, `${acme_gts}`, `${acme_le_staging}`, `${acme_le}` and
-  `${ansible_site}` are the uploaded paths of the layout file's vm_init_files entries with those
-  keys. The layout file must define exactly these keys: one referenced here but missing there
-  fails the plan;
+- `${ansible_site}` is the uploaded path of the layout file's vm_init_files entry with that key,
+  the first playbook;
+- `${MANIFEST_BLOB}` is the uploaded path of the rendered manifest (the layout file's
+  vm_init_manifest_file);
+- the other vm_init_files keys (`${ansible_stage2}`, `${compose_file}`, `${acme_gts_staging}`,
+  `${acme_gts}`, `${acme_le_staging}` and `${acme_le}`) are not used here: the manifest uses
+  them. A key referenced here or in the manifest but missing from the layout file fails the
+  plan;
 - a literal `$${` or `%%{` must be written `$$${` / `%%%{`. Plain `$var` shell variables need
   nothing (the script below only uses that form) and Jinja's `{{ }}` passes through untouched.
 
@@ -23,11 +27,15 @@ network and systemd - exactly as a locally installed Ansible would.
 storage account is already the file channel, and the playbook travels through it as the
 `ansible_site` init file.
 
-The playbook downloads the init files, as the VM's managed identity, straight to their final
-paths: each vm_init_files entry gives the blob, its `dest` and its `mode` (owner root; missing
-parent directories are created root 0700). It then starts the compose stack (see the site.yml
-entry under "Files written"). The download is plain Blob REST with an IMDS bearer token
-(uri + get_url), which needs nothing but the identity's Storage Blob Data Reader role.
+Setup is split over two playbooks. The first (`ansible/site.yml`) downloads the manifest and
+then the init files it lists, as the VM's managed identity, straight to their final paths: each
+manifest entry gives the blob, its `dest` and its `mode`, and optionally an owner, a group and a
+directory mode (by default owner root, with missing parent directories created root 0700). It
+does nothing else, so it can be the same for every deployment. The second
+(`ansible/stage2/site.yml`), one of the files just installed, holds what is specific to this
+deployment: for now it starts the compose stack (see "Files written"). The downloads are plain
+Blob REST with an IMDS bearer token (uri + get_url), which needs nothing but the identity's
+Storage Blob Data Reader role.
 
 NOTE: azure.azcollection's azure_rm_storageblob also reads the account through ARM, which that role
 does not allow, and needs the Azure SDK in the image.
@@ -41,26 +49,52 @@ ufw is deliberately NOT configured: Docker publishes container ports through ipt
 table ahead of the filter chain, so a ufw rule would not gate them; the subnet NSG is the gate.
 
 Re-run after boot with `sudo /opt/cirrus/bin/run-ansible.sh` (extra arguments go to ansible-playbook,
-e.g. -v); the image is reused, `docker rmi cirrus-ansible:local` forces a rebuild. Each run
-downloads the playbook again, so a site.yml changed and uploaded by an apply takes effect on the
-next run without rebuilding the VM. The list of init files and their destinations is in
-custom_data (the vars file), so adding one still needs a new VM. Output goes to
+e.g. -v, to both playbooks); the image is reused, `docker rmi cirrus-ansible:local` forces a
+rebuild. Each run downloads the first playbook again, and that playbook downloads the manifest,
+the second playbook and the other files again, so anything changed and uploaded by an apply
+takes effect on the next run without rebuilding the VM. The list of init files is in the
+manifest, not in custom_data, so a file is added the same way: add it to the layout file's
+vm_init_files and to the manifest, apply, and re-run. Output goes to
 `/var/log/cloud-init-output.log` at first boot.
 
 ## site.yml
 
-The playbook is kept out of custom_data to save space: `ansible/site.yml` in this folder ships as
-the `ansible_site` init file, uploaded verbatim to the locked-down init-files storage account like
-the other init files. The layout file therefore needs this vm_init_files entry:
+The playbooks are kept out of custom_data to save space. `ansible/site.yml` in this folder, the
+first playbook, ships as the `ansible_site` init file, uploaded verbatim to the locked-down
+init-files storage account like the other init files. `ansible/stage2/site.yml`, the second
+playbook, ships as `ansible_stage2`. The layout file therefore needs these vm_init_files
+entries, and the manifest (see "Manifest"):
 
 ```yaml
   - key: ansible_site
     path: <layout>/assets/ansible/site.yml
+  - key: ansible_stage2
+    path: <layout>/assets/ansible/stage2/site.yml
 ```
 
-It uploads as `assets/ansible/site.yml`, which is what `${ansible_site}` renders to. The entry is
-not in the vars file's `vm_init_files`: run-ansible.sh downloads the playbook before Ansible
-runs, and the playbook downloads everything else.
+```yaml
+vm_init_manifest_file: <layout>/assets/manifest.yml
+```
+
+The first playbook uploads as `assets/ansible/site.yml`, which is what `${ansible_site}` renders
+to. It is not in the manifest: run-ansible.sh downloads it before Ansible runs, and it
+downloads everything else, the second playbook included.
+
+## Manifest
+
+`manifest.yml` in this folder is the list of files the first playbook installs: per file its
+uploaded path (`blob`), destination (`dest`) and `mode`, and optionally its `owner`, `group` and
+the mode of its directory (`dir_mode`) - see "Permissions". It is the layout file's
+vm_init_manifest_file, and must not also be listed in vm_init_files: Terraform renders it as a
+template, with the same variables as the cloud-init file, and uploads the result with the init
+files (as `assets/manifest.yml`). Each `blob` is the `${<key>}` of a vm_init_files entry, so a
+key that is misspelt in the manifest, or missing from the layout file, fails the plan. The same
+escaping applies as in the cloud-init file. Like the cloud-init file it carries no comments.
+`vm_init_final_compose` in it is the compose file the second playbook starts.
+
+Two limits: a file taken out of the list is no longer downloaded but is not deleted from the
+VM, and the rendered manifest is kept in Terraform state, unlike the init files, so nothing
+secret belongs in it.
 
 The storage account replaces the earlier public snippet and its hash pin: only the uploaders and
 the VM's identity can reach the blob, so there is nothing to verify, and a changed playbook
@@ -86,22 +120,38 @@ namespaces, so modules run as root with the host's python on the host's filesyst
 
 `path: /opt/cirrus-ansible/vars/vm-init-files.yml`
 
-The only Terraform-rendered Ansible file: the init-files storage account and, keyed as in
-the layout file's vm_init_files, each file's uploaded path within the container (`blob`), its
-destination on the VM (`dest`) and its mode (`mode`).
+The only Terraform-rendered Ansible file that cloud-init writes: the init-files storage account
+and the manifest's uploaded path (`vm_init_manifest_blob`). Both playbooks read it. It does not
+list the init files, so it stays the same when one is added or removed.
 
 `/opt/cirrus-ansible/site.yml` (not written by cloud-init: run-ansible.sh downloads it)
 
-First-boot configuration of the VM. Every task runs on the host (see inventory.yml).
+The first playbook: it installs the init files. Every task runs on the host (see inventory.yml).
 
-- `vm_init_blob_base` is the public-cloud blob endpoint of the init-files storage account.
+- `vm_init_blob_base` is the public-cloud blob endpoint of the init-files storage account, and
+  `vm_init_blob_headers` the bearer token and the storage API version, for both downloads.
 - The IMDS token task gets a storage access token for the VM's single user-assigned identity,
   which IMDS serves by default, so no client id is needed. It is retried because IMDS can lag
   a few seconds after boot.
+- The manifest is downloaded to `/opt/cirrus-ansible/vars/manifest.yml` and loaded from
+  `/ansible/vars/manifest.yml`: one file under two paths, because the download runs on the
+  host and `include_vars` reads on the controller, where the container mounts that directory
+  as `/ansible`.
+- The manifest is then checked: every entry has `blob`, `dest` and `mode`, the modes are quoted
+  strings, and entries that share a directory agree on its owner, group and mode. Terraform
+  checks the template variables in the manifest, not its shape.
+- Each file's directory is created with the file's owner and group and its `dir_mode`.
 - The downloads use Blob REST with the bearer token, which needs only Storage Blob Data Reader
   on the account. They are retried because the identity's role assignment can take minutes to
   propagate after a from-scratch apply. `no_log` keeps the Authorization header out of the
-  output, and the rescue block reports what failed.
+  output, and the rescue blocks report what failed.
+
+`/opt/cirrus-ansible/stage2/site.yml` (installed by the first playbook, as `ansible_stage2`)
+
+The second playbook: what is specific to this deployment. It reads the vars file and the
+manifest the first playbook downloaded. Setup that must come before the stack starts, such as
+loading images or creating networks, goes in tasks ahead of its last one.
+
 - The last task starts the stack from `vm_init_final_compose` with
   `community.docker.docker_compose_v2` (`state: present`). That is the module's equivalent of
   `docker compose -f <file> up -d`: it runs `docker compose up --detach` in the file's
@@ -127,19 +177,26 @@ cause on stderr. When the retries run out, `fail` ends the script with the error
 which is `/var/log/cloud-init-output.log` at first boot, and in the journal
 (`journalctl -t run-ansible`).
 
-Build the controller image on first use, then run the playbook against this VM. The build is
+Build the controller image on first use, then run the playbooks against this VM. The build is
 retried, 5 times 30 s apart, because it pulls the base image from Docker Hub and installs
 Ansible from PyPI, and a brief failure of either would otherwise end the first boot; when the
 retries run out, `fail` ends the script with a logged error.
+
+The playbooks are two ansible-playbook runs, each in a new container: site.yml, then
+`/opt/cirrus-ansible/stage2/site.yml` (`/ansible/stage2/site.yml` in the container) when that
+file exists after the first run. The script removes an earlier copy before the first run, so
+the second playbook only runs when the manifest of this run lists it. A failed playbook ends
+the script through `fail`, so the second does not run after a failed first.
 `--pid=host --privileged` are what the nsenter connection needs to enter the host's
 namespaces; the default bridge network is enough for the controller side, since every task
 runs in the host's network namespace.
 
 Permissions: everything runs as root, so the files are root-only. cloud-init writes the
 Ansible files 0600 and run-ansible.sh 0700; the script runs with `umask 077`, so the playbook it
-writes is 0600, and makes `/opt/cirrus-ansible` and `/opt/cirrus/bin` 0700; the playbook creates
-the init files' directories 0700. The init files get their modes from the vars file: the ACME
-stores 0600, the compose file 0400. The directory task also sets `/opt/cirrus` itself to 0700, as
+writes is 0600, and makes `/opt/cirrus-ansible` and `/opt/cirrus/bin` 0700; the first playbook
+downloads the manifest 0600 and creates the init files' directories 0700. The init files get
+their modes from the manifest: the ACME stores and the second playbook 0600, the compose file
+0400. The directory task also sets `/opt/cirrus` itself to 0700, as
 the compose file's directory, so reading anything under it, or re-running run-ansible.sh, needs
 `sudo`.
 
@@ -149,9 +206,12 @@ use a root-only directory (tusd and mailhog run as non-root users). If such a co
 bind-mounts a host directory, the directory and its files must belong to the UID (and GID) the
 container runs as, with at least r-x on the directory (0500; 0700 to write) and r on the files
 (0400; 0600 to write), or 0750 / 0640 through a shared group. Directories above the mount point
-do not matter: the Docker daemon sets up the mount as root. The playbook installs every file
-owned by root, so such a directory needs an owner per vars-file entry and a matching directory
-task. `docker run --rm --entrypoint id <image>` shows the UID and GID an image runs as, but
+do not matter: the Docker daemon sets up the mount as root. The first playbook installs a file
+owned by root unless its manifest entry says otherwise: give the entry an `owner` and a `group`,
+each a name or a quoted number, and a `dir_mode` when 0700 is not right for the directory. The
+file's directory takes the same owner and group, so entries that share a directory must agree
+on the three; the playbook refuses a manifest in which they do not.
+`docker run --rm --entrypoint id <image>` shows the UID and GID an image runs as, but
 fails if the image has no `id` command; then use `docker image inspect --format
 '{{.Config.User}}' <image>`, which works on any image: an empty result means root, and a user
 name rather than a number is resolved through the image's `/etc/passwd`. Named volumes are not
@@ -159,8 +219,8 @@ affected, and swarm configs and secrets take their own uid, gid and mode in the 
 
 ## runcmd
 
-Enable docker at boot and start it now, then run the first-boot playbook with run-ansible.sh,
-which also starts the compose stack.
+Enable docker at boot and start it now, then run run-ansible.sh: the first playbook installs the
+init files and the second starts the compose stack.
 
 
 ## using azcollection

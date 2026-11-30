@@ -1,0 +1,14 @@
+---
+- name: Start the Docker workloads
+  hosts: all
+  gather_facts: false
+  vars_files:
+    - /ansible/vars/vm-init-files.yml
+    - /ansible/vars/manifest.yml
+  tasks:
+    - name: Start the compose stack
+      community.docker.docker_compose_v2:
+        project_src: "{{ vm_init_final_compose | dirname }}"
+        files:
+          - "{{ vm_init_final_compose | basename }}"
+        state: present
