@@ -1,11 +1,16 @@
 ---
-- name: Configure the Docker VM
+- name: Install the VM init files
   hosts: all
   gather_facts: false
   vars_files:
     - /ansible/vars/vm-init-files.yml
   vars:
     vm_init_blob_base: "https://{{ vm_init_storage_account }}.blob.core.windows.net/{{ vm_init_storage_container }}"
+    vm_init_blob_headers:
+      Authorization: "Bearer {{ imds_token.json.access_token }}"
+      x-ms-version: "2023-11-03"
+    vm_init_manifest_dest: /opt/cirrus-ansible/vars/manifest.yml
+    vm_init_manifest_file: /ansible/vars/manifest.yml
   tasks:
     - name: Get a storage access token for the VM's managed identity from IMDS
       ansible.builtin.uri:
@@ -19,14 +24,86 @@
       until: imds_token.status == 200
       no_log: true
 
+    - name: Download the manifest as the VM's managed identity
+      block:
+        - name: Download the manifest
+          ansible.builtin.get_url:
+            url: "{{ vm_init_blob_base }}/{{ vm_init_manifest_blob | urlencode }}"
+            dest: "{{ vm_init_manifest_dest }}"
+            headers: "{{ vm_init_blob_headers }}"
+            force: true
+            owner: root
+            group: root
+            mode: "0600"
+            timeout: 60
+          register: vm_init_manifest_download
+          retries: 20
+          delay: 15
+          until: vm_init_manifest_download is succeeded
+          no_log: true
+      rescue:
+        - name: Report the failed manifest download
+          ansible.builtin.fail:
+            msg: >-
+              manifest download failed - {{ vm_init_manifest_blob }}:
+              {{ vm_init_manifest_download.msg | default('no message') }}
+              {{ vm_init_manifest_download.response | default('') }}
+
+    - name: Load the manifest
+      ansible.builtin.include_vars:
+        file: "{{ vm_init_manifest_file }}"
+
+    - name: Check the manifest
+      ansible.builtin.assert:
+        that:
+          - vm_init_files is defined
+          - vm_init_files is mapping
+          - >-
+            vm_init_files | dict2items | map(attribute='value')
+            | selectattr('blob', 'defined') | selectattr('dest', 'defined')
+            | selectattr('mode', 'defined') | selectattr('mode', 'string')
+            | list | length == vm_init_files | length
+          - >-
+            vm_init_files | dict2items | map(attribute='value')
+            | selectattr('dir_mode', 'defined') | rejectattr('dir_mode', 'string')
+            | list | length == 0
+        fail_msg: >-
+          the manifest {{ vm_init_manifest_blob }} needs a vm_init_files map in which every entry
+          has blob, dest and mode, with mode and dir_mode as quoted strings
+        quiet: true
+
+    - name: Work out the destination directories
+      ansible.builtin.set_fact:
+        vm_init_dirs: >-
+          {{ vm_init_dirs | default([]) + [{
+            'path': item.value.dest | dirname,
+            'owner': item.value.owner | default('root') | string,
+            'group': item.value.group | default('root') | string,
+            'mode': item.value.dir_mode | default('0700')
+          }] }}
+      loop: "{{ vm_init_files | dict2items }}"
+      loop_control:
+        label: "{{ item.key }}"
+
+    - name: Check that files in one directory agree on its owner, group and mode
+      ansible.builtin.assert:
+        that:
+          - vm_init_dirs | unique | length == vm_init_dirs | map(attribute='path') | unique | length
+        fail_msg: >-
+          the manifest {{ vm_init_manifest_blob }} has entries that share a directory but differ
+          in owner, group or dir_mode
+        quiet: true
+
     - name: Create the init files' destination directories
       ansible.builtin.file:
-        path: "{{ item }}"
+        path: "{{ item.path }}"
         state: directory
-        owner: root
-        group: root
-        mode: "0700"
-      loop: "{{ vm_init_files | dict2items | map(attribute='value.dest') | map('dirname') | unique | list }}"
+        owner: "{{ item.owner }}"
+        group: "{{ item.group }}"
+        mode: "{{ item.mode }}"
+      loop: "{{ vm_init_dirs | unique }}"
+      loop_control:
+        label: "{{ item.path }}"
 
     - name: Download the init files as the VM's managed identity
       block:
@@ -34,12 +111,10 @@
           ansible.builtin.get_url:
             url: "{{ vm_init_blob_base }}/{{ item.value.blob | urlencode }}"
             dest: "{{ item.value.dest }}"
-            headers:
-              Authorization: "Bearer {{ imds_token.json.access_token }}"
-              x-ms-version: "2023-11-03"
+            headers: "{{ vm_init_blob_headers }}"
             force: true
-            owner: root
-            group: root
+            owner: "{{ item.value.owner | default('root') }}"
+            group: "{{ item.value.group | default('root') }}"
             mode: "{{ item.value.mode }}"
             timeout: 60
           loop: "{{ vm_init_files | dict2items }}"
@@ -60,14 +135,10 @@
 
     - name: Report the downloaded init files
       ansible.builtin.debug:
-        msg: "{{ item.key }}: {{ item.value.blob }} -> {{ item.value.dest }} ({{ item.value.mode }})"
+        msg: >-
+          {{ item.key }}: {{ item.value.blob }} -> {{ item.value.dest }}
+          ({{ item.value.owner | default('root') }}:{{ item.value.group | default('root') }}
+          {{ item.value.mode }})
       loop: "{{ vm_init_files | dict2items }}"
       loop_control:
         label: "{{ item.key }}"
-
-    - name: Start the compose stack
-      community.docker.docker_compose_v2:
-        project_src: "{{ vm_init_final_compose | dirname }}"
-        files:
-          - "{{ vm_init_final_compose | basename }}"
-        state: present

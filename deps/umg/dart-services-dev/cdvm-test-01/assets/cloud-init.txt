@@ -57,28 +57,7 @@ write_files:
       vm_init_storage_container: "${ST_CON_NAME}"
       vm_init_subscription_id: "${SUB_ID}"
       vm_init_resource_group: "${RG_NAME}"
-      vm_init_files:
-        acme_gts_staging:
-          blob: "${acme_gts_staging}"
-          dest: /opt/cirrus-acme-gts-staging/acme.json
-          mode: "0600"
-        acme_gts:
-          blob: "${acme_gts}"
-          dest: /opt/cirrus-acme-gts/acme.json
-          mode: "0600"
-        acme_le_staging:
-          blob: "${acme_le_staging}"
-          dest: /opt/cirrus-acme-le-staging/acme.json
-          mode: "0600"
-        acme_le:
-          blob: "${acme_le}"
-          dest: /opt/cirrus-acme-le/acme.json
-          mode: "0600"
-        compose_file:
-          blob: "${compose_file}"
-          dest: /opt/cirrus/docker-compose.yaml
-          mode: "0400"
-      vm_init_final_compose: "/opt/cirrus/docker-compose.yaml"
+      vm_init_manifest_blob: "${MANIFEST_BLOB}"
 
   - path: /opt/cirrus/bin/run-ansible.sh
     permissions: "0700"
@@ -133,11 +112,19 @@ write_files:
           || fail "failed to build the Ansible image $image"
       fi
 
-      exec docker run --rm --name cirrus-ansible \
-        --pid=host --privileged \
-        -v "$dir":/ansible:ro \
-        -e ANSIBLE_CONFIG=/ansible/ansible.cfg \
-        "$image" ansible-playbook /ansible/site.yml "$@"
+      play() {
+        docker run --rm --name cirrus-ansible \
+          --pid=host --privileged \
+          -v "$dir":/ansible:ro \
+          -e ANSIBLE_CONFIG=/ansible/ansible.cfg \
+          "$image" ansible-playbook "$@"
+      }
+
+      rm -f "$dir/stage2/site.yml"
+      play /ansible/site.yml "$@" || fail "the playbook site.yml failed"
+      if [ -f "$dir/stage2/site.yml" ]; then
+        play /ansible/stage2/site.yml "$@" || fail "the playbook stage2/site.yml failed"
+      fi
 
 runcmd:
   - systemctl enable --now docker
