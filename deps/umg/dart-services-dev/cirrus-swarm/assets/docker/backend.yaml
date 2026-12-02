@@ -15,7 +15,10 @@ x-env-dart-api: &env-dart-api
   DART_API_URL: "${DART_API_URL}" # API is on 8081 port
 
 x-env-huey: &env-huey
-  HUEY_REDIS_URL: "${HUEY_REDIS_URL}"
+  # backend-redis over the redis network
+  # the password is the `requirepass` in conf cirrus_redis_conf_20211215
+  # url-encode the password if it contains special characters
+  HUEY_REDIS_URL: "redis://:${REDIS_PASSWORD}@backend-redis:${REDIS_PORT}/1"
 
 x-env-common: &env-common
   <<:
@@ -30,7 +33,10 @@ x-env-api-django: &env-api-django
   DJANGO_SETTINGS_MODULE: "${DJANGO_SETTINGS_MODULE}"
 
 x-env-api-huey-special: &env-api-huey-special
-  HUEY_REDIS_URL_SPECIAL: "${HUEY_REDIS_URL_SPECIAL}"
+  # only used if SPECIAL_QUEUE_ENABLED=True (defaults to off)
+  # the password is the `requirepass` in conf cirrus_redis_conf_20211215
+  # url-encode the password if it contains special characters
+  HUEY_REDIS_URL_SPECIAL: "redis://:${REDIS_PASSWORD}@backend-redis:${REDIS_PORT}/2"
 
 # Slack task alerts; BUILD_LABEL and SITE_URL are also required at start-up
 x-env-api-alerts: &env-api-alerts
@@ -61,6 +67,8 @@ x-env-cirrus-api-common: &env-cirrus-api-common
 
 x-env-backend-app: &env-backend-app
   CORS_ORIGIN_ALLOW_ALL: "${CORS_ORIGIN_ALLOW_ALL}"
+  # Traefik redirects http to https; in-stack workers call http://backend-app:9050 directly
+  SECURE_SSL_REDIRECT: "False"
 
 x-env-vigil: &env-vigil
   VIGIL_NODE_ID_QUEUE_STUCK: "${VIGIL_NODE_ID_QUEUE_STUCK}"
@@ -72,7 +80,7 @@ x-env-vigil: &env-vigil
 # cirrus-worker only
 x-env-cirrus-master: &env-cirrus-master
   CIRRUS_API_TOKEN: "${CIRRUS_API_TOKEN}"
-  CIRRUS_MASTER_URL: "${CIRRUS_MASTER_URL}"
+  CIRRUS_MASTER_URL: "http://backend-app:9050"
 
 x-env-graylog-gelf: &env-graylog-gelf
   GRAYLOG_HOST: "${GRAYLOG_HOST}"
@@ -98,10 +106,16 @@ x-logging: &gelflogging
     tag: '{{index .ContainerLabels "com.docker.swarm.service.name"}}/${GELF_ENV}'
 
 networks:
-  default:
-    driver: overlay
+  # Inbound from the internet: Traefik (lb stack) -> backend-app
   web:
     external: true
+  # Redis and its in-stack clients only; internal, so no internet access through it
+  redis:
+    driver: overlay
+    internal: true
+  # Outbound internet for the app services (database, Dart API, Sentry, Slack, Graylog, InfluxDB, Vigil, Service Bus)
+  egress:
+    driver: overlay
 
 configs:
   cirrus_redis_conf_20211215:
@@ -120,7 +134,8 @@ services:
     tty: true
     networks:
       - web
-      - default
+      - redis
+      - egress
     hostname: '{{.Service.Name}}-{{.Task.Slot}}'
     deploy:
       labels:
@@ -146,6 +161,9 @@ services:
         - *env-vigil
     stdin_open: true
     tty: true
+    networks:
+      - redis
+      - egress
     hostname: '{{.Service.Name}}-{{.Task.Slot}}'
     logging:
       <<: *gelflogging
@@ -169,6 +187,9 @@ services:
     # dns:
     #   - 1.1.1.1
     tty: true
+    networks:
+      - redis
+      - egress
     hostname: '{{.Service.Name}}-{{.Task.Slot}}'
     logging:
       <<: *gelflogging
@@ -176,7 +197,8 @@ services:
   # Task queue backend for Cirrus API
   backend-redis:
     image: local-image-cache/redis:6.2.6
-    command: redis-server /data/redis.conf
+    # --port ${REDIS_PORT}: non-standard port; arguments after the config file override it. e.g. --port 6379
+    command: redis-server /data/redis.conf --port ${REDIS_PORT}
     stdin_open: true
     tty: true
     configs:
@@ -184,7 +206,7 @@ services:
         target: /data/redis.conf
         uid: '999'
         gid: '999'
-    ports:
-      - 26379:6379/tcp
+    networks:
+      - redis
     logging:
       <<: *gelflogging
