@@ -1,0 +1,169 @@
+version: '3.5'
+
+x-env-common: &env-common
+  DART_API_KEY: "${DART_API_KEY}"
+  DART_API_URL: "${DART_API_URL}" # API is on 8081 port
+  DJANGO_SECRET_KEY: "${DJANGO_SECRET_KEY}"
+  VIEWER_DJANGO_SECRET_KEY: "${VIEWER_DJANGO_SECRET_KEY}"
+  GRAYLOG_AUTH: "${GRAYLOG_AUTH}"
+  GRAYLOG_URL: "${GRAYLOG_URL}"
+  GRAYLOG_HOST: "${GRAYLOG_HOST}"
+  GRAYLOG_PORT: "${GRAYLOG_PORT}"
+  INFLUXDB_HOST: "${INFLUXDB_HOST}"
+  INFLUXDB_USER: "${INFLUXDB_USER}"
+  INFLUXDB_PASSWORD: "${INFLUXDB_PASSWORD}"
+  #INFLUXDB_HOST: "${INFLUXDB_HOST}"
+  #INFLUXDB_USER: "${INFLUXDB_USER}"
+  #INFLUXDB_PASSWORD: "${INFLUXDB_PASSWORD}"
+  INFLUXDB_PORT: "${INFLUXDB_PORT}"
+  INFLUXDB_DATABASE: "${INFLUXDB_DATABASE}"
+  INFLUXDB_DISABLED: "${INFLUXDB_DISABLED}"
+  PYTHONUNBUFFERED: "${PYTHONUNBUFFERED}"
+  RAVEN_ENV: "${RAVEN_ENV}"
+  SBS_CONN_INTERNAL: "${SBS_CONN_INTERNAL}"
+  SBS_CONN_EXTERNAL: "${SBS_CONN_EXTERNAL}"
+  SBS_QUEUE_INCOMING: "${SBS_QUEUE_INCOMING}"
+  SBS_QUEUE_OUTGOING: "${SBS_QUEUE_OUTGOING}"
+  SBS_QUEUE_INTERNAL: "${SBS_QUEUE_INTERNAL}"
+
+x-env-common-master: &env-master-common
+  BUILD_LABEL: "${BUILD_LABEL}"
+  DART_FRONT_URL: "${DART_FRONT_URL}"  # Frontend Dart is on default port
+  #DATABASE_URL: "${DATABASE_URL}"
+  DATABASE_URL: "${DATABASE_URL}"
+  DJANGO_SETTINGS_MODULE: "${DJANGO_SETTINGS_MODULE}"
+  HUEY_REDIS_URL: "${HUEY_REDIS_URL}"
+  HUEY_REDIS_URL_SPECIAL: "${HUEY_REDIS_URL_SPECIAL}"
+  RAVEN_DSN: "${RAVEN_DSN}"
+  #RAVEN_DSN: "${RAVEN_DSN}"
+  SITE_URL: "${SITE_URL}"
+  SLACK_HOOK_URL: "${SLACK_HOOK_URL}"
+
+x-env-common-viewer: &env-viewer-common
+  #DATABASE_URL: "${DATABASE_URL}"
+  DATABASE_URL: "${DATABASE_URL}"
+  DJANGO_SETTINGS_MODULE: "${DJANGO_SETTINGS_MODULE}"
+  JWT_SECRET_KEY: "${JWT_SECRET_KEY}"
+  RAIS_URL: "${RAIS_URL}"
+  RAVEN_DSN: "${RAVEN_DSN}"
+  # RAVEN_DSN: "${RAVEN_DSN}"
+  RAVEN_ENV: "${RAVEN_ENV}"
+  TUS_URL: "${TUS_URL}"
+
+#x-env-backup: &env-backup
+#  AWS_ACCESS_KEY_ID_FILE: "${AWS_ACCESS_KEY_ID_FILE}"
+#  AWS_SECRET_ACCESS_KEY_FILE: "${AWS_SECRET_ACCESS_KEY_FILE}"
+#  RESTIC_CRON: "${RESTIC_CRON}" # `@hourly` on stage and prod
+#  RESTIC_PASSWORD_FILE: "${RESTIC_PASSWORD_FILE}"
+#  RESTIC_REPOSITORY: "${RESTIC_REPOSITORY}"
+#  RESTIC_TAG: "${RESTIC_TAG}"
+
+x-logging: &gelflogging
+  driver: "gelf"
+  options:
+    gelf-address: "${GELF_ADDRESS}"
+    tag: '{{index .ContainerLabels "com.docker.swarm.service.name"}}/${GELF_ENV}'
+
+networks:
+  default:
+    driver: overlay
+  web:
+    external: true
+
+configs:
+  cirrus_redis_conf_20211215:
+    external: true
+  # cirrus_redis_conf:
+  #   external: true
+
+
+services:
+  backend-app:
+    image: local-image-cache/wrk-sp/cirrus/cirrus-api/feature/stage-fix-iii:966315396
+    environment:
+      <<:
+        - *env-common
+        - *env-master-common
+      CORS_ORIGIN_ALLOW_ALL: "${CORS_ORIGIN_ALLOW_ALL}"
+    stdin_open: true
+    tty: true
+    networks:
+      - web
+      - default
+    hostname: '{{.Service.Name}}-{{.Task.Slot}}'
+    deploy:
+      labels:
+        - traefik.enable=true
+        - traefik.frontend.rule=Host:${HOSTNAME_CIRRUS_INTERNAL},${HOSTNAME_CIRRUS_EXTERNAL}
+        - traefik.port=9050
+        - traefik.frontend.entryPoints=https
+        - traefik.docker.network=web
+    logging:
+      <<: *gelflogging
+
+  # Cirrus periodic tasks (monitoring mainly)
+  backend-queue:
+    image: local-image-cache/wrk-sp/cirrus/cirrus-api/feature/stage-fix-iii:966315396
+    command:
+      - ./deploy/docker/queue-entrypoint.sh
+    environment:
+      <<:
+        - *env-common
+        - *env-master-common
+      VIGIL_NODE_ID_QUEUE_STUCK: "${VIGIL_NODE_ID_QUEUE_STUCK}"
+      VIGIL_NODE_ID_ZOMBIES: "${VIGIL_NODE_ID_ZOMBIES}"
+      VIGIL_PROBE_ID: "${VIGIL_PROBE_ID}"
+      VIGIL_TOKEN: "${VIGIL_TOKEN}"
+      VIGIL_URL: "${VIGIL_URL}"
+    stdin_open: true
+    tty: true
+    hostname: '{{.Service.Name}}-{{.Task.Slot}}'
+    logging:
+      <<: *gelflogging
+
+  # This worker only handles thumbnails.
+  # Layout preflights, pdf preflights and separations are done on Macs,
+  # on workers installed manually and kept under supervisor.
+  worker-thumb:
+    image: registry.gitlab.com/wrk-sp/cirrus/cirrus-worker/master:b25d312a
+    environment:
+      <<: *env-common
+      CIRRUS_API_TOKEN: "${CIRRUS_API_TOKEN}"
+      CIRRUS_MASTER_URL: "${CIRRUS_MASTER_URL}"
+      HUEY_REDIS_URL: "${HUEY_REDIS_URL}"
+      PROCESSING_QUEUE: "${PROCESSING_QUEUE}"
+      RAVEN_DSN: "${RAVEN_DSN}"
+      # RAVEN_DSN: "${RAVEN_DSN}"
+      SHARED_DIR: "${SHARED_DIR}" # TODO: verify if still used
+      STATUS_UPDATE_MODE: "${STATUS_UPDATE_MODE}"
+      GRAYLOG_PORT: "${GRAYLOG_PORT}"
+    stdin_open: true
+    volumes:
+      - /mnt:/mnt
+    # dns:
+    #   - 1.1.1.1
+    tty: true
+    hostname: '{{.Service.Name}}-{{.Task.Slot}}'
+    logging:
+      <<: *gelflogging
+
+  # Task queue backend for Cirrus API
+  backend-redis:
+    image: local-image-cache/redis:6.2.6
+    command: redis-server /data/redis.conf
+    stdin_open: true
+    tty: true
+    #configs:
+    #  - source: cirrus_redis_conf # a `requirepass` setting
+    #    target: /data/redis.conf
+    #    uid: '999'
+    #    gid: '999'
+    configs:
+      - source: cirrus_redis_conf_20211215 # a `requirepass` setting
+        target: /data/redis.conf
+        uid: '999'
+        gid: '999'
+    ports:
+      - 26379:6379/tcp
+    logging:
+      <<: *gelflogging
