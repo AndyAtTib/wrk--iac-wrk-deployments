@@ -125,11 +125,11 @@ services:
     deploy:
       labels:
         - traefik.enable=true
-        - traefik.http.routers.backend-app.rule=Host(`${HOSTNAME_CIRRUS_INTERNAL}`, `${HOSTNAME_CIRRUS_EXTERNAL}`)
+        - traefik.http.routers.backend-app.rule=Host(`${HOSTNAME_CIRRUS_INTERNAL}`) || Host(`${HOSTNAME_CIRRUS_EXTERNAL}`)
         - traefik.http.routers.backend-app.entrypoints=https
         - traefik.http.routers.backend-app.tls.certresolver=letsencrypt
         - traefik.http.services.backend-app.loadbalancer.server.port=9050
-        - traefik.docker.network=web
+        - traefik.swarm.network=web
     logging:
       <<: *gelflogging
 
