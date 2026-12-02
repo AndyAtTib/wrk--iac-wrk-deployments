@@ -2,12 +2,11 @@ version: '3.5'
 
 services:
   traefik:
-    image: traefik:v2.11
+    image: traefik:v3.8
     command:
-      --providers.docker=true
-      --providers.docker.swarmMode=true
-      --providers.docker.watch=true
-      --providers.docker.exposedByDefault=false
+      --providers.swarm=true
+      --providers.swarm.watch=true
+      --providers.swarm.exposedByDefault=false
       --providers.file.filename=/etc/traefik/dynamic/tls.yaml
       --entryPoints.http.address=:80
       --entryPoints.http.http.redirections.entryPoint.to=https
@@ -39,7 +38,7 @@ services:
         - traefik.http.middlewares.traefik-dashboard-auth.basicauth.users=${TRAEFIK_USER}:${TRAEFIK_PASSWORD}
         # Swarm mode needs a port on every service; api@internal does not use it
         - traefik.http.services.traefik-dashboard.loadbalancer.server.port=8080
-        - traefik.docker.network=web
+        - traefik.swarm.network=web
 
 configs:
   conf_traefik:
