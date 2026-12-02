@@ -3,19 +3,17 @@ version: '3.5'
 x-env-common: &env-common
   DART_API_KEY: "${DART_API_KEY}"
   DART_API_URL: "${DART_API_URL}" # API is on 8081 port
+  HUEY_REDIS_URL: "${HUEY_REDIS_URL}"
   PYTHONUNBUFFERED: "${PYTHONUNBUFFERED}"
+  RAVEN_DSN: "${RAVEN_DSN}"
   RAVEN_ENV: "${RAVEN_ENV}"
 
 x-env-common-master: &env-master-common
   BUILD_LABEL: "${BUILD_LABEL}"
   DART_FRONT_URL: "${DART_FRONT_URL}"  # Frontend Dart is on default port
-  #DATABASE_URL: "${DATABASE_URL}"
   DATABASE_URL: "${DATABASE_URL}"
   DJANGO_SETTINGS_MODULE: "${DJANGO_SETTINGS_MODULE}"
-  HUEY_REDIS_URL: "${HUEY_REDIS_URL}"
   HUEY_REDIS_URL_SPECIAL: "${HUEY_REDIS_URL_SPECIAL}"
-  RAVEN_DSN: "${RAVEN_DSN}"
-  #RAVEN_DSN: "${RAVEN_DSN}"
   SITE_URL: "${SITE_URL}"
   SLACK_HOOK_URL: "${SLACK_HOOK_URL}"
   GRAYLOG_AUTH: "${GRAYLOG_AUTH}"
@@ -23,9 +21,6 @@ x-env-common-master: &env-master-common
   INFLUXDB_HOST: "${INFLUXDB_HOST}"
   INFLUXDB_USER: "${INFLUXDB_USER}"
   INFLUXDB_PASSWORD: "${INFLUXDB_PASSWORD}"
-  #INFLUXDB_HOST: "${INFLUXDB_HOST}"
-  #INFLUXDB_USER: "${INFLUXDB_USER}"
-  #INFLUXDB_PASSWORD: "${INFLUXDB_PASSWORD}"
   INFLUXDB_PORT: "${INFLUXDB_PORT}"
   INFLUXDB_DATABASE: "${INFLUXDB_DATABASE}"
   INFLUXDB_DISABLED: "${INFLUXDB_DISABLED}"
@@ -45,9 +40,6 @@ networks:
 configs:
   cirrus_redis_conf_20211215:
     external: true
-  # cirrus_redis_conf:
-  #   external: true
-
 
 services:
   backend-app:
@@ -102,11 +94,8 @@ services:
       <<: *env-common
       CIRRUS_API_TOKEN: "${CIRRUS_API_TOKEN}"
       CIRRUS_MASTER_URL: "${CIRRUS_MASTER_URL}"
-      HUEY_REDIS_URL: "${HUEY_REDIS_URL}"
       PROCESSING_QUEUE: "${PROCESSING_QUEUE}"
-      RAVEN_DSN: "${RAVEN_DSN}"
-      # RAVEN_DSN: "${RAVEN_DSN}"
-      SHARED_DIR: "${SHARED_DIR}" # TODO: verify if still used
+      SHARED_DIR: "${SHARED_DIR}"
       STATUS_UPDATE_MODE: "${STATUS_UPDATE_MODE}"
       GRAYLOG_HOST: "${GRAYLOG_HOST}"
       GRAYLOG_PORT: "${GRAYLOG_PORT}"
@@ -128,11 +117,6 @@ services:
     command: redis-server /data/redis.conf
     stdin_open: true
     tty: true
-    #configs:
-    #  - source: cirrus_redis_conf # a `requirepass` setting
-    #    target: /data/redis.conf
-    #    uid: '999'
-    #    gid: '999'
     configs:
       - source: cirrus_redis_conf_20211215 # a `requirepass` setting
         target: /data/redis.conf
