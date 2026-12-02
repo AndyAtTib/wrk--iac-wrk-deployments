@@ -1,30 +1,96 @@
 version: '3.5'
 
-x-env-common: &env-common
-  DART_API_KEY: "${DART_API_KEY}"
-  DART_API_URL: "${DART_API_URL}" # API is on 8081 port
-  HUEY_REDIS_URL: "${HUEY_REDIS_URL}"
+# Env var groups: one anchor per concern, grouped into common blocks to be shared across services as relevant.
+
+# Shared by cirrus-api (backend-*) and cirrus-worker (worker-*)
+x-env-python: &env-python
   PYTHONUNBUFFERED: "${PYTHONUNBUFFERED}"
+
+x-env-sentry: &env-sentry
   RAVEN_DSN: "${RAVEN_DSN}"
   RAVEN_ENV: "${RAVEN_ENV}"
 
-x-env-common-master: &env-master-common
-  BUILD_LABEL: "${BUILD_LABEL}"
-  DART_FRONT_URL: "${DART_FRONT_URL}"  # Frontend Dart is on default port
+x-env-dart-api: &env-dart-api
+  DART_API_KEY: "${DART_API_KEY}"
+  DART_API_URL: "${DART_API_URL}" # API is on 8081 port
+
+x-env-huey: &env-huey
+  HUEY_REDIS_URL: "${HUEY_REDIS_URL}"
+
+x-env-common: &env-common
+  <<:
+    - *env-python
+    - *env-sentry
+    - *env-dart-api
+    - *env-huey
+
+# cirrus-api only
+x-env-api-django: &env-api-django
   DATABASE_URL: "${DATABASE_URL}"
   DJANGO_SETTINGS_MODULE: "${DJANGO_SETTINGS_MODULE}"
+
+x-env-api-huey-special: &env-api-huey-special
   HUEY_REDIS_URL_SPECIAL: "${HUEY_REDIS_URL_SPECIAL}"
+
+# Slack task alerts; BUILD_LABEL and SITE_URL are also required at start-up
+x-env-api-alerts: &env-api-alerts
+  BUILD_LABEL: "${BUILD_LABEL}"
+  DART_FRONT_URL: "${DART_FRONT_URL}" # Frontend Dart is on default port
   SITE_URL: "${SITE_URL}"
   SLACK_HOOK_URL: "${SLACK_HOOK_URL}"
+
+x-env-graylog-search: &env-graylog-search
   GRAYLOG_AUTH: "${GRAYLOG_AUTH}"
   GRAYLOG_URL: "${GRAYLOG_URL}"
-  INFLUXDB_HOST: "${INFLUXDB_HOST}"
-  INFLUXDB_USER: "${INFLUXDB_USER}"
-  INFLUXDB_PASSWORD: "${INFLUXDB_PASSWORD}"
-  INFLUXDB_PORT: "${INFLUXDB_PORT}"
+
+x-env-influxdb: &env-influxdb
   INFLUXDB_DATABASE: "${INFLUXDB_DATABASE}"
   INFLUXDB_DISABLED: "${INFLUXDB_DISABLED}"
+  INFLUXDB_HOST: "${INFLUXDB_HOST}"
+  INFLUXDB_PASSWORD: "${INFLUXDB_PASSWORD}"
+  INFLUXDB_PORT: "${INFLUXDB_PORT}"
+  INFLUXDB_USER: "${INFLUXDB_USER}"
 
+x-env-cirrus-api-common: &env-cirrus-api-common
+  <<:
+    - *env-api-django
+    - *env-api-huey-special
+    - *env-api-alerts
+    - *env-graylog-search
+    - *env-influxdb
+
+x-env-backend-app: &env-backend-app
+  CORS_ORIGIN_ALLOW_ALL: "${CORS_ORIGIN_ALLOW_ALL}"
+
+x-env-vigil: &env-vigil
+  VIGIL_NODE_ID_QUEUE_STUCK: "${VIGIL_NODE_ID_QUEUE_STUCK}"
+  VIGIL_NODE_ID_ZOMBIES: "${VIGIL_NODE_ID_ZOMBIES}"
+  VIGIL_PROBE_ID: "${VIGIL_PROBE_ID}"
+  VIGIL_TOKEN: "${VIGIL_TOKEN}"
+  VIGIL_URL: "${VIGIL_URL}"
+
+# cirrus-worker only
+x-env-cirrus-master: &env-cirrus-master
+  CIRRUS_API_TOKEN: "${CIRRUS_API_TOKEN}"
+  CIRRUS_MASTER_URL: "${CIRRUS_MASTER_URL}"
+
+x-env-graylog-gelf: &env-graylog-gelf
+  GRAYLOG_HOST: "${GRAYLOG_HOST}"
+  GRAYLOG_PORT: "${GRAYLOG_PORT}"
+
+x-env-worker-thumb: &env-worker-thumb
+  PROCESSING_QUEUE: "${PROCESSING_QUEUE}"
+  SHARED_DIR: "${SHARED_DIR}"
+  # 'combined' = updates over sb and api; 'api' = updates over api only
+  # also see x-env-sbs-outgoing for Service Bus outgoing configuration
+  STATUS_UPDATE_MODE: "${STATUS_UPDATE_MODE}"
+
+x-env-sbs-outgoing: &env-sbs-outgoing
+  # outgoing Service Bus configuration for STATUS_UPDATE_MODE=combined
+  SBS_CONN_EXTERNAL: "${SBS_CONN_EXTERNAL}"
+  SBS_QUEUE_OUTGOING: "${SBS_QUEUE_OUTGOING}"
+
+# common configuration for logging
 x-logging: &gelflogging
   driver: "gelf"
   options:
@@ -47,8 +113,9 @@ services:
     environment:
       <<:
         - *env-common
-        - *env-master-common
-      CORS_ORIGIN_ALLOW_ALL: "${CORS_ORIGIN_ALLOW_ALL}"
+        - *env-cirrus-api-common
+        # backend-app specific environment variables
+        - *env-backend-app
     stdin_open: true
     tty: true
     networks:
@@ -73,12 +140,9 @@ services:
     environment:
       <<:
         - *env-common
-        - *env-master-common
-      VIGIL_NODE_ID_QUEUE_STUCK: "${VIGIL_NODE_ID_QUEUE_STUCK}"
-      VIGIL_NODE_ID_ZOMBIES: "${VIGIL_NODE_ID_ZOMBIES}"
-      VIGIL_PROBE_ID: "${VIGIL_PROBE_ID}"
-      VIGIL_TOKEN: "${VIGIL_TOKEN}"
-      VIGIL_URL: "${VIGIL_URL}"
+        - *env-cirrus-api-common
+        # backend-queue specific environment variables
+        - *env-vigil
     stdin_open: true
     tty: true
     hostname: '{{.Service.Name}}-{{.Task.Slot}}'
@@ -91,18 +155,15 @@ services:
   worker-thumb:
     image: "{{IMAGE_WORKER}}"
     environment:
-      <<: *env-common
-      CIRRUS_API_TOKEN: "${CIRRUS_API_TOKEN}"
-      CIRRUS_MASTER_URL: "${CIRRUS_MASTER_URL}"
-      PROCESSING_QUEUE: "${PROCESSING_QUEUE}"
-      # worker-thumb's own Sentry DSN: replaces the RAVEN_DSN of x-env-common
+      <<:
+        - *env-common
+        # worker-thumb specific environment variables
+        - *env-cirrus-master
+        - *env-sbs-outgoing
+        - *env-graylog-gelf
+        - *env-worker-thumb
+      # worker-thumb's own Sentry DSN: replaces the RAVEN_DSN of x-env-sentry
       RAVEN_DSN: "${RAVEN_DSN__WORKER}"
-      SHARED_DIR: "${SHARED_DIR}"
-      STATUS_UPDATE_MODE: "${STATUS_UPDATE_MODE}"
-      GRAYLOG_HOST: "${GRAYLOG_HOST}"
-      GRAYLOG_PORT: "${GRAYLOG_PORT}"
-      SBS_CONN_EXTERNAL: "${SBS_CONN_EXTERNAL}"
-      SBS_QUEUE_OUTGOING: "${SBS_QUEUE_OUTGOING}"
     stdin_open: true
     volumes:
       - /mnt:/mnt
