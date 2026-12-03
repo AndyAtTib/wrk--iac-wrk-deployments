@@ -16,7 +16,7 @@ x-env-dart-api: &env-dart-api
 
 x-env-huey: &env-huey
   # backend-redis over the redis network
-  # the password is the `requirepass` in conf cirrus_redis_conf_20211215
+  # the password is the `requirepass` in config conf_redis (envs/redis.sops.conf)
   # url-encode the password if it contains special characters
   HUEY_REDIS_URL: "redis://:${REDIS_PASSWORD}@backend-redis:${REDIS_PORT}/1"
 
@@ -34,7 +34,7 @@ x-env-api-django: &env-api-django
 
 x-env-api-huey-special: &env-api-huey-special
   # only used if SPECIAL_QUEUE_ENABLED=True (defaults to off)
-  # the password is the `requirepass` in conf cirrus_redis_conf_20211215
+  # the password is the `requirepass` in config conf_redis (envs/redis.sops.conf)
   # url-encode the password if it contains special characters
   HUEY_REDIS_URL_SPECIAL: "redis://:${REDIS_PASSWORD}@backend-redis:${REDIS_PORT}/2"
 
@@ -118,8 +118,8 @@ networks:
     driver: overlay
 
 configs:
-  cirrus_redis_conf_20211215:
-    external: true
+  conf_redis:
+    external: true # created on the swarm from envs/redis.sops.conf (decrypted)
 
 services:
   backend-app:
@@ -204,7 +204,7 @@ services:
     stdin_open: true
     tty: true
     configs:
-      - source: cirrus_redis_conf_20211215 # a `requirepass` setting
+      - source: conf_redis # a `requirepass` setting
         target: /data/redis.conf
         uid: '999'
         gid: '999'
