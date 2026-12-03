@@ -67,8 +67,6 @@ x-env-cirrus-api-common: &env-cirrus-api-common
 
 x-env-backend-app: &env-backend-app
   CORS_ORIGIN_ALLOW_ALL: "${CORS_ORIGIN_ALLOW_ALL}"
-  # Traefik redirects http to https; in-stack workers call http://backend-app:9050 directly
-  SECURE_SSL_REDIRECT: "False"
 
 x-env-vigil: &env-vigil
   VIGIL_NODE_ID_QUEUE_STUCK: "${VIGIL_NODE_ID_QUEUE_STUCK}"
@@ -80,7 +78,8 @@ x-env-vigil: &env-vigil
 # cirrus-worker only
 x-env-cirrus-master: &env-cirrus-master
   CIRRUS_API_TOKEN: "${CIRRUS_API_TOKEN}"
-  CIRRUS_MASTER_URL: "http://backend-app:9050"
+  # Reaches Traefik inside the swarm: the lb stack gives Traefik this hostname as an alias on internal-backend-worker
+  CIRRUS_MASTER_URL: "https://${HOSTNAME_CIRRUS_INTERNAL}"
 
 x-env-graylog-gelf: &env-graylog-gelf
   GRAYLOG_HOST: "${GRAYLOG_HOST}"
@@ -105,16 +104,31 @@ x-logging: &gelflogging
     gelf-address: "${GELF_ADDRESS}"
     tag: '{{index .ContainerLabels "com.docker.swarm.service.name"}}/${GELF_ENV}'
 
+# One network per allowed flow: services that share no network cannot reach each other.
 networks:
-  # Inbound from the internet: Traefik (lb stack) -> backend-app
-  web:
+  # Created on the swarm before the stacks start (shared with the lb stack):
+  # Traefik -> backend-app; a normal overlay, so it is also backend-app's outbound route
+  web-backend-app:
     external: true
-  # Redis and its in-stack clients only; internal, so no internet access through it
-  redis:
+  # worker-thumb -> Traefik (-> backend-app); created with --internal
+  internal-backend-worker:
+    external: true
+
+  # backend-redis and one client each; internal, so no outbound route through them
+  internal-backend-redis-app:
     driver: overlay
     internal: true
-  # Outbound internet for the app services (database, Dart API, Sentry, Slack, Graylog, InfluxDB, Vigil, Service Bus)
-  egress:
+  internal-backend-redis-queue:
+    driver: overlay
+    internal: true
+  internal-backend-redis-thumb:
+    driver: overlay
+    internal: true
+
+  # Outbound only (database, Dart API, Sentry, Slack, Graylog, InfluxDB, Vigil, Service Bus, Blob storage); one member each
+  egress-backend-queue:
+    driver: overlay
+  egress-backend-thumb:
     driver: overlay
 
 configs:
@@ -133,17 +147,18 @@ services:
     stdin_open: true
     tty: true
     networks:
-      - web
-      - redis
-      - egress
+      - web-backend-app
+      - internal-backend-redis-app
     hostname: '{{.Service.Name}}-{{.Task.Slot}}'
     deploy:
+      mode: replicated
+      replicas: 1
       labels:
         - traefik.enable=true
         - traefik.http.routers.backend-app.rule=Host(`${HOSTNAME_CIRRUS_INTERNAL}`) || Host(`${HOSTNAME_CIRRUS_EXTERNAL}`)
         - traefik.http.routers.backend-app.entrypoints=https
         - traefik.http.services.backend-app.loadbalancer.server.port=9050
-        - traefik.swarm.network=web
+        - traefik.swarm.network=web-backend-app
         # DEV ONLY
         # If Imperva fronts the "external" hostname, it may try and redirect acme HTTP-01 http requests, and TLS-ALPN-01 requests may terminate at Imperva
         #   So we need to only serve a certificate for the "internal" hostname, even if this is not addressed to the pip by the public DNS.
@@ -171,11 +186,14 @@ services:
     stdin_open: true
     tty: true
     networks:
-      - redis
-      - egress
+      - internal-backend-redis-queue
+      - egress-backend-queue
     hostname: '{{.Service.Name}}-{{.Task.Slot}}'
     logging:
       <<: *gelflogging
+    deploy:
+      mode: replicated
+      replicas: 1
 
   # This worker only handles thumbnails.
   # Layout preflights, pdf preflights and separations are done on Macs,
@@ -192,16 +210,23 @@ services:
         - *env-worker-thumb
     stdin_open: true
     volumes:
+      # WARNING: this is the host's /mnt directory mounted into the container
+      # if this needs sharing across replicas then multi-vm swarms may run into issues.
       - /mnt:/mnt
     # dns:
     #   - 1.1.1.1
     tty: true
     networks:
-      - redis
-      - egress
+      - internal-backend-worker
+      - internal-backend-redis-thumb
+      - egress-backend-thumb
     hostname: '{{.Service.Name}}-{{.Task.Slot}}'
     logging:
       <<: *gelflogging
+    deploy:
+      mode: replicated
+      # for prod: replicas: 4
+      replicas: 1
 
   # Task queue backend for Cirrus API
   backend-redis:
@@ -216,6 +241,11 @@ services:
         uid: '999'
         gid: '999'
     networks:
-      - redis
+      - internal-backend-redis-app
+      - internal-backend-redis-queue
+      - internal-backend-redis-thumb
     logging:
       <<: *gelflogging
+    deploy:
+      mode: replicated
+      replicas: 1
