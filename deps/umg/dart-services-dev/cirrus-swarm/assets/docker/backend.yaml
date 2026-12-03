@@ -142,9 +142,18 @@ services:
         - traefik.enable=true
         - traefik.http.routers.backend-app.rule=Host(`${HOSTNAME_CIRRUS_INTERNAL}`) || Host(`${HOSTNAME_CIRRUS_EXTERNAL}`)
         - traefik.http.routers.backend-app.entrypoints=https
-        - traefik.http.routers.backend-app.tls.certresolver=letsencrypt
         - traefik.http.services.backend-app.loadbalancer.server.port=9050
         - traefik.swarm.network=web
+        # DEV ONLY
+        # If Imperva fronts the "external" hostname, it may try and redirect acme HTTP-01 http requests, and TLS-ALPN-01 requests may terminate at Imperva
+        #   So we need to only serve a certificate for the "internal" hostname, even if this is not addressed to the pip by the public DNS.
+        #   Imperva tolerates mismatched certs in legacy "non-SNI" mode.
+        # Therefore:
+        # - use tls.domains to replace the domains taken from the router rule.
+        # - a router with its own tls settings does not inherit the entrypoint's certResolver, so set it here.
+        # - the external hostname is then served Traefik's default certificate, set in lb.yaml (HOSTNAME_CERT_DEFAULT)
+        - traefik.http.routers.backend-app.tls.certresolver=dnsresolver
+        - traefik.http.routers.backend-app.tls.domains[0].main=${HOSTNAME_CIRRUS_INTERNAL}
     logging:
       <<: *gelflogging
 
