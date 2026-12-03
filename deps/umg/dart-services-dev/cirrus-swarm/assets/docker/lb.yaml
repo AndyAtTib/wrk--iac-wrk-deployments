@@ -1,21 +1,44 @@
 version: '3.5'
 
+x-env-acme-auth: &env-acme-auth
+  AZURE_AUTH_METHOD: msi
+  AZURE_SUBSCRIPTION_ID: "${AZURE_SUBSCRIPTION_ID}"
+  AZURE_RESOURCE_GROUP: "${AZURE_RESOURCE_GROUP}"
+  AZURE_ZONE_NAME: "${AZURE_ZONE_NAME}"
+
 services:
   traefik:
     image: "{{IMAGE_TRAEFIK}}"
+    environment:
+      <<:
+        - *env-acme-auth
     command:
-      --providers.swarm=true
-      --providers.swarm.watch=true
-      --providers.swarm.exposedByDefault=false
-      --providers.file.filename=/etc/traefik/dynamic/tls.yaml
-      --entryPoints.http.address=:80
-      --entryPoints.http.http.redirections.entryPoint.to=https
-      --entryPoints.http.http.redirections.entryPoint.scheme=https
-      --entryPoints.https.address=:443
-      --api=true
-      --certificatesResolvers.letsencrypt.acme.storage=/data/acme.json
-      --certificatesResolvers.letsencrypt.acme.httpChallenge.entryPoint=http
-      --certificatesResolvers.letsencrypt.acme.email=${ACME_EMAIL}
+      - --providers.swarm=true
+      - --providers.swarm.watch=true
+      - --providers.swarm.exposedByDefault=false
+      - --providers.file.filename=/etc/traefik/dynamic/tls.yaml
+      - --entryPoints.http.address=:80
+      - --entryPoints.http.http.redirections.entryPoint.to=https
+      - --entryPoints.http.http.redirections.entryPoint.scheme=https
+      - --entryPoints.https.address=:443
+      - --api=true
+      # ACME resolvers (can also set in service routing/dynamic config at traefik.http.routers.<name>.tls.certresolver=...)
+      - --entryPoints.https.http.tls.certResolver=dnsresolver
+      ## DNS-01 via the VM's managed identity
+      ### general
+      #- --certificatesResolvers.dnsresolver.acme.caServer=https://acme-staging-v02.api.letsencrypt.org/directory
+      - --certificatesResolvers.dnsresolver.acme.caServer=https://acme-v02.api.letsencrypt.org/directory
+      #- --certificatesResolvers.dnsresolver.acme.caServer=https://dv.acme-v02.test-api.pki.goog/directory
+      #- --certificatesResolvers.dnsresolver.acme.caServer=https://dv.acme-v02.api.pki.goog/directory
+      #- --certificatesResolvers.dnsresolver.acme.eab=true
+      #- --certificatesResolvers.dnsresolver.acme.eab.kid=
+      #- --certificatesResolvers.dnsresolver.acme.eab.hmacEncoded=
+      - --certificatesResolvers.dnsresolver.acme.email=${ACME_EMAIL}
+      - --certificatesResolvers.dnsresolver.acme.storage=/data/acme.json
+      ### dnschallenge specific
+      - --certificatesResolvers.dnsresolver.acme.dnsChallenge=true
+      - --certificatesResolvers.dnsresolver.acme.dnsChallenge.provider=azuredns
+      - --certificatesResolvers.dnsresolver.acme.dnsChallenge.resolvers=1.1.1.1:53,8.8.8.8:53
     ports:
       - "80:80"
       - "443:443"
@@ -32,13 +55,15 @@ services:
         - traefik.enable=true
         - traefik.http.routers.traefik-dashboard.rule=Host(`${HOSTNAME_CIRRUS_LB_SWARM}`)
         - traefik.http.routers.traefik-dashboard.entrypoints=https
-        - traefik.http.routers.traefik-dashboard.tls.certresolver=letsencrypt
         - traefik.http.routers.traefik-dashboard.service=api@internal
         - traefik.http.routers.traefik-dashboard.middlewares=traefik-dashboard-auth
         - traefik.http.middlewares.traefik-dashboard-auth.basicauth.users=${TRAEFIK_USER}:${TRAEFIK_PASSWORD}
         # Swarm mode needs a port on every service; api@internal does not use it
         - traefik.http.services.traefik-dashboard.loadbalancer.server.port=8080
         - traefik.swarm.network=web
+        # Traefik's default certificate: served when the client sends no SNI, or an SNI that no certificate matches (e.g. HOSTNAME_CIRRUS_EXTERNAL)
+        - traefik.tls.stores.default.defaultgeneratedcert.resolver=dnsresolver
+        - traefik.tls.stores.default.defaultgeneratedcert.domain.main=${HOSTNAME_CERT_DEFAULT}
 
 configs:
   conf_traefik:
