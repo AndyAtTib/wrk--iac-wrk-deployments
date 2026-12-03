@@ -18,7 +18,7 @@ x-env-huey: &env-huey
   # backend-redis over the redis network
   # the password is the `requirepass` in config conf_redis (envs/redis.sops.conf)
   # url-encode the password if it contains special characters
-  HUEY_REDIS_URL: "redis://:${REDIS_PASSWORD}@backend-redis:${REDIS_PORT}/1"
+  HUEY_REDIS_URL: "redis://:${REDIS_PASSWORD}@backend-redis:${REDIS_INTERNAL_PORT}/1"
 
 x-env-common: &env-common
   <<:
@@ -36,7 +36,7 @@ x-env-api-huey-special: &env-api-huey-special
   # only used if SPECIAL_QUEUE_ENABLED=True (defaults to off)
   # the password is the `requirepass` in config conf_redis (envs/redis.sops.conf)
   # url-encode the password if it contains special characters
-  HUEY_REDIS_URL_SPECIAL: "redis://:${REDIS_PASSWORD}@backend-redis:${REDIS_PORT}/2"
+  HUEY_REDIS_URL_SPECIAL: "redis://:${REDIS_PASSWORD}@backend-redis:${REDIS_INTERNAL_PORT}/2"
 
 # Slack task alerts; BUILD_LABEL and SITE_URL are also required at start-up
 x-env-api-alerts: &env-api-alerts
@@ -112,6 +112,9 @@ networks:
     external: true
   # worker-thumb -> Traefik (-> backend-app); created with --internal
   internal-backend-worker:
+    external: true
+  # Traefik -> backend-redis, for temporary admin access; created with --internal
+  web-backend-redis:
     external: true
 
   # backend-redis and one client each; internal, so no outbound route through them
@@ -231,8 +234,8 @@ services:
   # Task queue backend for Cirrus API
   backend-redis:
     image: local-image-cache/redis:6.2.6
-    # --port ${REDIS_PORT}: non-standard port; arguments after the config file override it. e.g. --port 6379
-    command: redis-server /data/redis.conf --port ${REDIS_PORT}
+    # --port ${REDIS_INTERNAL_PORT}: non-standard port; arguments after the config file override it. e.g. --port 6379
+    command: redis-server /data/redis.conf --port ${REDIS_INTERNAL_PORT}
     stdin_open: true
     tty: true
     configs:
@@ -244,8 +247,22 @@ services:
       - internal-backend-redis-app
       - internal-backend-redis-queue
       - internal-backend-redis-thumb
+      - web-backend-redis
     logging:
       <<: *gelflogging
     deploy:
       mode: replicated
       replicas: 1
+      # TEMPORARY ADMIN ACCESS ONLY: routes Traefik's `redis` entry point (TLS, port ${REDIS_PUBLIC_PORT}) to Redis.
+      # - Keep these labels commented out except during an admin session.
+      # - Must be used with a corresponding temporary NSG rule, for defence-in-depth.
+      # - Access must be through the ILB only, never the public LB.
+      # These are service labels: adding or removing them does not restart Redis.
+      # Client: redis-cli --tls --sni ${HOSTNAME_CIRRUS_REDIS} -h ${HOSTNAME_CIRRUS_REDIS} -p ${REDIS_PUBLIC_PORT} --askpass
+      # labels:
+      #   - traefik.enable=true
+      #   - traefik.tcp.routers.backend-redis.rule=HostSNI(`${HOSTNAME_CIRRUS_REDIS}`)
+      #   - traefik.tcp.routers.backend-redis.entrypoints=redis
+      #   - traefik.tcp.routers.backend-redis.tls.certresolver=dnsresolver
+      #   - traefik.tcp.services.backend-redis.loadbalancer.server.port=${REDIS_INTERNAL_PORT}
+      #   - traefik.swarm.network=web-backend-redis

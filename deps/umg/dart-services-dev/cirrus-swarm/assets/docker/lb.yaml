@@ -21,6 +21,8 @@ services:
       - --entryPoints.http.http.redirections.entryPoint.to=https
       - --entryPoints.http.http.redirections.entryPoint.scheme=https
       - --entryPoints.https.address=:443
+      # Redis admin access over TLS. Leads nowhere unless the router labels on backend-redis (backend stack) are enabled.
+      - --entryPoints.redis.address=:${REDIS_PUBLIC_PORT}
       - --api=true
       # ACME resolvers (can also set in service routing/dynamic config at traefik.http.routers.<name>.tls.certresolver=...)
       - --entryPoints.https.http.tls.certResolver=dnsresolver
@@ -42,8 +44,11 @@ services:
     ports:
       - "80:80"
       - "443:443"
+      # Redis admin entry point: reach it through the ILB only, never the public LB; no NSG or LB rule except during an admin session
+      - "${REDIS_PUBLIC_PORT}:${REDIS_PUBLIC_PORT}"
     networks:
       web-backend-app:
+      web-backend-redis:
       internal-backend-worker:
         # worker-thumb calls the API by this hostname; inside the swarm it resolves to Traefik
         aliases:
@@ -90,4 +95,7 @@ networks:
     external: true
   # worker-thumb -> Traefik; created with --internal
   internal-backend-worker:
+    external: true
+  # Traefik -> backend-redis, for temporary admin access; created with --internal
+  web-backend-redis:
     external: true
