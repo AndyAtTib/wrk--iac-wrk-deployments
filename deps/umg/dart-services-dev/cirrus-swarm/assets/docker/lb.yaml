@@ -43,7 +43,11 @@ services:
       - "80:80"
       - "443:443"
     networks:
-      - web
+      web-backend-app:
+      internal-backend-worker:
+        # worker-thumb calls the API by this hostname; inside the swarm it resolves to Traefik
+        aliases:
+          - "${HOSTNAME_CIRRUS_INTERNAL}"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - traefik_acme:/data
@@ -51,6 +55,13 @@ services:
       - source: conf_traefik # TLS min version and cipher suites (file provider)
         target: /etc/traefik/dynamic/tls.yaml
     deploy:
+      mode: replicated
+      # one replica only: acme.json is on a node-local volume
+      replicas: 1
+      placement:
+        # the swarm provider reads the swarm API through docker.sock, which only manager nodes serve
+        constraints:
+          - node.role == manager
       labels:
         - traefik.enable=true
         - traefik.http.routers.traefik-dashboard.rule=Host(`${HOSTNAME_CIRRUS_LB_SWARM}`)
@@ -60,7 +71,7 @@ services:
         - traefik.http.middlewares.traefik-dashboard-auth.basicauth.users=${TRAEFIK_USER}:${TRAEFIK_PASSWORD}
         # Swarm mode needs a port on every service; api@internal does not use it
         - traefik.http.services.traefik-dashboard.loadbalancer.server.port=8080
-        - traefik.swarm.network=web
+        - traefik.swarm.network=web-backend-app
         # Traefik's default certificate: served when the client sends no SNI, or an SNI that no certificate matches (e.g. HOSTNAME_CIRRUS_EXTERNAL)
         - traefik.tls.stores.default.defaultgeneratedcert.resolver=dnsresolver
         - traefik.tls.stores.default.defaultgeneratedcert.domain.main=${HOSTNAME_CERT_DEFAULT}
@@ -72,6 +83,11 @@ configs:
 volumes:
   traefik_acme:
 
+# Created on the swarm before the stacks start (shared with the backend stack)
 networks:
-  web:
+  # Traefik -> backend-app; a normal overlay
+  web-backend-app:
+    external: true
+  # worker-thumb -> Traefik; created with --internal
+  internal-backend-worker:
     external: true
