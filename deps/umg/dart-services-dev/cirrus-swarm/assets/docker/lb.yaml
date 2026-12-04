@@ -73,7 +73,7 @@ services:
         - traefik.http.routers.traefik-dashboard.entrypoints=https
         - traefik.http.routers.traefik-dashboard.service=api@internal
         - traefik.http.routers.traefik-dashboard.middlewares=traefik-dashboard-auth
-        - traefik.http.middlewares.traefik-dashboard-auth.basicauth.users=${TRAEFIK_USER}:${TRAEFIK_PASSWORD}
+        - traefik.http.middlewares.traefik-dashboard-auth.basicauth.users=${TRAEFIK_DASHBOARD_USERS}
         # Swarm mode needs a port on every service; api@internal does not use it
         - traefik.http.services.traefik-dashboard.loadbalancer.server.port=8080
         - traefik.swarm.network=web-backend-app
