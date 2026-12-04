@@ -18,7 +18,7 @@ x-env-huey: &env-huey
   # backend-redis over the redis network
   # the password is the `requirepass` in config conf_redis (envs/redis.sops.conf)
   # url-encode the password if it contains special characters
-  HUEY_REDIS_URL: "redis://:${REDIS_PASSWORD}@backend-redis:${REDIS_INTERNAL_PORT}/1"
+  HUEY_REDIS_URL: "${HUEY_REDIS_URL}"
 
 x-env-common: &env-common
   <<:
@@ -36,7 +36,7 @@ x-env-api-huey-special: &env-api-huey-special
   # only used if SPECIAL_QUEUE_ENABLED=True (defaults to off)
   # the password is the `requirepass` in config conf_redis (envs/redis.sops.conf)
   # url-encode the password if it contains special characters
-  HUEY_REDIS_URL_SPECIAL: "redis://:${REDIS_PASSWORD}@backend-redis:${REDIS_INTERNAL_PORT}/2"
+  HUEY_REDIS_URL_SPECIAL: "${HUEY_REDIS_URL_SPECIAL}"
 
 # Slack task alerts; BUILD_LABEL and SITE_URL are also required at start-up
 x-env-api-alerts: &env-api-alerts
