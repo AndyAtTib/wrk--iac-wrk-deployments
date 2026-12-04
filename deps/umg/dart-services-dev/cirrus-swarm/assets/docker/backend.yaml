@@ -1,4 +1,4 @@
-version: '3.5'
+version: '3.8'
 
 # Secrets: every secret value is a swarm secret, created on the swarm before the stack starts, from the
 # environment's secrets file (see envs/secrets.tmpl.yaml): one secret per key, named as the key. A service lists the
