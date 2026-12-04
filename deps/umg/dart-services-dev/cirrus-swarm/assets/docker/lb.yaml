@@ -59,6 +59,9 @@ services:
     configs:
       - source: conf_traefik # TLS min version and cipher suites (file provider)
         target: /etc/traefik/dynamic/tls.yaml
+    secrets:
+      # Do not set uid/gid/mode: this container runs as root. Only change if its user becomes non-root.
+      - TRAEFIK_DASHBOARD_USERS # the dashboard's basic auth users file
     deploy:
       mode: replicated
       # one replica only: acme.json is on a node-local volume
@@ -73,7 +76,7 @@ services:
         - traefik.http.routers.traefik-dashboard.entrypoints=https
         - traefik.http.routers.traefik-dashboard.service=api@internal
         - traefik.http.routers.traefik-dashboard.middlewares=traefik-dashboard-auth
-        - traefik.http.middlewares.traefik-dashboard-auth.basicauth.users=${TRAEFIK_DASHBOARD_USERS:?required}
+        - traefik.http.middlewares.traefik-dashboard-auth.basicauth.usersfile=/run/secrets/TRAEFIK_DASHBOARD_USERS
         # Swarm mode needs a port on every service; api@internal does not use it
         - traefik.http.services.traefik-dashboard.loadbalancer.server.port=8080
         - traefik.swarm.network=web-backend-app
@@ -84,6 +87,13 @@ services:
 configs:
   conf_traefik:
     external: true # created on the swarm from envs/traefik.yaml
+
+# Created on the swarm before the stack starts, from the environment's secrets file (see envs/secrets.tmpl.yaml):
+# one secret per key, named as the key. No secret value is in this file or in the service definition.
+secrets:
+  # `user:hash` lines (htpasswd format)
+  TRAEFIK_DASHBOARD_USERS:
+    external: true
 
 volumes:
   traefik_acme:
