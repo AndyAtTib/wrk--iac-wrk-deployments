@@ -1,18 +1,26 @@
 deployment_name: dart-web-dev-drtmvc
 configs:
-    description: 1.2.0+Branch.master.Sha.6c0bc2d333d0fc6d1172ed432284fa5f9e9c4ddf
-    version: 6c0bc2d333d0fc6d1172ed432284fa5f9e9c4ddf
+    description: 1.7.0-alpha.61+Branch.develop.Sha.b4ec682a5bb4ff9f068647ef275706d84428b9fc
+    version: b4ec682a5bb4ff9f068647ef275706d84428b9fc
 layers:
     "1":
+        config: az/c-pip-basic
+        tfvar_files:
+            - az-c-pip-basic-001.sops.tfvars.yaml
+        st_id: ENC[AES256_GCM,data:kcRm3WJKfSyYGmwD4+I4NnnI/L0qMvlMjjXZZ43vV+1B1zu/iY5QFqjnAs0qVXXvp0cvZFS+3GPdWBAeM0yFi2SvHpuN+76H4sbjmwoG8Zlhgiv0+lMHnHprd9ECFMnzQcMAkANG14ZRxJS9q4RmUYZt8UKAJxtxsogR3R+Oinf8mIOVV7qfO7R71FbS1F3uliX79PuB2y7Y4C8=,iv:IwBrrjXCCUPewvLjpl5BnbjRezCsPSW6iL9Al45vWYA=,tag:S2YWRx/fXOWV6LNPLXMi3A==,type:str]
+        apply_args:
+            e: layer01pip
+    "2":
         config: az/c-cses
         tfvar_files:
             - az-c-cses-001.sops.tfvars.yaml
-        st_id: ENC[AES256_GCM,data:kcRm3WJKfSyYGmwD4+I4NnnI/L0qMvlMjjXZZ43vV+1B1zu/iY5QFqjnAs0qVXXvp0cvZFS+3GPdWBAeM0yFi2SvHpuN+76H4sbjmwoG8Zlhgiv0+lMHnHprd9ECFMnzQcMAkANG14ZRxJS9q4RmUYZt8UKAJxtxsogR3R+Oinf8mIOVV7qfO7R71FbS1F3uliX79PuB2y7Y4C8=,iv:IwBrrjXCCUPewvLjpl5BnbjRezCsPSW6iL9Al45vWYA=,tag:S2YWRx/fXOWV6LNPLXMi3A==,type:str]
+            - az-c-cses-001-ilb.sops.tfvars.yaml
+        st_id: ENC[AES256_GCM,data:uEoDx8Qq8fcyEAvUmY6LYz0gBb3NH4YTgxsC6SVyUYT52moBMT+lHIUV0yrhISvdhEuFjjm4HPO6jbrgk4TNOIW1ve3MWGHpjx0ecLPudVzyGk7KErK7elvzQquanII6CQyvjUeEm5VoNrsbNSTIHOONcW77gWNu9DvrYIqOs6/DXVAs6eODWIuTBE92Pje+KuXMGG89JhBIk5M=,iv:UMUNuAgIDo4N83O64ONVztrMUba2fC0hR/5QPBqNtzA=,tag:Ub1LH1f/1P6dtnTlAqLpVQ==,type:str]
         apply_args:
             e: layer01
 sops:
-    lastmodified: "2026-08-10T18:39:02Z"
-    mac: ENC[AES256_GCM,data:+URY20bnjR3q5l822f03sRE7G4+Ssc/ftzivXaDWLPxF025BFyg497/2DdOKSz3N+v81s7tMZobvTMyaZA+TcJVNj7KA2ar2wo96R4L099WpzMM2Ln+Vd7uTHdA/P64POGCBWyx9DFeH+vHuThTIUQtTda/E5fm7PDmX3n4ROF8=,iv:/Z3imr152Yrk86GJh95nzbXiDJmZgrBpoy5dmF6tAb8=,tag:NiWuG+Utpp8j6KH3sbGZDw==,type:str]
+    lastmodified: "2026-11-28T12:10:52Z"
+    mac: ENC[AES256_GCM,data:eaSHzB/XCe0eeMQXCoR6AyT979zdF+w0/V7ZSUuWZ/uS/S3ACYO7aSqbT2wR7TWqUwW6o5ZkTtsfyCOcElsm71TkiyyMVL1AK4muuRXKHP+HICKoZ0kWjrPvp+l1TAIeycYXdzFcqpWP3xN5pRCusceJycmHLFTbjezIHGJxGB0=,iv:WrBucjBf8I9jXUNn7RxJfDN9Qi8VybawNRyFb99eb7E=,tag:AvxdQmCAz3QEHfNXsk5pbg==,type:str]
     pgp:
         - created_at: "2026-05-14T23:22:15Z"
           enc: |-
