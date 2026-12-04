@@ -5,18 +5,18 @@
 # environment of the process that runs it and does not read a .env file, so stage 2 loads this file and passes it on:
 #
 #   - ansible.builtin.include_vars: { file: values.yaml, name: stack_values }
-#   - ansible.builtin.include_vars: { file: secrets.yaml, name: stack_secrets }   # with no_log: true
-#   - the deploy task takes `environment: "{{ stack_values | combine(stack_secrets) }}"`
+#   - the deploy task takes `environment: "{{ stack_values }}"`
+#
+# The secret values do not go this way: they are swarm secrets (see secrets.tmpl.yaml).
 #
 # Rules:
 # - one flat map, KEY: "value"; quote every value, so that numbers and booleans stay strings
 # - a `$` is taken as it is: do not double it
-# - an unset key renders as an empty string without an error: keep the keys in step with the stack files
+# - every key is required: a missing or empty one fails the deploy (`${KEY:?required}` in the stack files)
 # - a value that contains `{{` or `{%` is read by Ansible as a Jinja template
 #
 # The sections follow the anchors of the stack files, in their order. A key is listed once, under the first
-# anchor that uses it. An anchor whose values are all secret is only in the secrets file.
-# A value that embeds a secret (a URL with a password) is in the secrets file whole.
+# anchor that uses it. A value that embeds a secret (a URL with a password) is in the secrets file whole.
 
 # ===== lb.yaml =====
 

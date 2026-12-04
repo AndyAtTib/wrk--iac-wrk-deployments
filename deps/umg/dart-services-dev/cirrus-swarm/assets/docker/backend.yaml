@@ -1,66 +1,78 @@
 version: '3.5'
 
+# Secrets: every secret value is a swarm secret, created on the swarm before the stack starts, from the
+# environment's secrets file (see envs/secrets.tmpl.yaml): one secret per key, named as the key. A service lists the
+# ones it reads (`secrets:`), and its containers get each as a file under /run/secrets/. No secret value is in
+# this file or in a service definition, so `docker service inspect` and `docker inspect` do not show one.
+#
+# cirrus-api and cirrus-worker read env vars, so their services start through this loader. It exports every
+# secret file whose name is an env var name (upper case, digits and `_` only), then starts the command that
+# follows it. A `$$` is a literal `$`, kept away from the stack file's own `${...}` placeholders.
+x-load-secrets: &load-secrets >-
+  for f in /run/secrets/*; do
+  n=$${f##*/};
+  case "$$n" in *[!A-Z0-9_]*) continue ;; esac;
+  export "$$n=$$(cat "$$f")";
+  done;
+  exec "$$@"
+
 # Env var groups: one anchor per concern, grouped into common blocks to be shared across services as relevant.
+# The secret env vars of a group are not set here: a `# secret:` comment names each one in its group, and the
+# `secrets:` list of each service passes it.
 
 # Shared by cirrus-api (backend-*) and cirrus-worker (worker-*)
 x-env-python: &env-python
   PYTHONUNBUFFERED: "${PYTHONUNBUFFERED:?required}"
 
 x-env-sentry: &env-sentry
-  RAVEN_DSN: "${RAVEN_DSN:?required}"
   RAVEN_ENV: "${RAVEN_ENV:?required}"
+  # secret: RAVEN_DSN (worker-thumb: RAVEN_DSN__WORKER, its own Sentry DSN)
 
 x-env-dart-api: &env-dart-api
-  DART_API_KEY: "${DART_API_KEY:?required}"
   DART_API_URL: "${DART_API_URL:?required}" # API is on 8081 port
+  # secret: DART_API_KEY
 
-x-env-huey: &env-huey
-  # backend-redis over the redis network
-  # the password is the `requirepass` in config conf_redis (envs/redis.sops.conf)
-  # url-encode the password if it contains special characters
-  HUEY_REDIS_URL: "${HUEY_REDIS_URL:?required}"
+# x-env-huey: no plain env vars, so no anchor
+#   backend-redis over the redis network, with the `requirepass` of secret secfile_redis as the password
+#   secret: HUEY_REDIS_URL
 
 x-env-common: &env-common
   <<:
     - *env-python
     - *env-sentry
     - *env-dart-api
-    - *env-huey
 
 # cirrus-api only
 x-env-api-django: &env-api-django
-  DATABASE_URL: "${DATABASE_URL:?required}"
   DJANGO_SETTINGS_MODULE: "${DJANGO_SETTINGS_MODULE:?required}"
+  # secret: DATABASE_URL
 
-x-env-api-huey-special: &env-api-huey-special
-  # only used if SPECIAL_QUEUE_ENABLED=True (defaults to off)
-  # the password is the `requirepass` in config conf_redis (envs/redis.sops.conf)
-  # url-encode the password if it contains special characters
-  HUEY_REDIS_URL_SPECIAL: "${HUEY_REDIS_URL_SPECIAL:?required}"
+# x-env-api-huey-special: no plain env vars, so no anchor
+#   only used if SPECIAL_QUEUE_ENABLED=True (defaults to off)
+#   secret: HUEY_REDIS_URL_SPECIAL
 
 # Slack task alerts; BUILD_LABEL and SITE_URL are also required at start-up
 x-env-api-alerts: &env-api-alerts
   BUILD_LABEL: "${BUILD_LABEL:?required}"
   DART_FRONT_URL: "${DART_FRONT_URL:?required}" # Frontend Dart is on default port
   SITE_URL: "${SITE_URL:?required}"
-  SLACK_HOOK_URL: "${SLACK_HOOK_URL:?required}"
+  # secret: SLACK_HOOK_URL
 
 x-env-graylog-search: &env-graylog-search
-  GRAYLOG_AUTH: "${GRAYLOG_AUTH:?required}"
   GRAYLOG_URL: "${GRAYLOG_URL:?required}"
+  # secret: GRAYLOG_AUTH
 
 x-env-influxdb: &env-influxdb
   INFLUXDB_DATABASE: "${INFLUXDB_DATABASE:?required}"
   INFLUXDB_DISABLED: "${INFLUXDB_DISABLED:?required}"
   INFLUXDB_HOST: "${INFLUXDB_HOST:?required}"
-  INFLUXDB_PASSWORD: "${INFLUXDB_PASSWORD:?required}"
   INFLUXDB_PORT: "${INFLUXDB_PORT:?required}"
   INFLUXDB_USER: "${INFLUXDB_USER:?required}"
+  # secret: INFLUXDB_PASSWORD
 
 x-env-cirrus-api-common: &env-cirrus-api-common
   <<:
     - *env-api-django
-    - *env-api-huey-special
     - *env-api-alerts
     - *env-graylog-search
     - *env-influxdb
@@ -72,14 +84,14 @@ x-env-vigil: &env-vigil
   VIGIL_NODE_ID_QUEUE_STUCK: "${VIGIL_NODE_ID_QUEUE_STUCK:?required}"
   VIGIL_NODE_ID_ZOMBIES: "${VIGIL_NODE_ID_ZOMBIES:?required}"
   VIGIL_PROBE_ID: "${VIGIL_PROBE_ID:?required}"
-  VIGIL_TOKEN: "${VIGIL_TOKEN:?required}"
   VIGIL_URL: "${VIGIL_URL:?required}"
+  # secret: VIGIL_TOKEN
 
 # cirrus-worker only
 x-env-cirrus-master: &env-cirrus-master
-  CIRRUS_API_TOKEN: "${CIRRUS_API_TOKEN:?required}"
   # Reaches Traefik inside the swarm: the lb stack gives Traefik this hostname as an alias on internal-backend-worker
   CIRRUS_MASTER_URL: "https://${HOSTNAME_CIRRUS_INTERNAL:?required}"
+  # secret: CIRRUS_API_TOKEN
 
 x-env-graylog-gelf: &env-graylog-gelf
   GRAYLOG_HOST: "${GRAYLOG_HOST:?required}"
@@ -94,8 +106,8 @@ x-env-worker-thumb: &env-worker-thumb
 
 x-env-sbs-outgoing: &env-sbs-outgoing
   # outgoing Service Bus configuration for STATUS_UPDATE_MODE=combined
-  SBS_CONN_EXTERNAL: "${SBS_CONN_EXTERNAL:?required}"
   SBS_QUEUE_OUTGOING: "${SBS_QUEUE_OUTGOING:?required}"
+  # secret: SBS_CONN_EXTERNAL
 
 # common configuration for logging
 x-logging: &gelflogging
@@ -134,9 +146,40 @@ networks:
   egress-backend-thumb:
     driver: overlay
 
-configs:
-  conf_redis:
-    external: true # created on the swarm from envs/redis.sops.conf (decrypted)
+# Created on the swarm before the stack starts (see "Secrets" at the top)
+secrets:
+  # the Redis config with its `requirepass`, from envs/redis.sops.conf (decrypted)
+  secfile_redis:
+    external: true
+  # one per key of the environment's secrets file
+  RAVEN_DSN:
+    external: true
+  DART_API_KEY:
+    external: true
+  # backend-redis over the redis network, with the `requirepass` of secfile_redis as the password
+  HUEY_REDIS_URL:
+    external: true
+  # only used if SPECIAL_QUEUE_ENABLED=True (defaults to off)
+  HUEY_REDIS_URL_SPECIAL:
+    external: true
+  DATABASE_URL:
+    external: true
+  SLACK_HOOK_URL:
+    external: true
+  GRAYLOG_AUTH:
+    external: true
+  INFLUXDB_PASSWORD:
+    external: true
+  VIGIL_TOKEN:
+    external: true
+  CIRRUS_API_TOKEN:
+    external: true
+  # outgoing Service Bus connection for STATUS_UPDATE_MODE=combined
+  SBS_CONN_EXTERNAL:
+    external: true
+  # per service: worker-thumb's own Sentry DSN
+  RAVEN_DSN__WORKER:
+    external: true
 
 services:
   backend-app:
@@ -147,6 +190,20 @@ services:
         - *env-cirrus-api-common
         # backend-app specific environment variables
         - *env-backend-app
+    # the secrets loader, then the image's own start command
+    command: ["bash", "-c", *load-secrets, "load-secrets", "./deploy/docker/web-entrypoint.sh"]
+    secrets:
+      # Do not set uid/gid/mode: this container runs as root. Only change if its user becomes non-root.
+      # x-env-common
+      - RAVEN_DSN
+      - DART_API_KEY
+      - HUEY_REDIS_URL
+      # x-env-cirrus-api-common
+      - DATABASE_URL
+      - HUEY_REDIS_URL_SPECIAL
+      - SLACK_HOOK_URL
+      - GRAYLOG_AUTH
+      - INFLUXDB_PASSWORD
     stdin_open: true
     tty: true
     networks:
@@ -178,14 +235,28 @@ services:
   # Cirrus periodic tasks (monitoring mainly)
   backend-queue:
     image: "{{IMAGE_QUEUE}}"
-    command:
-      - ./deploy/docker/queue-entrypoint.sh
+    # the secrets loader, then the queue's start command
+    command: ["bash", "-c", *load-secrets, "load-secrets", "./deploy/docker/queue-entrypoint.sh"]
     environment:
       <<:
         - *env-common
         - *env-cirrus-api-common
         # backend-queue specific environment variables
         - *env-vigil
+    secrets:
+      # Do not set uid/gid/mode: this container runs as root. Only change if its user becomes non-root.
+      # x-env-common
+      - RAVEN_DSN
+      - DART_API_KEY
+      - HUEY_REDIS_URL
+      # x-env-cirrus-api-common
+      - DATABASE_URL
+      - HUEY_REDIS_URL_SPECIAL
+      - SLACK_HOOK_URL
+      - GRAYLOG_AUTH
+      - INFLUXDB_PASSWORD
+      # x-env-vigil
+      - VIGIL_TOKEN
     stdin_open: true
     tty: true
     networks:
@@ -211,8 +282,20 @@ services:
         - *env-sbs-outgoing
         - *env-graylog-gelf
         - *env-worker-thumb
-      # worker-thumb's own Sentry DSN: replaces the RAVEN_DSN of x-env-sentry
-      RAVEN_DSN: "${RAVEN_DSN__WORKER:?required}"
+    # the secrets loader, then the image's own start command
+    command: ["bash", "-c", *load-secrets, "load-secrets", "honcho", "-f", "Procfile.docker", "start"]
+    secrets:
+      # Do not set uid/gid/mode: this container runs as root. Only change if its user becomes non-root.
+      # x-env-common (its RAVEN_DSN is RAVEN_DSN__WORKER, below)
+      - DART_API_KEY
+      - HUEY_REDIS_URL
+      # x-env-cirrus-master
+      - CIRRUS_API_TOKEN
+      # x-env-sbs-outgoing
+      - SBS_CONN_EXTERNAL
+      # worker-thumb specific: under the env var name its code reads
+      - source: RAVEN_DSN__WORKER
+        target: RAVEN_DSN
     stdin_open: true
     volumes:
       # WARNING: this is the host's /mnt directory mounted into the container
@@ -237,14 +320,15 @@ services:
   backend-redis:
     image: "{{IMAGE_REDIS}}"
     # --port ${REDIS_INTERNAL_PORT}: non-standard port; arguments after the config file override it. e.g. --port 6379
-    command: redis-server /data/redis.conf --port ${REDIS_INTERNAL_PORT:?required}
+    command: redis-server /run/secrets/secfile_redis --port ${REDIS_INTERNAL_PORT:?required}
     stdin_open: true
     tty: true
-    configs:
-      - source: conf_redis # a `requirepass` setting
-        target: /data/redis.conf
+    secrets:
+      # the Redis config, with a `requirepass` setting; readable only by the redis user of the image
+      - source: secfile_redis
         uid: '999'
         gid: '999'
+        mode: 0400
     networks:
       - internal-backend-redis-app
       - internal-backend-redis-queue
