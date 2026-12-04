@@ -4,21 +4,21 @@ version: '3.5'
 
 # Shared by cirrus-api (backend-*) and cirrus-worker (worker-*)
 x-env-python: &env-python
-  PYTHONUNBUFFERED: "${PYTHONUNBUFFERED}"
+  PYTHONUNBUFFERED: "${PYTHONUNBUFFERED:?required}"
 
 x-env-sentry: &env-sentry
-  RAVEN_DSN: "${RAVEN_DSN}"
-  RAVEN_ENV: "${RAVEN_ENV}"
+  RAVEN_DSN: "${RAVEN_DSN:?required}"
+  RAVEN_ENV: "${RAVEN_ENV:?required}"
 
 x-env-dart-api: &env-dart-api
-  DART_API_KEY: "${DART_API_KEY}"
-  DART_API_URL: "${DART_API_URL}" # API is on 8081 port
+  DART_API_KEY: "${DART_API_KEY:?required}"
+  DART_API_URL: "${DART_API_URL:?required}" # API is on 8081 port
 
 x-env-huey: &env-huey
   # backend-redis over the redis network
   # the password is the `requirepass` in config conf_redis (envs/redis.sops.conf)
   # url-encode the password if it contains special characters
-  HUEY_REDIS_URL: "${HUEY_REDIS_URL}"
+  HUEY_REDIS_URL: "${HUEY_REDIS_URL:?required}"
 
 x-env-common: &env-common
   <<:
@@ -29,33 +29,33 @@ x-env-common: &env-common
 
 # cirrus-api only
 x-env-api-django: &env-api-django
-  DATABASE_URL: "${DATABASE_URL}"
-  DJANGO_SETTINGS_MODULE: "${DJANGO_SETTINGS_MODULE}"
+  DATABASE_URL: "${DATABASE_URL:?required}"
+  DJANGO_SETTINGS_MODULE: "${DJANGO_SETTINGS_MODULE:?required}"
 
 x-env-api-huey-special: &env-api-huey-special
   # only used if SPECIAL_QUEUE_ENABLED=True (defaults to off)
   # the password is the `requirepass` in config conf_redis (envs/redis.sops.conf)
   # url-encode the password if it contains special characters
-  HUEY_REDIS_URL_SPECIAL: "${HUEY_REDIS_URL_SPECIAL}"
+  HUEY_REDIS_URL_SPECIAL: "${HUEY_REDIS_URL_SPECIAL:?required}"
 
 # Slack task alerts; BUILD_LABEL and SITE_URL are also required at start-up
 x-env-api-alerts: &env-api-alerts
-  BUILD_LABEL: "${BUILD_LABEL}"
-  DART_FRONT_URL: "${DART_FRONT_URL}" # Frontend Dart is on default port
-  SITE_URL: "${SITE_URL}"
-  SLACK_HOOK_URL: "${SLACK_HOOK_URL}"
+  BUILD_LABEL: "${BUILD_LABEL:?required}"
+  DART_FRONT_URL: "${DART_FRONT_URL:?required}" # Frontend Dart is on default port
+  SITE_URL: "${SITE_URL:?required}"
+  SLACK_HOOK_URL: "${SLACK_HOOK_URL:?required}"
 
 x-env-graylog-search: &env-graylog-search
-  GRAYLOG_AUTH: "${GRAYLOG_AUTH}"
-  GRAYLOG_URL: "${GRAYLOG_URL}"
+  GRAYLOG_AUTH: "${GRAYLOG_AUTH:?required}"
+  GRAYLOG_URL: "${GRAYLOG_URL:?required}"
 
 x-env-influxdb: &env-influxdb
-  INFLUXDB_DATABASE: "${INFLUXDB_DATABASE}"
-  INFLUXDB_DISABLED: "${INFLUXDB_DISABLED}"
-  INFLUXDB_HOST: "${INFLUXDB_HOST}"
-  INFLUXDB_PASSWORD: "${INFLUXDB_PASSWORD}"
-  INFLUXDB_PORT: "${INFLUXDB_PORT}"
-  INFLUXDB_USER: "${INFLUXDB_USER}"
+  INFLUXDB_DATABASE: "${INFLUXDB_DATABASE:?required}"
+  INFLUXDB_DISABLED: "${INFLUXDB_DISABLED:?required}"
+  INFLUXDB_HOST: "${INFLUXDB_HOST:?required}"
+  INFLUXDB_PASSWORD: "${INFLUXDB_PASSWORD:?required}"
+  INFLUXDB_PORT: "${INFLUXDB_PORT:?required}"
+  INFLUXDB_USER: "${INFLUXDB_USER:?required}"
 
 x-env-cirrus-api-common: &env-cirrus-api-common
   <<:
@@ -66,43 +66,43 @@ x-env-cirrus-api-common: &env-cirrus-api-common
     - *env-influxdb
 
 x-env-backend-app: &env-backend-app
-  CORS_ORIGIN_ALLOW_ALL: "${CORS_ORIGIN_ALLOW_ALL}"
+  CORS_ORIGIN_ALLOW_ALL: "${CORS_ORIGIN_ALLOW_ALL:?required}"
 
 x-env-vigil: &env-vigil
-  VIGIL_NODE_ID_QUEUE_STUCK: "${VIGIL_NODE_ID_QUEUE_STUCK}"
-  VIGIL_NODE_ID_ZOMBIES: "${VIGIL_NODE_ID_ZOMBIES}"
-  VIGIL_PROBE_ID: "${VIGIL_PROBE_ID}"
-  VIGIL_TOKEN: "${VIGIL_TOKEN}"
-  VIGIL_URL: "${VIGIL_URL}"
+  VIGIL_NODE_ID_QUEUE_STUCK: "${VIGIL_NODE_ID_QUEUE_STUCK:?required}"
+  VIGIL_NODE_ID_ZOMBIES: "${VIGIL_NODE_ID_ZOMBIES:?required}"
+  VIGIL_PROBE_ID: "${VIGIL_PROBE_ID:?required}"
+  VIGIL_TOKEN: "${VIGIL_TOKEN:?required}"
+  VIGIL_URL: "${VIGIL_URL:?required}"
 
 # cirrus-worker only
 x-env-cirrus-master: &env-cirrus-master
-  CIRRUS_API_TOKEN: "${CIRRUS_API_TOKEN}"
+  CIRRUS_API_TOKEN: "${CIRRUS_API_TOKEN:?required}"
   # Reaches Traefik inside the swarm: the lb stack gives Traefik this hostname as an alias on internal-backend-worker
-  CIRRUS_MASTER_URL: "https://${HOSTNAME_CIRRUS_INTERNAL}"
+  CIRRUS_MASTER_URL: "https://${HOSTNAME_CIRRUS_INTERNAL:?required}"
 
 x-env-graylog-gelf: &env-graylog-gelf
-  GRAYLOG_HOST: "${GRAYLOG_HOST}"
-  GRAYLOG_PORT: "${GRAYLOG_PORT}"
+  GRAYLOG_HOST: "${GRAYLOG_HOST:?required}"
+  GRAYLOG_PORT: "${GRAYLOG_PORT:?required}"
 
 x-env-worker-thumb: &env-worker-thumb
-  PROCESSING_QUEUE: "${PROCESSING_QUEUE}"
-  SHARED_DIR: "${SHARED_DIR}"
+  PROCESSING_QUEUE: "${PROCESSING_QUEUE:?required}"
+  SHARED_DIR: "${SHARED_DIR:?required}"
   # 'combined' = updates over sb and api; 'api' = updates over api only
   # also see x-env-sbs-outgoing for Service Bus outgoing configuration
-  STATUS_UPDATE_MODE: "${STATUS_UPDATE_MODE}"
+  STATUS_UPDATE_MODE: "${STATUS_UPDATE_MODE:?required}"
 
 x-env-sbs-outgoing: &env-sbs-outgoing
   # outgoing Service Bus configuration for STATUS_UPDATE_MODE=combined
-  SBS_CONN_EXTERNAL: "${SBS_CONN_EXTERNAL}"
-  SBS_QUEUE_OUTGOING: "${SBS_QUEUE_OUTGOING}"
+  SBS_CONN_EXTERNAL: "${SBS_CONN_EXTERNAL:?required}"
+  SBS_QUEUE_OUTGOING: "${SBS_QUEUE_OUTGOING:?required}"
 
 # common configuration for logging
 x-logging: &gelflogging
   driver: "gelf"
   options:
-    gelf-address: "${GELF_ADDRESS}"
-    tag: '{{index .ContainerLabels "com.docker.swarm.service.name"}}/${GELF_ENV}'
+    gelf-address: "${GELF_ADDRESS:?required}"
+    tag: '{{index .ContainerLabels "com.docker.swarm.service.name"}}/${GELF_ENV:?required}'
 
 # One network per allowed flow: services that share no network cannot reach each other.
 networks:
@@ -158,7 +158,7 @@ services:
       replicas: 1
       labels:
         - traefik.enable=true
-        - traefik.http.routers.backend-app.rule=Host(`${HOSTNAME_CIRRUS_INTERNAL}`) || Host(`${HOSTNAME_CIRRUS_EXTERNAL}`)
+        - traefik.http.routers.backend-app.rule=Host(`${HOSTNAME_CIRRUS_INTERNAL:?required}`) || Host(`${HOSTNAME_CIRRUS_EXTERNAL:?required}`)
         - traefik.http.routers.backend-app.entrypoints=https
         - traefik.http.services.backend-app.loadbalancer.server.port=9050
         - traefik.swarm.network=web-backend-app
@@ -171,7 +171,7 @@ services:
         # - a router with its own tls settings does not inherit the entrypoint's certResolver, so set it here.
         # - the external hostname is then served Traefik's default certificate, set in lb.yaml (HOSTNAME_CERT_DEFAULT)
         - traefik.http.routers.backend-app.tls.certresolver=dnsresolver
-        - traefik.http.routers.backend-app.tls.domains[0].main=${HOSTNAME_CIRRUS_INTERNAL}
+        - traefik.http.routers.backend-app.tls.domains[0].main=${HOSTNAME_CIRRUS_INTERNAL:?required}
     logging:
       <<: *gelflogging
 
@@ -212,7 +212,7 @@ services:
         - *env-graylog-gelf
         - *env-worker-thumb
       # worker-thumb's own Sentry DSN: replaces the RAVEN_DSN of x-env-sentry
-      RAVEN_DSN: "${RAVEN_DSN__WORKER}"
+      RAVEN_DSN: "${RAVEN_DSN__WORKER:?required}"
     stdin_open: true
     volumes:
       # WARNING: this is the host's /mnt directory mounted into the container
@@ -237,7 +237,7 @@ services:
   backend-redis:
     image: "{{IMAGE_REDIS}}"
     # --port ${REDIS_INTERNAL_PORT}: non-standard port; arguments after the config file override it. e.g. --port 6379
-    command: redis-server /data/redis.conf --port ${REDIS_INTERNAL_PORT}
+    command: redis-server /data/redis.conf --port ${REDIS_INTERNAL_PORT:?required}
     stdin_open: true
     tty: true
     configs:
@@ -263,8 +263,8 @@ services:
       # Client: redis-cli --tls --sni ${HOSTNAME_CIRRUS_REDIS} -h ${HOSTNAME_CIRRUS_REDIS} -p ${REDIS_PUBLIC_PORT} --askpass
       # labels:
       #   - traefik.enable=true
-      #   - traefik.tcp.routers.backend-redis.rule=HostSNI(`${HOSTNAME_CIRRUS_REDIS}`)
+      #   - traefik.tcp.routers.backend-redis.rule=HostSNI(`${HOSTNAME_CIRRUS_REDIS:?required}`)
       #   - traefik.tcp.routers.backend-redis.entrypoints=redis
       #   - traefik.tcp.routers.backend-redis.tls.certresolver=dnsresolver
-      #   - traefik.tcp.services.backend-redis.loadbalancer.server.port=${REDIS_INTERNAL_PORT}
+      #   - traefik.tcp.services.backend-redis.loadbalancer.server.port=${REDIS_INTERNAL_PORT:?required}
       #   - traefik.swarm.network=web-backend-redis

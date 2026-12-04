@@ -2,9 +2,9 @@ version: '3.5'
 
 x-env-acme-auth: &env-acme-auth
   AZURE_AUTH_METHOD: msi
-  AZURE_SUBSCRIPTION_ID: "${AZURE_SUBSCRIPTION_ID}"
-  AZURE_RESOURCE_GROUP: "${AZURE_RESOURCE_GROUP}"
-  AZURE_ZONE_NAME: "${AZURE_ZONE_NAME}"
+  AZURE_SUBSCRIPTION_ID: "${AZURE_SUBSCRIPTION_ID:?required}"
+  AZURE_RESOURCE_GROUP: "${AZURE_RESOURCE_GROUP:?required}"
+  AZURE_ZONE_NAME: "${AZURE_ZONE_NAME:?required}"
 
 services:
   traefik:
@@ -22,7 +22,7 @@ services:
       - --entryPoints.http.http.redirections.entryPoint.scheme=https
       - --entryPoints.https.address=:443
       # Redis admin access over TLS. Leads nowhere unless the router labels on backend-redis (backend stack) are enabled.
-      - --entryPoints.redis.address=:${REDIS_PUBLIC_PORT}
+      - --entryPoints.redis.address=:${REDIS_PUBLIC_PORT:?required}
       - --api=true
       # ACME resolvers (can also set in service routing/dynamic config at traefik.http.routers.<name>.tls.certresolver=...)
       - --entryPoints.https.http.tls.certResolver=dnsresolver
@@ -35,7 +35,7 @@ services:
       #- --certificatesResolvers.dnsresolver.acme.eab=true
       #- --certificatesResolvers.dnsresolver.acme.eab.kid=
       #- --certificatesResolvers.dnsresolver.acme.eab.hmacEncoded=
-      - --certificatesResolvers.dnsresolver.acme.email=${ACME_EMAIL}
+      - --certificatesResolvers.dnsresolver.acme.email=${ACME_EMAIL:?required}
       - --certificatesResolvers.dnsresolver.acme.storage=/data/acme.json
       ### dnschallenge specific
       - --certificatesResolvers.dnsresolver.acme.dnsChallenge=true
@@ -45,14 +45,14 @@ services:
       - "80:80"
       - "443:443"
       # Redis admin entry point: reach it through the ILB only, never the public LB; no NSG or LB rule except during an admin session
-      - "${REDIS_PUBLIC_PORT}:${REDIS_PUBLIC_PORT}"
+      - "${REDIS_PUBLIC_PORT:?required}:${REDIS_PUBLIC_PORT:?required}"
     networks:
       web-backend-app:
       web-backend-redis:
       internal-backend-worker:
         # worker-thumb calls the API by this hostname; inside the swarm it resolves to Traefik
         aliases:
-          - "${HOSTNAME_CIRRUS_INTERNAL}"
+          - "${HOSTNAME_CIRRUS_INTERNAL:?required}"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - traefik_acme:/data
@@ -69,17 +69,17 @@ services:
           - node.role == manager
       labels:
         - traefik.enable=true
-        - traefik.http.routers.traefik-dashboard.rule=Host(`${HOSTNAME_CIRRUS_LB_SWARM}`)
+        - traefik.http.routers.traefik-dashboard.rule=Host(`${HOSTNAME_CIRRUS_LB_SWARM:?required}`)
         - traefik.http.routers.traefik-dashboard.entrypoints=https
         - traefik.http.routers.traefik-dashboard.service=api@internal
         - traefik.http.routers.traefik-dashboard.middlewares=traefik-dashboard-auth
-        - traefik.http.middlewares.traefik-dashboard-auth.basicauth.users=${TRAEFIK_DASHBOARD_USERS}
+        - traefik.http.middlewares.traefik-dashboard-auth.basicauth.users=${TRAEFIK_DASHBOARD_USERS:?required}
         # Swarm mode needs a port on every service; api@internal does not use it
         - traefik.http.services.traefik-dashboard.loadbalancer.server.port=8080
         - traefik.swarm.network=web-backend-app
         # Traefik's default certificate: served when the client sends no SNI, or an SNI that no certificate matches (e.g. HOSTNAME_CIRRUS_EXTERNAL)
         - traefik.tls.stores.default.defaultgeneratedcert.resolver=dnsresolver
-        - traefik.tls.stores.default.defaultgeneratedcert.domain.main=${HOSTNAME_CERT_DEFAULT}
+        - traefik.tls.stores.default.defaultgeneratedcert.domain.main=${HOSTNAME_CERT_DEFAULT:?required}
 
 configs:
   conf_traefik:
