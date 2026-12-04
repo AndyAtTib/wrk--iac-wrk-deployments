@@ -16,13 +16,7 @@ pip:
     - description: ENC[AES256_GCM,data:UIrCgroRSLKIRyMMuGlt/pJNXVChdfwAjTrHlWWZDgBWJd+vnbqdtaEBugOupjMUofNwKAXKxwf4,iv:2fv+LvlF8ilsl0xmjygeDt+7V3/bDda/G1XGgXalnd8=,tag:ndn0bN+j6kVVeJIa9V54wQ==,type:str]
       value: ENC[AES256_GCM,data:TuWGMiUcHzdR5GG+,iv:Rj8KdVtdDj68qf3MeVApRtYeXCz29UNdowqJ1dYRq5w=,tag:ugo85x+7XrhgfGbjRLNoSw==,type:str]
 # imported from cscfg acls
-## azure apim
-#    todo - remove this
-azam:
-    - description: ENC[AES256_GCM,data:TReVbj4Gc90UbzkCBhcKZYayFA==,iv:Qt5P0ZX6WUB498Ad1WQaBvBpmEqGBaqjXpRC+zK1x0U=,tag:i1Kg18p97BI9mQ+Ewx9vlg==,type:str]
-      value: ENC[AES256_GCM,data:K3glHi35hPzIrHk=,iv:ibVyEu7Xe9W37Ei7UUkJn9hN7pwbDisdI6QcyBR6ipY=,tag:qvOHqEqrUmqkSOYz1bSeQQ==,type:str]
-## BP Development IPs
-# TODO: create separate group for cirrus inbound
+# TODO: create separate group for cirrus thumbnail docker vm for dart api
 bp_dev_ips:
     - description: ENC[AES256_GCM,data:b3DByDTeslEMyw==,iv:Zrh2uhRIRtWibq6UmzdoP1TJB5wRFNP2bsU74Ee5frY=,tag:+QbzQHeHDhIO5sxDw9nwZg==,type:str]
       value: ENC[AES256_GCM,data:AIUfoI8PlfXELeXbKLk=,iv:E/aDLZntXu1y/NqP6hBdU/Jo0eE005IC6eapzhU6hhQ=,tag:tIzs56VOFieQE7g6lz71ug==,type:str]
@@ -99,9 +93,6 @@ bp_dev_ips:
     - description: ENC[AES256_GCM,data:0rnXaK7KpAi8t8dJpuQ4hw==,iv:hG7GUk1sPwxhRHTZCZE9yCafjscj18HwTxJygjKmKdg=,tag:qIVeO6feAxXYej0eZm5bXg==,type:str]
       value: ENC[AES256_GCM,data:t+fPMGq5WAKd6bDfGA==,iv:YARbxhwl8VKlt3G6vsw+WiphfXb12pJcB7PeInt8n9s=,tag:H01sg0i1bzxFLE5+tvA62Q==,type:str]
 umg_test:
-    - ENC[AES256_GCM,data:TaAo1Z9qzj0=,iv:OV0s0qy4VMM1gOOriBf+TlCJPcRCoBvjVfh61ShYRyg=,tag:CdUxNiKCP/Pyf6oDjZy8Kg==,type:comment]
-    - ENC[AES256_GCM,data:85D9ZBiweXIFaOJ0IbMEJkwhvkSesqkE,iv:5XvdzGCe8j12tFwYWHGOcZx8gFEdLnw55BL9942u4bE=,tag:hhn5xcX4bPHNI5m8NZeeSA==,type:comment]
-    - ENC[AES256_GCM,data:VoEDtVyUYx/kA2cEKWgf2qGuSAWO5XQ=,iv:4I+tXRRUNfXep8nDO7JizR5KJe8U/5IXXNtl5V6gQe8=,tag:kiCO+haN5Wsl3fTyt484dA==,type:comment]
     - description: ENC[AES256_GCM,data:FY4Y9WSqOn2tsBJj,iv:RssjpcPuCxSq3p3PSwFVsOHKOfT+/ws+IDCLZ8T8wZY=,tag:4NFaXrNu/eHn6GNouyWWEg==,type:str]
       value: ENC[AES256_GCM,data:YhNEFoDpQOs4pKyNqw==,iv:D4N3kABJlWLDZrzdej83dUjBe8jQ5hfzDH2Jg21giIk=,tag:BmjltffLnmhF3WFBv52SSg==,type:str]
     - description: ENC[AES256_GCM,data:VXT1P/SeVv040qyBAHrLIVpJ,iv:i/z4D3jGxARTU1aWiNu4/c/5mbXjw6TMnkNwgU3HLyc=,tag:gKXy+YsBDNbdJVGijEamYg==,type:str]
@@ -125,8 +116,8 @@ umg_test:
     - description: ENC[AES256_GCM,data:mdwc+sKzGe75,iv:ZjFISh+/1rLOvi34xI1Wi5DzT/M2A846ZrHK6/AiD6o=,tag:LrLZgnnCJYRtH5Cbr57hng==,type:str]
       value: ENC[AES256_GCM,data:Te/oGpDSeb/hyEFPps0L,iv:KTbnEtRWxlfP24gL+Zb2M6UnbL8xGWlcRRS0qH2e8Aw=,tag:WFM7Rj3Xc2BghOC5kTzTSA==,type:str]
 sops:
-    lastmodified: "2026-12-04T17:34:50Z"
-    mac: ENC[AES256_GCM,data:TjaItdQzKK6mJPkj0G69unDBV5KaXNqssmDHREHJLhnNZZvu0NzKIbwppoXnnUblV9XnYKmkYJN0B6jJxT7pUF0n+iZx1fHLKaThui6qyPMpvfK5QA6N1NgpOB7YePZAO0GRB9HYa+/HogBv9SaN3DPmwybv/kgAAvu3JsqKoSU=,iv:5Ru99UCeEkv+fUQfjrBYENonjQMYRBmaO60RJhnOmXk=,tag:X39ZhcCtYzVI/M0NJ+2k7Q==,type:str]
+    lastmodified: "2026-12-04T17:52:52Z"
+    mac: ENC[AES256_GCM,data:+B0ZRcqCOGu3U5ZDHd1xqrkW3XXJ0EzxulDrsY3EYy4vEasinMFUTBf5tFD+HOQjZnaPSPVWlCoQ/FNr/0wTho4WzpZODteAZ8iUVQjsA9lyMmA56ShdDUBP5EzX68yzSqLmFquwzDBpaSFe9X2o/H2WWWahjgmbk7D56HAnNkU=,iv:0rGy9Dr1nhxA5C25OTqczuQPTL/03d4Ueo8ZcmohleI=,tag:CdAu5/V1iomm6QTJ9yN32Q==,type:str]
     pgp:
         - created_at: "2026-05-14T22:51:16Z"
           enc: |-
