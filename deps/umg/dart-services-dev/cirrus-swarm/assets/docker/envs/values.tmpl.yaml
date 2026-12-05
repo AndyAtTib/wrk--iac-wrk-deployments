@@ -2,12 +2,11 @@
 # The real values are in values.sops.yaml (encrypted); the secret ones are in secrets.sops.yaml (see secrets.tmpl.yaml).
 #
 # Each key fills the `${KEY}` placeholders of lb.yaml and backend.yaml. `docker stack deploy` takes them from the
-# environment of the process that runs it and does not read a .env file, so stage 2 loads this file and passes it on:
+# environment of the process that runs it and does not read a .env file, so stage 2
+# (../../ansible/stage2/site.yml) loads this file and gives it to the deploy task as its environment.
 #
-#   - ansible.builtin.include_vars: { file: values.yaml, name: stack_values }
-#   - the deploy task takes `environment: "{{ stack_values }}"`
-#
-# The secret values do not go this way: they are swarm secrets (see secrets.tmpl.yaml).
+# The secret values do not go this way: they are swarm secrets (see secrets.tmpl.yaml). The `SWARM_SECRET__*`
+# and `SWARM_CONFIG__*` placeholders of the stack files are not in this file: stage 2 sets them.
 #
 # Rules:
 # - one flat map, KEY: "value"; quote every value, so that numbers and booleans stay strings

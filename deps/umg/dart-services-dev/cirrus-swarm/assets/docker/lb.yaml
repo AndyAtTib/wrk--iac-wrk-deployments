@@ -84,16 +84,22 @@ services:
         - traefik.tls.stores.default.defaultgeneratedcert.resolver=dnsresolver
         - traefik.tls.stores.default.defaultgeneratedcert.domain.main=${HOSTNAME_CERT_DEFAULT:?required}
 
+# Configs and secrets are created on the swarm before the stack starts, by stage 2 (../ansible/stage2/site.yml).
+# Neither can be changed, so each is created as `<key>_v<n>`, with a new version when its content changes, and
+# stage 2 passes the current name as `SWARM_CONFIG__<key>` / `SWARM_SECRET__<key>` (not in the values file).
 configs:
+  # from envs/traefik.yaml
   conf_traefik:
-    external: true # created on the swarm from envs/traefik.yaml
+    external: true
+    name: "${SWARM_CONFIG__conf_traefik:?required}"
 
-# Created on the swarm before the stack starts, from the environment's secrets file (see envs/secrets.tmpl.yaml):
-# one secret per key, named as the key. No secret value is in this file or in the service definition.
+# From the environment's secrets file (see envs/secrets.tmpl.yaml): one secret per key. No secret value is in
+# this file or in the service definition.
 secrets:
   # `user:hash` lines (htpasswd format)
   TRAEFIK_DASHBOARD_USERS:
     external: true
+    name: "${SWARM_SECRET__TRAEFIK_DASHBOARD_USERS:?required}"
 
 volumes:
   traefik_acme:
