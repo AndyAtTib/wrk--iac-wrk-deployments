@@ -344,7 +344,7 @@ services:
       # - Must be used with a corresponding temporary NSG rule, for defence-in-depth.
       # - Access must be through the ILB only, never the public LB.
       # These are service labels: adding or removing them does not restart Redis.
-      # Client: redis-cli --tls --sni ${HOSTNAME_CIRRUS_REDIS} -h ${HOSTNAME_CIRRUS_REDIS} -p ${REDIS_PUBLIC_PORT} --askpass
+      # Client: redis-cli --tls --sni ${HOSTNAME_CIRRUS_REDIS} -h ${HOSTNAME_CIRRUS_REDIS} -p ${REDIS_PUBLIC_PORT} --user <admin user> --askpass
       # labels:
       #   - traefik.enable=true
       #   - traefik.tcp.routers.backend-redis.rule=HostSNI(`${HOSTNAME_CIRRUS_REDIS:?required}`)

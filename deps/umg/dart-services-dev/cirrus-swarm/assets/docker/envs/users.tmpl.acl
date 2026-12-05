@@ -1,0 +1,4 @@
+user default off
+user admin on #{{REDIS_ADMIN_PASSWORD_SHA256}} ~* &* +@all
+user cirrus-api on #{{REDIS_API_PASSWORD_SHA256}} resetchannels ~huey.redis.masterqueue ~huey.schedule.masterqueue ~huey.results.masterqueue ~huey.redis.thumbnailqueue ~huey.results.thumbnailqueue ~huey.redis.preflightqueue ~huey.results.preflightqueue ~huey.redis.pdfqueue ~huey.results.pdfqueue -@all +select +zadd +bzpopmin +evalsha +script|load +zrangebyscore +zremrangebyscore +multi +exec +hexists +hget +hset
+user cirrus-worker on #{{REDIS_WORKER_PASSWORD_SHA256}} resetchannels ~huey.redis.thumbnailqueue ~huey.schedule.thumbnailqueue ~huey.results.thumbnailqueue ~huey.redis.debugqueue ~huey.schedule.debugqueue ~huey.results.debugqueue -@all +select +bzpopmin +evalsha +script|load +zrangebyscore +zremrangebyscore +multi +exec +hexists +hget +hset
