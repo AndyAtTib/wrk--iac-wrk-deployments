@@ -1,0 +1,78 @@
+---
+# Template of manifest.sops.yml: the list of VM init files that the first playbook (ansible/site.yml) installs.
+# Explanations are in README.md next to this file, under "Manifest".
+#
+# Terraform renders this file as a template and keeps the result in its state: no secret belongs here, and
+# no dollar or percent sign may stand in front of an opening brace, in comments too, except in the blob values.
+# Each blob value names the vm_init_files key of the file in the layout file; an unknown key fails the plan.
+#
+# Files that Ansible itself reads go under /opt/cirrus-ansible (the Ansible container sees it as /ansible).
+# Files that Docker reads go under /opt/cirrus. Everything is root-only.
+vm_init_files:
+  # the second playbook
+  ansible_stage2:
+    blob: "${ansible_stage2}"
+    dest: /opt/cirrus-ansible/stage2/site.yml
+    mode: "0600"
+
+  # the stack files
+  stack_lb:
+    blob: "${stack_lb}"
+    dest: /opt/cirrus/stacks/lb.yaml
+    mode: "0600"
+  stack_backend:
+    blob: "${stack_backend}"
+    dest: /opt/cirrus/stacks/backend.yaml
+    mode: "0600"
+
+  # loaded by the second playbook: plain values, secret values, Redis users, registry logins
+  stack_values:
+    blob: "${stack_values}"
+    dest: /opt/cirrus-ansible/stage2/vars/values.yaml
+    mode: "0600"
+  stack_secrets:
+    blob: "${stack_secrets}"
+    dest: /opt/cirrus-ansible/stage2/vars/secrets.yaml
+    mode: "0600"
+  redis_users:
+    blob: "${redis_users}"
+    dest: /opt/cirrus-ansible/stage2/vars/redis_users.yaml
+    mode: "0600"
+  registries:
+    blob: "${registries}"
+    dest: /opt/cirrus-ansible/stage2/vars/registries.yaml
+    mode: "0600"
+  # rendered by the second playbook into the Redis users secret
+  redis_users_acl_j2:
+    blob: "${redis_users_acl_j2}"
+    dest: /opt/cirrus-ansible/stage2/templates/redis_users.acl.j2
+    mode: "0600"
+
+  # the content of a swarm secret (Redis config) and of a swarm config (Traefik TLS options)
+  redis_conf:
+    blob: "${redis_conf}"
+    dest: /opt/cirrus/stacks/envs/redis.conf
+    mode: "0600"
+  traefik_conf:
+    blob: "${traefik_conf}"
+    dest: /opt/cirrus/stacks/envs/traefik.yaml
+    mode: "0600"
+
+  # ACME account files: every key that starts with acme_ is copied to /opt/cirrus/acme by the second
+  # playbook, unless a file of that name is there already
+  acme_le_staging:
+    blob: "${acme_le_staging}"
+    dest: /opt/cirrus/acme-seed/acme-le-staging.json
+    mode: "0600"
+  acme_le:
+    blob: "${acme_le}"
+    dest: /opt/cirrus/acme-seed/acme-le.json
+    mode: "0600"
+  acme_gts_staging:
+    blob: "${acme_gts_staging}"
+    dest: /opt/cirrus/acme-seed/acme-gts-staging.json
+    mode: "0600"
+  acme_gts:
+    blob: "${acme_gts}"
+    dest: /opt/cirrus/acme-seed/acme-gts.json
+    mode: "0600"
