@@ -1,9 +1,13 @@
 version: '3.8'
 
 # Secrets: every secret value is a swarm secret, created on the swarm before the stack starts, from the
-# environment's secrets file (see envs/secrets.tmpl.yaml): one secret per key, named as the key. A service lists the
-# ones it reads (`secrets:`), and its containers get each as a file under /run/secrets/. No secret value is in
+# environment's secrets file (see envs/secrets.tmpl.yaml): one secret per key. A service lists the ones it reads
+# (`secrets:`), and its containers get each as a file under /run/secrets/, named as the key. No secret value is in
 # this file or in a service definition, so `docker service inspect` and `docker inspect` do not show one.
+#
+# A swarm secret cannot be changed, so stage 2 (../ansible/stage2/site.yml) creates each as `<key>_v<n>` and makes
+# a new version when the value changes. It passes the current name of each as `SWARM_SECRET__<key>`: those
+# variables are not in the values file. The next deploy moves the services to the new versions.
 #
 # cirrus-api and cirrus-worker read env vars, so their services start through this loader. It exports every
 # secret file whose name is an env var name (upper case, digits and `_` only), then starts the command that
@@ -151,50 +155,68 @@ networks:
   egress-backend-thumb:
     driver: overlay
 
-# Created on the swarm before the stack starts (see "Secrets" at the top)
+# Created on the swarm before the stack starts, each under a versioned name (see "Secrets" at the top)
 secrets:
   # the Redis config, from envs/redis.sops.conf (decrypted); its `aclfile` names the users file below
   secfile_redis:
     external: true
+    name: "${SWARM_SECRET__secfile_redis:?required}"
   # the Redis users (ACL file), rendered from envs/redis_users.sops.yaml (decrypted) with envs/redis_users.acl.j2
   secfile_redis_users:
     external: true
+    name: "${SWARM_SECRET__secfile_redis_users:?required}"
   # one per key of the environment's secrets file
   RAVEN_DSN:
     external: true
+    name: "${SWARM_SECRET__RAVEN_DSN:?required}"
   DART_API_KEY:
     external: true
+    name: "${SWARM_SECRET__DART_API_KEY:?required}"
   DATABASE_URL:
     external: true
+    name: "${SWARM_SECRET__DATABASE_URL:?required}"
   SECRET_KEY:
     external: true
+    name: "${SWARM_SECRET__SECRET_KEY:?required}"
   SLACK_HOOK_URL:
     external: true
+    name: "${SWARM_SECRET__SLACK_HOOK_URL:?required}"
   GRAYLOG_AUTH:
     external: true
+    name: "${SWARM_SECRET__GRAYLOG_AUTH:?required}"
   INFLUXDB_PASSWORD:
     external: true
+    name: "${SWARM_SECRET__INFLUXDB_PASSWORD:?required}"
   VIGIL_TOKEN:
     external: true
+    name: "${SWARM_SECRET__VIGIL_TOKEN:?required}"
   CIRRUS_API_TOKEN:
     external: true
+    name: "${SWARM_SECRET__CIRRUS_API_TOKEN:?required}"
   # outgoing Service Bus connection for STATUS_UPDATE_MODE=combined
   SBS_CONN_EXTERNAL:
     external: true
+    name: "${SWARM_SECRET__SBS_CONN_EXTERNAL:?required}"
   # per service: the huey queue URLs (see "Per service" above)
   HUEY_REDIS_URL__API:
     external: true
+    name: "${SWARM_SECRET__HUEY_REDIS_URL__API:?required}"
   HUEY_REDIS_URL_SPECIAL__API:
     external: true
+    name: "${SWARM_SECRET__HUEY_REDIS_URL_SPECIAL__API:?required}"
   HUEY_REDIS_URL__QUEUE:
     external: true
+    name: "${SWARM_SECRET__HUEY_REDIS_URL__QUEUE:?required}"
   HUEY_REDIS_URL_SPECIAL__QUEUE:
     external: true
+    name: "${SWARM_SECRET__HUEY_REDIS_URL_SPECIAL__QUEUE:?required}"
   HUEY_REDIS_URL__WORKER:
     external: true
+    name: "${SWARM_SECRET__HUEY_REDIS_URL__WORKER:?required}"
   # per service: worker-thumb's own Sentry DSN
   RAVEN_DSN__WORKER:
     external: true
+    name: "${SWARM_SECRET__RAVEN_DSN__WORKER:?required}"
 
 services:
   backend-app:
