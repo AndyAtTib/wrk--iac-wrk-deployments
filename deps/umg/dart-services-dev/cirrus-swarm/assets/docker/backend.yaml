@@ -148,8 +148,11 @@ networks:
 
 # Created on the swarm before the stack starts (see "Secrets" at the top)
 secrets:
-  # the Redis config with its `requirepass`, from envs/redis.sops.conf (decrypted)
+  # the Redis config, from envs/redis.sops.conf (decrypted); its `aclfile` names the users file below
   secfile_redis:
+    external: true
+  # the Redis users (ACL file), rendered from envs/redis_users.sops.yaml (decrypted) with envs/redis_users.acl.j2
+  secfile_redis_users:
     external: true
   # one per key of the environment's secrets file
   RAVEN_DSN:
@@ -324,8 +327,14 @@ services:
     stdin_open: true
     tty: true
     secrets:
-      # the Redis config, with a `requirepass` setting; readable only by the redis user of the image
+      # the Redis config; readable only by the redis user of the image
       - source: secfile_redis
+        uid: '999'
+        gid: '999'
+        mode: 0400
+      # the Redis users, at the path of the `aclfile` setting of the config: /run/secrets/redis_users.acl
+      - source: secfile_redis_users
+        target: redis_users.acl
         uid: '999'
         gid: '999'
         mode: 0400
