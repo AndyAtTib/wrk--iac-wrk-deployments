@@ -1,0 +1,26 @@
+# Template of the image registry logins, one copy per environment. Real values: registries.sops.yaml (encrypted).
+#
+# Stage 2 (../../ansible/stage2/site.yml) logs Docker on the VM in to each registry listed here, pulls the images
+# (the IMAGE_* keys of values.tmpl.yaml) and deploys the stacks with the logins passed on to the swarm
+# (`--with-registry-auth`). Docker keeps a login in /root/.docker/config.json on the VM, readable by root only.
+# These are not swarm secrets: no container gets them.
+#
+# registry.gitlab.com: the cirrus projects are private, so their images need a login. Use a deploy token:
+# - where: GitLab, the group that holds cirrus-api and cirrus-worker > Settings > Repository > Deploy tokens
+# - a group token, not a project token: Docker keeps one login per registry host, and both projects are on one
+# - scope: read_registry only (pull images; no code, no push)
+# - one token per environment, named after it, with an expiry date; revoke it there if the VM is lost
+# - GitLab shows the token once. Its username is gitlab+deploy-token-<n> unless one is chosen.
+# - check from any machine: docker login registry.gitlab.com -u <username>   (the token is the password)
+#
+# Docker Hub (traefik, redis): public, no login needed. Pulls without one are limited per source address; to log
+# in, add an entry with registry "https://index.docker.io/v1/" and an access token of scope "Public Repo Read-only".
+#
+# Rules:
+# - quote every value; a value that contains `{{` or `{%` is read by Ansible as a Jinja template
+# - no login needed at all: `registry_logins: []`
+
+registry_logins:
+  - registry: "registry.gitlab.com"
+    username: "{{REGISTRY_USERNAME__GITLAB}}"
+    password: "{{REGISTRY_TOKEN__GITLAB}}"
