@@ -44,7 +44,7 @@ x-env-common: &env-common
 # cirrus-api only
 x-env-api-django: &env-api-django
   DJANGO_SETTINGS_MODULE: "${DJANGO_SETTINGS_MODULE:?required}"
-  # secret: DATABASE_URL
+  # secret: DATABASE_URL, SECRET_KEY
 
 # Slack task alerts; BUILD_LABEL and SITE_URL are also required at start-up
 x-env-api-alerts: &env-api-alerts
@@ -164,6 +164,8 @@ secrets:
     external: true
   DATABASE_URL:
     external: true
+  SECRET_KEY:
+    external: true
   SLACK_HOOK_URL:
     external: true
   GRAYLOG_AUTH:
@@ -210,6 +212,7 @@ services:
       - DART_API_KEY
       # x-env-cirrus-api-common
       - DATABASE_URL
+      - SECRET_KEY
       - SLACK_HOOK_URL
       - GRAYLOG_AUTH
       - INFLUXDB_PASSWORD
@@ -264,6 +267,7 @@ services:
       - DART_API_KEY
       # x-env-cirrus-api-common
       - DATABASE_URL
+      - SECRET_KEY
       - SLACK_HOOK_URL
       - GRAYLOG_AUTH
       - INFLUXDB_PASSWORD
