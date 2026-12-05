@@ -1,0 +1,306 @@
+---
+# Second playbook of the cirrus-swarm deployment: makes the VM a one-node swarm and deploys the lb and backend
+# stacks (../../docker/lb.yaml, ../../docker/backend.yaml). See ../../README.md, "Second playbook".
+#
+# Shipped to the VM as the `ansible_stage2` init file. The first playbook (../site.yml) installs it with the
+# other init files, and run-ansible.sh (cloud-init) runs it after the first, in a new one-off Ansible container.
+# Every task runs on the host through the community.docker.nsenter connection, so the Docker modules use the
+# host's Python packages (python3-docker, python3-jsondiff, python3-yaml: installed by cloud-init). It is
+# uploaded as it is, not as a Terraform template.
+#
+# It can be run again at any time (`sudo /opt/cirrus/bin/run-ansible.sh`): only what has changed is changed.
+# A swarm secret or config cannot be changed, so each is created under a versioned name, `<name>_v<n>`. A
+# changed value becomes the next version, the stack files get the current names as SWARM_SECRET__<name> and
+# SWARM_CONFIG__<name>, and the deploy moves the services to them.
+- name: Set up the swarm and deploy the Cirrus stacks
+  hosts: all
+  gather_facts: false
+  vars_files:
+    - /ansible/vars/vm-init-files.yml
+    - /ansible/vars/manifest.yml
+  vars:
+    # The init files this playbook reads, by their manifest key.
+    stage2_required_files:
+      - stack_lb
+      - stack_backend
+      - stack_values
+      - stack_secrets
+      - registries
+      - redis_conf
+      - redis_users
+      - redis_users_acl_j2
+      - traefik_conf
+    # Manifest key -> path in the Ansible container, for the files that Ansible itself reads (include_vars, the
+    # template lookup): the container has /opt/cirrus-ansible mounted as /ansible. The Docker modules read
+    # their files on the host, under the manifest's own `dest`.
+    stage2_ctl: >-
+      {{ dict(vm_init_files | dict2items | map(attribute='key')
+              | zip(vm_init_files | dict2items | map(attribute='value.dest')
+                    | map('regex_replace', '^/opt/cirrus-ansible/', '/ansible/'))) }}
+    # Deployed in this order.
+    stage2_stacks:
+      - name: lb
+        file: "{{ vm_init_files.stack_lb.dest }}"
+      - name: backend
+        file: "{{ vm_init_files.stack_backend.dest }}"
+    # The networks both stacks use (`external: true` in the stack files).
+    stage2_networks:
+      # Traefik -> backend-app; a normal overlay, so it is also backend-app's outbound route
+      - name: web-backend-app
+        internal: false
+      # worker-thumb -> Traefik
+      - name: internal-backend-worker
+        internal: true
+      # Traefik -> backend-redis, for temporary admin access
+      - name: web-backend-redis
+        internal: true
+    # Traefik's ACME folder: the same path as the bind mount in lb.yaml.
+    stage2_acme_dir: /opt/cirrus/acme
+    # Versions of a secret or config that stay on the swarm, the current one included. More than one, because
+    # the services still use the previous version until the deploy at the end.
+    stage2_versions_to_keep: 3
+    # Seconds to wait for the services to start after the deploy: stage2_start_retries x stage2_start_delay.
+    stage2_start_retries: 60
+    stage2_start_delay: 10
+  tasks:
+    # ---- inputs
+    - name: Check that the manifest lists the files this playbook reads
+      ansible.builtin.assert:
+        that:
+          - stage2_required_files | difference(vm_init_files.keys() | list) | length == 0
+        fail_msg: >-
+          the manifest lacks
+          {{ stage2_required_files | difference(vm_init_files.keys() | list) | join(', ') }}
+        quiet: true
+
+    - name: Load the plain stack values
+      ansible.builtin.include_vars:
+        file: "{{ stage2_ctl.stack_values }}"
+        name: stack_values
+
+    - name: Load the secret stack values
+      ansible.builtin.include_vars:
+        file: "{{ stage2_ctl.stack_secrets }}"
+        name: stack_secrets
+      no_log: true
+
+    # Defines redis_users, which the users template reads.
+    - name: Load the Redis users
+      ansible.builtin.include_vars:
+        file: "{{ stage2_ctl.redis_users }}"
+      no_log: true
+
+    # Defines registry_logins.
+    - name: Load the registry logins
+      ansible.builtin.include_vars:
+        file: "{{ stage2_ctl.registries }}"
+      no_log: true
+
+    # The conditions name keys only, so a failure shows no value. A secret key must be an env var name in upper
+    # case: the loader in backend.yaml skips any other name, and a versioned name is told apart by its `_v<n>`.
+    - name: Check the loaded files
+      ansible.builtin.assert:
+        that:
+          - stack_values is mapping
+          - stack_values.values() | reject('string') | list | length == 0
+          - stack_values.keys() | reject('match', '^[A-Za-z_][A-Za-z0-9_]*$') | list | length == 0
+          - stack_values.keys() | select('match', '^SWARM_(SECRET|CONFIG)__') | list | length == 0
+          - stack_secrets is mapping
+          - stack_secrets.values() | reject('string') | list | length == 0
+          - stack_secrets.keys() | reject('match', '^[A-Z][A-Z0-9_]*$') | list | length == 0
+          - redis_users is sequence
+          - redis_users | length > 0
+          - redis_users | rejectattr('name', 'defined') | list | length == 0
+          - redis_users | rejectattr('enabled', 'boolean') | list | length == 0
+          - >-
+            redis_users | selectattr('password_sha256', 'defined')
+            | rejectattr('password_sha256', 'match', '^[0-9a-f]{64}$') | list | length == 0
+          - registry_logins is sequence
+        fail_msg: >-
+          values.yaml and secrets.yaml must each be one flat map of quoted strings, with secret keys in upper
+          case; redis_users.yaml must list users with a name, an enabled flag and a 64-character lower-case
+          hex password_sha256; registries.yaml must hold a registry_logins list
+        quiet: true
+
+    # ---- swarm
+    - name: Find the VM's own address
+      ansible.builtin.setup:
+        gather_subset:
+          - "!all"
+          - "!min"
+          - network
+
+    # One node, a manager. Nothing changes when the VM is one already.
+    - name: Make the VM a swarm manager
+      community.docker.docker_swarm:
+        state: present
+        advertise_addr: "{{ ansible_facts.default_ipv4.address }}"
+
+    - name: Create the networks the stacks share
+      community.docker.docker_network:
+        name: "{{ item.name }}"
+        driver: overlay
+        scope: swarm
+        internal: "{{ item.internal }}"
+        state: present
+      loop: "{{ stage2_networks }}"
+      loop_control:
+        label: "{{ item.name }}"
+
+    # ---- images
+    # no_log keeps the token out of the output; the rescue reports what failed.
+    - name: Log in to the image registries
+      block:
+        - name: Log in to each registry
+          community.docker.docker_login:
+            registry_url: "{{ item.registry }}"
+            username: "{{ item.username }}"
+            password: "{{ item.password }}"
+            state: present
+          loop: "{{ registry_logins }}"
+          register: stage2_logins
+          no_log: true
+      rescue:
+        - name: Report the failed logins
+          ansible.builtin.fail:
+            msg: >-
+              registry login failed -
+              {% for r in stage2_logins.results | default([]) if r is failed %}
+              {{ r.item.registry }}: {{ r.msg | default('no message') }};
+              {% endfor %}
+
+    # Pulled before the deploy, so a wrong name or login fails here with its reason, not as a service that
+    # never starts.
+    - name: Pull the images of the stacks
+      community.docker.docker_image_pull:
+        name: "{{ item }}"
+        pull: always
+      loop: >-
+        {{ stack_values | dict2items | selectattr('key', 'match', '^IMAGE_')
+           | map(attribute='value') | unique | list }}
+      register: stage2_pull
+      retries: 3
+      delay: 20
+      until: stage2_pull is succeeded
+
+    # ---- ACME account files
+    - name: Create Traefik's ACME folder
+      ansible.builtin.file:
+        path: "{{ stage2_acme_dir }}"
+        state: directory
+        owner: root
+        group: root
+        mode: "0700"
+
+    # Only a file that is not there yet: Traefik writes the certificates it gets into its account file, and a
+    # copy over it would lose them.
+    - name: Copy in the ACME account files that are not there yet
+      ansible.builtin.copy:
+        src: "{{ item.value.dest }}"
+        dest: "{{ stage2_acme_dir }}/{{ item.value.dest | basename }}"
+        remote_src: true
+        force: false
+        owner: root
+        group: root
+        mode: "0600"
+      loop: "{{ vm_init_files | dict2items | selectattr('key', 'match', '^acme_') | list }}"
+      loop_control:
+        label: "{{ item.key }}"
+
+    # ---- secrets and configs
+    # no_log keeps the values out of the output; the rescue reports what failed.
+    - name: Create or update the swarm secrets of the secrets file
+      block:
+        - name: Create or update one secret per key
+          community.docker.docker_secret:
+            name: "{{ item.key }}"
+            data: "{{ item.value }}"
+            rolling_versions: true
+            versions_to_keep: "{{ stage2_versions_to_keep }}"
+            state: present
+          loop: "{{ stack_secrets | dict2items }}"
+          register: stage2_secrets
+          no_log: true
+      rescue:
+        - name: Report the failed secrets
+          ansible.builtin.fail:
+            msg: >-
+              swarm secret failed -
+              {% for r in stage2_secrets.results | default([]) if r is failed %}
+              {{ r.item.key }}: {{ r.msg | default('no message') }};
+              {% endfor %}
+
+    - name: Create or update the Redis config secret
+      community.docker.docker_secret:
+        name: secfile_redis
+        data_src: "{{ vm_init_files.redis_conf.dest }}"
+        rolling_versions: true
+        versions_to_keep: "{{ stage2_versions_to_keep }}"
+        state: present
+      register: stage2_secfile_redis
+
+    # redis_users.acl: one `user` line per user, rendered from redis_users.yaml straight into the secret.
+    - name: Render the Redis users file and create or update its secret
+      community.docker.docker_secret:
+        name: secfile_redis_users
+        data: "{{ lookup('ansible.builtin.template', stage2_ctl.redis_users_acl_j2) }}"
+        rolling_versions: true
+        versions_to_keep: "{{ stage2_versions_to_keep }}"
+        state: present
+      register: stage2_secfile_redis_users
+      no_log: true
+
+    - name: Create or update the Traefik config
+      community.docker.docker_config:
+        name: conf_traefik
+        data_src: "{{ vm_init_files.traefik_conf.dest }}"
+        rolling_versions: true
+        versions_to_keep: "{{ stage2_versions_to_keep }}"
+        state: present
+      register: stage2_conf_traefik
+
+    # SWARM_SECRET__<name> / SWARM_CONFIG__<name> -> the current versioned name.
+    - name: Collect the current names of the secrets and configs
+      ansible.builtin.set_fact:
+        stage2_swarm_names: >-
+          {{ dict(stage2_secrets.results | map(attribute='item.key') | map('regex_replace', '^', 'SWARM_SECRET__')
+                  | zip(stage2_secrets.results | map(attribute='secret_name')))
+             | combine({
+                 'SWARM_SECRET__secfile_redis': stage2_secfile_redis.secret_name,
+                 'SWARM_SECRET__secfile_redis_users': stage2_secfile_redis_users.secret_name,
+                 'SWARM_CONFIG__conf_traefik': stage2_conf_traefik.config_name
+               }) }}
+
+    # ---- stacks
+    # The task's environment fills the placeholders of the stack file: the plain values and the names above.
+    # The registry logins go to the swarm with the services, and a service taken out of a stack file is removed.
+    - name: Deploy the stacks
+      community.docker.docker_stack:
+        name: "{{ item.name }}"
+        compose:
+          - "{{ item.file }}"
+        with_registry_auth: true
+        prune: true
+        state: present
+      environment: "{{ stack_values | combine(stage2_swarm_names) }}"
+      loop: "{{ stage2_stacks }}"
+      loop_control:
+        label: "{{ item.name }}"
+
+    # The deploy returns before the containers run. Each line is `<service> <running>/<wanted>`; on failure
+    # the task shows them. Then: docker service ps --no-trunc <service>
+    - name: Wait until every service has its replicas running
+      ansible.builtin.command:
+        argv:
+          - docker
+          - service
+          - ls
+          - --format
+          - "{% raw %}{{.Name}} {{.Replicas}}{% endraw %}"
+      register: stage2_services
+      changed_when: false
+      retries: "{{ stage2_start_retries }}"
+      delay: "{{ stage2_start_delay }}"
+      until: >-
+        stage2_services.stdout_lines | length > 0
+        and stage2_services.stdout_lines | reject('match', '^[^ ]+ ([0-9]+)/\\1( |$)') | list | length == 0
