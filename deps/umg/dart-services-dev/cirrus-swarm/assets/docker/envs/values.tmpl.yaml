@@ -27,6 +27,9 @@ AZURE_RESOURCE_GROUP: "{{AZURE_RESOURCE_GROUP}}"
 AZURE_ZONE_NAME: "{{AZURE_ZONE_NAME}}"
 
 # services (not in an anchor)
+# Image names, as `[<registry>/]<path>:<tag>`: pulled by stage 2 before the stacks start. An image of a registry
+# that needs a login: see registries.tmpl.yaml.
+IMAGE_TRAEFIK: "{{IMAGE_TRAEFIK}}"
 # also the Redis admin client command in backend.yaml
 REDIS_PUBLIC_PORT: "{{REDIS_PUBLIC_PORT}}"
 ACME_EMAIL: "{{ACME_EMAIL}}"
@@ -100,6 +103,13 @@ GELF_ADDRESS: "{{GELF_ADDRESS}}"
 GELF_ENV: "{{GELF_ENV}}"
 
 # services (not in an anchor)
+# Image names (see IMAGE_TRAEFIK): names that a registry serves, not tags that exist on one machine only.
+# - backend-app and backend-queue
+IMAGE_CIRRUS_API: "{{IMAGE_CIRRUS_API}}"
+# - worker-thumb
+IMAGE_CIRRUS_WORKER: "{{IMAGE_CIRRUS_WORKER}}"
+# - backend-redis: a version that reads the users file (see redis_users.tmpl.yaml)
+IMAGE_REDIS: "{{IMAGE_REDIS}}"
 # the backend-redis command and labels; also inside the HUEY_REDIS_URL* values of the secrets file
 REDIS_INTERNAL_PORT: "{{REDIS_INTERNAL_PORT}}"
 HOSTNAME_CIRRUS_EXTERNAL: "{{HOSTNAME_CIRRUS_EXTERNAL}}"
