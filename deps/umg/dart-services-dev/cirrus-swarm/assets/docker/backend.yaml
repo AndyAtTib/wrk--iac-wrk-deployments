@@ -193,7 +193,7 @@ secrets:
 
 services:
   backend-app:
-    image: local-image-cache/wrk-sp/cirrus/cirrus-api/feature/stage-fix-iii:966315396
+    image: "${IMAGE_CIRRUS_API:?required}"
     environment:
       <<:
         - *env-common
@@ -248,7 +248,7 @@ services:
 
   # Cirrus periodic tasks (monitoring mainly)
   backend-queue:
-    image: local-image-cache/wrk-sp/cirrus/cirrus-api/feature/stage-fix-iii:966315396
+    image: "${IMAGE_CIRRUS_API:?required}"
     # the secrets loader, then the queue's start command
     command: ["bash", "-c", *load-secrets, "load-secrets", "./deploy/docker/queue-entrypoint.sh"]
     environment:
@@ -291,7 +291,7 @@ services:
   # Layout preflights, pdf preflights and separations are done on Macs,
   # on workers installed manually and kept under supervisor.
   worker-thumb:
-    image: registry.gitlab.com/wrk-sp/cirrus/cirrus-worker/master:b25d312a
+    image: "${IMAGE_CIRRUS_WORKER:?required}"
     environment:
       <<:
         - *env-common
@@ -336,7 +336,7 @@ services:
 
   # Task queue backend for Cirrus API
   backend-redis:
-    image: local-image-cache/redis:6.2.6
+    image: "${IMAGE_REDIS:?required}"
     # --port ${REDIS_INTERNAL_PORT}: non-standard port; arguments after the config file override it. e.g. --port 6379
     command: redis-server /run/secrets/secfile_redis --port ${REDIS_INTERNAL_PORT:?required}
     stdin_open: true

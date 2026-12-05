@@ -27,6 +27,10 @@ AZURE_RESOURCE_GROUP: "{{AZURE_RESOURCE_GROUP}}"
 AZURE_ZONE_NAME: "{{AZURE_ZONE_NAME}}"
 
 # services (not in an anchor)
+# Image names: full registry names, pulled by stage 2 before the stacks start. An image of a registry that
+# needs a login: see registries.tmpl.yaml.
+# - last used: traefik:v3.8
+IMAGE_TRAEFIK: "{{IMAGE_TRAEFIK}}"
 # also the Redis admin client command in backend.yaml
 REDIS_PUBLIC_PORT: "{{REDIS_PUBLIC_PORT}}"
 ACME_EMAIL: "{{ACME_EMAIL}}"
@@ -94,6 +98,15 @@ GELF_ADDRESS: "{{GELF_ADDRESS}}"
 GELF_ENV: "{{GELF_ENV}}"
 
 # services (not in an anchor)
+# Image names (see IMAGE_TRAEFIK). The old swarms used local-image-cache/... names: local tags that no registry
+# serves, so give the registry name here.
+# - backend-app and backend-queue; last used: local-image-cache/wrk-sp/cirrus/cirrus-api/feature/stage-fix-iii:966315396
+#   (registry.gitlab.com/wrk-sp/cirrus/cirrus-api/feature/stage-fix-iii:966315396, if the registry still has it)
+IMAGE_CIRRUS_API: "{{IMAGE_CIRRUS_API}}"
+# - worker-thumb; last used: registry.gitlab.com/wrk-sp/cirrus/cirrus-worker/master:b25d312a
+IMAGE_CIRRUS_WORKER: "{{IMAGE_CIRRUS_WORKER}}"
+# - backend-redis; last used: local-image-cache/redis:6.2.6 (redis:6.2.6; the users file is written for 6.2)
+IMAGE_REDIS: "{{IMAGE_REDIS}}"
 # the backend-redis command and labels; also inside the HUEY_REDIS_URL* values of the secrets file
 REDIS_INTERNAL_PORT: "{{REDIS_INTERNAL_PORT}}"
 HOSTNAME_CIRRUS_EXTERNAL: "{{HOSTNAME_CIRRUS_EXTERNAL}}"
