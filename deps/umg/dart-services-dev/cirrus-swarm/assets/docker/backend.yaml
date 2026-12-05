@@ -95,6 +95,8 @@ x-env-graylog-gelf: &env-graylog-gelf
 x-env-worker-thumb: &env-worker-thumb
   PROCESSING_QUEUE: "${PROCESSING_QUEUE:?required}"
   SHARED_DIR: "${SHARED_DIR:?required}"
+  # Optional. Empty or unset: the image's default, set here because the code takes an empty value as it is.
+  WORK_DIR: "${WORK_DIR:-/app/media/workdir}"
   # 'combined' = updates over sb and api; 'api' = updates over api only
   # also see x-env-sbs-outgoing for Service Bus outgoing configuration
   STATUS_UPDATE_MODE: "${STATUS_UPDATE_MODE:?required}"
@@ -320,8 +322,9 @@ services:
         target: RAVEN_DSN
     stdin_open: true
     volumes:
-      # WARNING: this is the host's /mnt directory mounted into the container
-      # if this needs sharing across replicas then multi-vm swarms may run into issues.
+      # The VM's /mnt: its temp disk, or a plain folder on the OS disk on a size without one. It exists on every
+      # size, so the mount always starts (swarm does not create a missing bind source). WORK_DIR and SHARED_DIR
+      # point into it (values.tmpl.yaml). Nothing is shared between replicas: each task has its own folder.
       - /mnt:/mnt
     # dns:
     #   - 1.1.1.1
