@@ -16,6 +16,8 @@
 # - name             user name of the URL: redis://<name>:<password>@backend-redis:<port>/<database>
 # - enabled          false: logins refused
 # - password_sha256  printf '%s' '<password>' | sha256sum   (64 hex characters; the URL holds the password)
+#                    REDIS_USERNAME__<SERVICE> and REDIS_PASSWORD__<SERVICE> are those of the service's
+#                    HUEY_REDIS_URL* values in secrets.tmpl.yaml; REDIS_PASSWORD_SHA256__<SERVICE> is the hash.
 # - channels         Pub/Sub channel patterns
 # - keys             key patterns, valid in every database: database 2 (HUEY_REDIS_URL_SPECIAL) has no entry.
 #                    6.2 cannot tie a command to a key: every command of a user works on every key of that user.
@@ -49,10 +51,10 @@ redis_users:
   - name: default
     enabled: false
 
-  # Everything. For the temporary admin route: redis-cli --user admin --askpass
-  - name: admin
+  # Everything. For the temporary admin route: redis-cli --user <name> --askpass
+  - name: "{{REDIS_USERNAME__ADMIN}}"
     enabled: true
-    password_sha256: "{{REDIS_ADMIN_PASSWORD_SHA256}}"
+    password_sha256: "{{REDIS_PASSWORD_SHA256__ADMIN}}"
     channels:
       - "*"
     keys:
@@ -61,9 +63,9 @@ redis_users:
       - "@all"
 
   # backend-app: adds tasks and marks them as revoked. Consumes nothing.
-  - name: cirrus-api
+  - name: "{{REDIS_USERNAME__API}}"
     enabled: true
-    password_sha256: "{{REDIS_API_PASSWORD_SHA256}}"
+    password_sha256: "{{REDIS_PASSWORD_SHA256__API}}"
     keys:
       # master queue: the InfluxDB writes
       - huey.redis.masterqueue
@@ -80,9 +82,9 @@ redis_users:
       - hset              # mark a task as revoked
 
   # backend-queue: consumes the master queue; adds tasks and marks them as revoked.
-  - name: cirrus-queue
+  - name: "{{REDIS_USERNAME__QUEUE}}"
     enabled: true
-    password_sha256: "{{REDIS_QUEUE_PASSWORD_SHA256}}"
+    password_sha256: "{{REDIS_PASSWORD_SHA256__QUEUE}}"
     keys:
       # master queue: its periodic tasks, the InfluxDB writes
       - huey.redis.masterqueue
@@ -111,9 +113,9 @@ redis_users:
 
   # worker-thumb: consumes the thumbnail and debug queues. No zadd: huey needs it in a worker only for tasks
   # with a start time or retries, and there are none. A preflight or pdf worker needs its queue's keys added.
-  - name: cirrus-worker
+  - name: "{{REDIS_USERNAME__WORKER}}"
     enabled: true
-    password_sha256: "{{REDIS_WORKER_PASSWORD_SHA256}}"
+    password_sha256: "{{REDIS_PASSWORD_SHA256__WORKER}}"
     keys:
       # the queue named by PROCESSING_QUEUE
       - huey.redis.thumbnailqueue
