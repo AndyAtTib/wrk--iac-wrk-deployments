@@ -1,12 +1,9 @@
 # Template of the Redis users (ACL), one copy per environment. Real values: redis_users.sops.yaml (encrypted).
 #
 # Redis takes one `user` line per user: no continuation lines, no comments (6.2 refuses to start on one).
-# So the users are kept here, and Stage 2 renders redis_users.acl from this file with redis_users.acl.j2 as
-# swarm secret `secfile_redis_users`:
-#
-#   - ansible.builtin.include_vars: { file: redis_users.yaml }                        # with no_log: true
-#   - community.docker.docker_secret (name: secfile_redis_users,
-#     data: "{{ lookup('ansible.builtin.template', 'redis_users.acl.j2') }}"), with no_log: true
+# So the users are kept here, and stage 2 (../../ansible/stage2/site.yml) renders redis_users.acl from this file
+# with redis_users.acl.j2, straight into the swarm secret `secfile_redis_users` (versioned like the others, see
+# secrets.tmpl.yaml). The rendered file is not written to the VM's disk.
 #
 # backend-redis reads it at /run/secrets/redis_users.acl (`aclfile` in redis.tmpl.conf). Rendered line:
 #
