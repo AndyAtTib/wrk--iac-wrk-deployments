@@ -1,0 +1,60 @@
+version: '3.5'
+
+networks:
+      web:
+        external: true
+
+services:
+  status-site:
+    image: registry.gitlab.com/wrk-sp/cirrus/cirrus-status/master:566307995
+    stdin_open: true
+    tty: true
+    networks:
+      - web
+    deploy:
+      labels:
+        - traefik.enable=true
+        - traefik.frontend.rule=Host:{{HOSTNAME_STATUS_CIRRUS}}
+        - traefik.port=8080
+        - traefik.frontend.entryPoints=https
+        - traefik.docker.network=web
+      placement:
+        constraints:
+          - node.labels.provider == azure
+
+  docs:
+    image: registry.gitlab.com/wrk-sp/cirrus/documentation-site:master
+    # image: registry.gitlab.com/wrk-sp/cirrus/documentation-site:master
+    stdin_open: true
+    tty: true
+    networks:
+      - web
+    deploy:
+      labels:
+        - traefik.enable=true
+        - traefik.frontend.rule=Host:{{HOSTNAME_DOCS_CIRRUS}}
+        - traefik.port=2015
+        - traefik.frontend.entryPoints=https
+        - traefik.docker.network=web
+      placement:
+        constraints:
+          - node.labels.provider == azure
+
+  status-site-dev:
+    image: registry.gitlab.com/wrk-sp/cirrus/cirrus-status/master:566307995
+    environment:
+      VIGIL_CONFIG_FILE: /etc/vigil-dev.cfg
+    stdin_open: true
+    tty: true
+    networks:
+      - web
+    deploy:
+      labels:
+        - traefik.enable=true
+        - traefik.frontend.rule=Host:{{HOSTNAME_STATUS_DEV_CIRRUS}}
+        - traefik.port=8080
+        - traefik.frontend.entryPoints=https
+        - traefik.docker.network=web
+      placement:
+        constraints:
+          - node.labels.provider == azure
