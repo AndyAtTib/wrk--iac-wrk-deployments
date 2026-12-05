@@ -12,7 +12,8 @@
 # Rules:
 # - one flat map, KEY: "value"; quote every value, so that numbers and booleans stay strings
 # - a `$` is taken as it is: do not double it
-# - every key is required: a missing or empty one fails the deploy (`${KEY:?required}` in the stack files)
+# - every key is required, unless its comment says optional: a missing or empty one fails the deploy
+#   (`${KEY:?required}` in the stack files)
 # - a value that contains `{{` or `{%` is read by Ansible as a Jinja template
 #
 # The sections follow the anchors of the stack files, in their order. A key is listed once, under the first
@@ -81,6 +82,8 @@ GRAYLOG_PORT: "{{GRAYLOG_PORT}}"
 # x-env-worker-thumb
 PROCESSING_QUEUE: "{{PROCESSING_QUEUE}}"
 SHARED_DIR: "{{SHARED_DIR}}"
+# Optional. "" or left out: /app/media/workdir (the image's default, set in backend.yaml)
+WORK_DIR: "{{WORK_DIR}}"
 STATUS_UPDATE_MODE: "{{STATUS_UPDATE_MODE}}"
 
 # x-env-sbs-outgoing

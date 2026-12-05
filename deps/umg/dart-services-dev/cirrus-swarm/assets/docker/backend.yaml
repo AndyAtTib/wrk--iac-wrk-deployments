@@ -95,6 +95,8 @@ x-env-graylog-gelf: &env-graylog-gelf
 x-env-worker-thumb: &env-worker-thumb
   PROCESSING_QUEUE: "${PROCESSING_QUEUE:?required}"
   SHARED_DIR: "${SHARED_DIR:?required}"
+  # Optional. Empty or unset: the image's default, set here because the code takes an empty value as it is.
+  WORK_DIR: "${WORK_DIR:-/app/media/workdir}"
   # 'combined' = updates over sb and api; 'api' = updates over api only
   # also see x-env-sbs-outgoing for Service Bus outgoing configuration
   STATUS_UPDATE_MODE: "${STATUS_UPDATE_MODE:?required}"
