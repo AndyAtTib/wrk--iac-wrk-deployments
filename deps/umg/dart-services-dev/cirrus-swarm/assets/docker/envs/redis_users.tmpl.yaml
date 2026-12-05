@@ -1,0 +1,137 @@
+# Template of the Redis users (ACL), one copy per environment. Real values: redis_users.sops.yaml (encrypted).
+#
+# Redis takes one `user` line per user: no continuation lines, no comments (6.2 refuses to start on one).
+# So the users are kept here, and Stage 2 renders redis_users.acl from this file with redis_users.acl.j2 as
+# swarm secret `secfile_redis_users`:
+#
+#   - ansible.builtin.include_vars: { file: redis_users.yaml }                        # with no_log: true
+#   - community.docker.docker_secret (name: secfile_redis_users,
+#     data: "{{ lookup('ansible.builtin.template', 'redis_users.acl.j2') }}"), with no_log: true
+#
+# backend-redis reads it at /run/secrets/redis_users.acl (`aclfile` in redis.tmpl.conf). Rendered line:
+#
+#   user <name> on|off [#<password_sha256>] resetchannels [&<channel> ...] [~<key> ...] -@all [+<command> ...]
+#
+# Fields (channels, keys, commands: none if left out):
+# - name             user name of the URL: redis://<name>:<password>@backend-redis:<port>/<database>
+# - enabled          false: logins refused
+# - password_sha256  printf '%s' '<password>' | sha256sum   (64 hex characters; the URL holds the password)
+# - channels         Pub/Sub channel patterns
+# - keys             key patterns, valid in every database: database 2 (HUEY_REDIS_URL_SPECIAL) has no entry.
+#                    6.2 cannot tie a command to a key: every command of a user works on every key of that user.
+# - commands         `<command>`, `<command>|<subcommand>` or `@<category>`
+#
+# A huey queue is three keys: huey.redis.<name>queue (waiting tasks), huey.schedule.<name>queue (tasks with a
+# start time: always empty, read each second), huey.results.<name>queue (revoke marks, errors of failed tasks).
+
+# Why one least-privilege user per service, not admin:
+# the worker is the key container to protect; api and queue are split because the mechanism is there anyway.
+#
+# Prevented:
+#   - worker -> queue code execution: tasks are pickled, so adding one runs code in its consumer. The worker
+#     handles customer files; it cannot add tasks and has no master queue keys.
+#   - api misuse: the internet-facing service cannot run scripts or take tasks from a queue.
+#   - Redis takeover: no CONFIG, REPLICAOF, MODULE.
+#   - destruction, tampering: no FLUSHALL, SHUTDOWN, ACL.
+#   - snooping: no MONITOR, KEYS.
+#   - leaked URL: carries the rights of one service only.
+# Not prevented:
+#   - filling memory: zadd and hset have no size limit.
+#   - blocking Redis with a script (queue, worker): huey needs evalsha and script|load; only admin can kill it.
+#   - misuse of its own keys: a consumer can drain its queue, and hset can mark any of its tasks as revoked.
+#   - api -> queue and api, queue -> worker code execution: adding tasks is their job.
+#
+# Simpler alternative: `+@all -@dangerous -@admin` with key patterns. It gives back zadd (the worker could add
+# tasks), DEL, RENAME, EVAL and Pub/Sub.
+
+redis_users:
+  # No login without a user name (redis://:<password>@...).
+  - name: default
+    enabled: false
+
+  # Everything. For the temporary admin route: redis-cli --user admin --askpass
+  - name: admin
+    enabled: true
+    password_sha256: "{{REDIS_ADMIN_PASSWORD_SHA256}}"
+    channels:
+      - "*"
+    keys:
+      - "*"
+    commands:
+      - "@all"
+
+  # backend-app: adds tasks and marks them as revoked. Consumes nothing.
+  - name: cirrus-api
+    enabled: true
+    password_sha256: "{{REDIS_API_PASSWORD_SHA256}}"
+    keys:
+      # master queue: the InfluxDB writes
+      - huey.redis.masterqueue
+      # worker queues: process_* tasks, revoke marks
+      - huey.redis.thumbnailqueue
+      - huey.results.thumbnailqueue
+      - huey.redis.preflightqueue
+      - huey.results.preflightqueue
+      - huey.redis.pdfqueue
+      - huey.results.pdfqueue
+    commands:
+      - select            # on connect: the database of the URL
+      - zadd              # add a task
+      - hset              # mark a task as revoked
+
+  # backend-queue: consumes the master queue; adds tasks and marks them as revoked.
+  - name: cirrus-queue
+    enabled: true
+    password_sha256: "{{REDIS_QUEUE_PASSWORD_SHA256}}"
+    keys:
+      # master queue: its periodic tasks, the InfluxDB writes
+      - huey.redis.masterqueue
+      - huey.schedule.masterqueue
+      - huey.results.masterqueue
+      # worker queues: process_* and ping_* tasks, revoke marks
+      - huey.redis.thumbnailqueue
+      - huey.results.thumbnailqueue
+      - huey.redis.preflightqueue
+      - huey.results.preflightqueue
+      - huey.redis.pdfqueue
+      - huey.results.pdfqueue
+    commands:
+      - select            # on connect: the database of the URL
+      - zadd              # add a task
+      - bzpopmin          # take the next task
+      - evalsha           # each second: move due tasks from the schedule to the queue (Lua script)
+      - script|load       # load that script if Redis lacks it (after a Redis restart)
+      - zrangebyscore     # run by the script
+      - zremrangebyscore  # run by the script
+      - multi             # before a task runs: is it revoked? (hexists, hget in one transaction)
+      - exec
+      - hexists
+      - hget
+      - hset              # mark a task as revoked; store the error of a failed task
+
+  # worker-thumb: consumes the thumbnail and debug queues. No zadd: huey needs it in a worker only for tasks
+  # with a start time or retries, and there are none. A preflight or pdf worker needs its queue's keys added.
+  - name: cirrus-worker
+    enabled: true
+    password_sha256: "{{REDIS_WORKER_PASSWORD_SHA256}}"
+    keys:
+      # the queue named by PROCESSING_QUEUE
+      - huey.redis.thumbnailqueue
+      - huey.schedule.thumbnailqueue
+      - huey.results.thumbnailqueue
+      # debug queue: every worker consumes it; nothing adds to it
+      - huey.redis.debugqueue
+      - huey.schedule.debugqueue
+      - huey.results.debugqueue
+    commands:
+      - select            # on connect: the database of the URL
+      - bzpopmin          # take the next task
+      - evalsha           # each second: move due tasks from the schedule to the queue (Lua script)
+      - script|load       # load that script if Redis lacks it (after a Redis restart)
+      - zrangebyscore     # run by the script
+      - zremrangebyscore  # run by the script
+      - multi             # before a task runs: is it revoked? (hexists, hget in one transaction)
+      - exec
+      - hexists
+      - hget
+      - hset              # store the error of a failed task
