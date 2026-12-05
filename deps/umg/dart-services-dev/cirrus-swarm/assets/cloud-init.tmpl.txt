@@ -1,0 +1,133 @@
+#cloud-config
+# Template of cloud-init.sops.txt. Explanations are in README.md next to this file, under "cloud-init".
+
+package_update: true
+package_upgrade: true
+
+packages:
+  - curl
+  - wget
+  - jq
+  - docker.io
+  - docker-buildx
+  - python3-docker
+  - python3-jsondiff
+  - python3-yaml
+
+groups:
+  - docker
+
+user:
+  name: "${ADMIN_USERNAME}"
+  groups: "${ADMIN_USER_OS_USER_GROUPS}, docker"
+
+write_files:
+  - path: /opt/cirrus-ansible/image/Dockerfile
+    permissions: "0600"
+    content: |
+      FROM python:3.13-slim
+      ENV PIP_NO_CACHE_DIR=1 \
+          PIP_DISABLE_PIP_VERSION_CHECK=1 \
+          PIP_ROOT_USER_ACTION=ignore
+      RUN pip install ansible-core==2.21.5 \
+       && ansible-galaxy collection install community.docker:==5.4.0
+
+  - path: /opt/cirrus-ansible/ansible.cfg
+    permissions: "0600"
+    content: |
+      [defaults]
+      inventory = /ansible/inventory.yml
+      nocolor = true
+      callback_result_format = yaml
+      retry_files_enabled = false
+
+  - path: /opt/cirrus-ansible/inventory.yml
+    permissions: "0600"
+    content: |
+      ---
+      all:
+        hosts:
+          vm:
+            ansible_connection: community.docker.nsenter
+            ansible_python_interpreter: /usr/bin/python3
+
+  - path: /opt/cirrus-ansible/vars/vm-init-files.yml
+    permissions: "0600"
+    content: |
+      ---
+      vm_init_storage_account: "${ST_NAME}"
+      vm_init_storage_container: "${ST_CON_NAME}"
+      vm_init_subscription_id: "${SUB_ID}"
+      vm_init_resource_group: "${RG_NAME}"
+      vm_init_manifest_blob: "${MANIFEST_BLOB}"
+
+  - path: /opt/cirrus/bin/run-ansible.sh
+    permissions: "0700"
+    content: |
+      #!/usr/bin/env bash
+      set -euo pipefail
+
+      umask 077
+      dir=/opt/cirrus-ansible
+      image=cirrus-ansible:local
+      chmod 0700 "$dir" /opt/cirrus/bin
+
+      st_name="${ST_NAME}"
+      st_container="${ST_CON_NAME}"
+      site_blob="${ansible_site}"
+
+      retry() {
+        local attempts=$1 pause=$2 i
+        shift 2
+        for i in $(seq 1 "$attempts"); do
+          if "$@"; then return 0; fi
+          echo "attempt $i/$attempts failed: $*; retrying in $pause s" >&2
+          sleep "$pause"
+        done
+        return 1
+      }
+
+      fail() {
+        echo "ERROR: $*" >&2
+        logger -t run-ansible -p user.err "ERROR: $*" || true
+        exit 1
+      }
+
+      fetch_site() {
+        local resp token url
+        resp=$(curl -fsS --connect-timeout 10 --max-time 60 -H Metadata:true \
+          'http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&resource=https%3A%2F%2Fstorage.azure.com%2F') \
+          || return 1
+        token=$(jq -er .access_token <<<"$resp") || return 1
+        url="https://$st_name.blob.core.windows.net/$st_container/$(jq -rn --arg p "$site_blob" '$p | split("/") | map(@uri) | join("/")')"
+        curl -fsS --connect-timeout 10 --max-time 60 -o "$dir/site.yml.part" \
+          -H "Authorization: Bearer $token" -H "x-ms-version: 2023-11-03" "$url" \
+          || return 1
+        mv -f "$dir/site.yml.part" "$dir/site.yml"
+      }
+
+      retry 20 15 fetch_site \
+        || fail "failed to download the playbook $site_blob from $st_name/$st_container"
+
+      if ! docker image inspect "$image" >/dev/null 2>&1; then
+        retry 5 30 docker build --pull -t "$image" "$dir/image" \
+          || fail "failed to build the Ansible image $image"
+      fi
+
+      play() {
+        docker run --rm --name cirrus-ansible \
+          --pid=host --privileged \
+          -v "$dir":/ansible:ro \
+          -e ANSIBLE_CONFIG=/ansible/ansible.cfg \
+          "$image" ansible-playbook "$@"
+      }
+
+      rm -f "$dir/stage2/site.yml"
+      play /ansible/site.yml "$@" || fail "the playbook site.yml failed"
+      if [ -f "$dir/stage2/site.yml" ]; then
+        play /ansible/stage2/site.yml "$@" || fail "the playbook stage2/site.yml failed"
+      fi
+
+runcmd:
+  - systemctl enable --now docker
+  - /opt/cirrus/bin/run-ansible.sh
