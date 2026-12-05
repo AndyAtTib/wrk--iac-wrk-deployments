@@ -198,7 +198,7 @@ secrets:
 
 services:
   backend-app:
-    image: "{{IMAGE_API}}"
+    image: "${IMAGE_CIRRUS_API:?required}"
     environment:
       <<:
         - *env-common
@@ -253,7 +253,7 @@ services:
 
   # Cirrus periodic tasks (monitoring mainly)
   backend-queue:
-    image: "{{IMAGE_QUEUE}}"
+    image: "${IMAGE_CIRRUS_API:?required}"
     # the secrets loader, then the queue's start command
     command: ["bash", "-c", *load-secrets, "load-secrets", "./deploy/docker/queue-entrypoint.sh"]
     environment:
@@ -296,7 +296,7 @@ services:
   # Layout preflights, pdf preflights and separations are done on Macs,
   # on workers installed manually and kept under supervisor.
   worker-thumb:
-    image: "{{IMAGE_WORKER}}"
+    image: "${IMAGE_CIRRUS_WORKER:?required}"
     environment:
       <<:
         - *env-common
@@ -343,7 +343,7 @@ services:
 
   # Task queue backend for Cirrus API
   backend-redis:
-    image: "{{IMAGE_REDIS}}"
+    image: "${IMAGE_REDIS:?required}"
     # --port ${REDIS_INTERNAL_PORT}: non-standard port; arguments after the config file override it. e.g. --port 6379
     command: redis-server /run/secrets/secfile_redis --port ${REDIS_INTERNAL_PORT:?required}
     stdin_open: true
