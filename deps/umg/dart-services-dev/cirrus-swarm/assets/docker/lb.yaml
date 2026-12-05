@@ -28,15 +28,15 @@ services:
       - --entryPoints.https.http.tls.certResolver=dnsresolver
       ## DNS-01 via the VM's managed identity
       ### general
-      #- --certificatesResolvers.dnsresolver.acme.caServer=https://acme-staging-v02.api.letsencrypt.org/directory
-      - --certificatesResolvers.dnsresolver.acme.caServer=https://acme-v02.api.letsencrypt.org/directory
-      #- --certificatesResolvers.dnsresolver.acme.caServer=https://dv.acme-v02.test-api.pki.goog/directory
-      #- --certificatesResolvers.dnsresolver.acme.caServer=https://dv.acme-v02.api.pki.goog/directory
+      # The CA and its account file go together: see ACME_CA_SERVER in envs/values.tmpl.yaml.
+      - --certificatesResolvers.dnsresolver.acme.caServer=${ACME_CA_SERVER:?required}
+      # External account binding: only to register a new account at a CA that needs one (Google Trust Services).
+      # An account file that already holds the account does not need it.
       #- --certificatesResolvers.dnsresolver.acme.eab=true
       #- --certificatesResolvers.dnsresolver.acme.eab.kid=
       #- --certificatesResolvers.dnsresolver.acme.eab.hmacEncoded=
       - --certificatesResolvers.dnsresolver.acme.email=${ACME_EMAIL:?required}
-      - --certificatesResolvers.dnsresolver.acme.storage=/data/acme.json
+      - --certificatesResolvers.dnsresolver.acme.storage=/data/${ACME_STORAGE_FILE:?required}
       ### dnschallenge specific
       - --certificatesResolvers.dnsresolver.acme.dnsChallenge=true
       - --certificatesResolvers.dnsresolver.acme.dnsChallenge.provider=azuredns
@@ -55,7 +55,9 @@ services:
           - "${HOSTNAME_CIRRUS_INTERNAL:?required}"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-      - traefik_acme:/data
+      # The ACME account files and the certificates issued to them, on the manager node. Stage 2
+      # (../ansible/stage2/site.yml) creates the folder and copies in each account file of acme/ that is not there yet.
+      - /opt/cirrus/acme:/data
     configs:
       - source: conf_traefik # TLS min version and cipher suites (file provider)
         target: /etc/traefik/dynamic/tls.yaml
@@ -64,7 +66,7 @@ services:
       - TRAEFIK_DASHBOARD_USERS # the dashboard's basic auth users file
     deploy:
       mode: replicated
-      # one replica only: acme.json is on a node-local volume
+      # one replica only: the ACME account file is in a folder of the manager node
       replicas: 1
       placement:
         # the swarm provider reads the swarm API through docker.sock, which only manager nodes serve
@@ -100,9 +102,6 @@ secrets:
   TRAEFIK_DASHBOARD_USERS:
     external: true
     name: "${SWARM_SECRET__TRAEFIK_DASHBOARD_USERS:?required}"
-
-volumes:
-  traefik_acme:
 
 # Created on the swarm before the stacks start (shared with the backend stack)
 networks:

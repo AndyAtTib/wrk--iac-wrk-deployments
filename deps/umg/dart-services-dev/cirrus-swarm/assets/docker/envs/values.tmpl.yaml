@@ -32,6 +32,16 @@ IMAGE_TRAEFIK: "{{IMAGE_TRAEFIK}}"
 # also the Redis admin client command in backend.yaml
 REDIS_PUBLIC_PORT: "{{REDIS_PUBLIC_PORT}}"
 ACME_EMAIL: "{{ACME_EMAIL}}"
+# The CA's directory URL and the account file Traefik uses with it: a file name in /opt/cirrus/acme on the VM.
+# Stage 2 puts the four account files of ../acme/ there (decrypted, `.sops` dropped from the name) unless a file
+# of that name exists already, so certificates issued since are kept. A name with no file: Traefik registers a
+# new account. The pairs:
+#   acme-le-staging.json    https://acme-staging-v02.api.letsencrypt.org/directory
+#   acme-le.json            https://acme-v02.api.letsencrypt.org/directory
+#   acme-gts-staging.json   https://dv.acme-v02.test-api.pki.goog/directory
+#   acme-gts.json           https://dv.acme-v02.api.pki.goog/directory
+ACME_CA_SERVER: "{{ACME_CA_SERVER}}"
+ACME_STORAGE_FILE: "{{ACME_STORAGE_FILE}}"
 HOSTNAME_CIRRUS_LB_SWARM: "{{HOSTNAME_CIRRUS_LB_SWARM}}"
 HOSTNAME_CERT_DEFAULT: "{{HOSTNAME_CERT_DEFAULT}}"
 
