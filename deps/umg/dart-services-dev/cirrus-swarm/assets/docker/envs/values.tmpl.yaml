@@ -91,7 +91,7 @@ GELF_ADDRESS: "{{GELF_ADDRESS}}"
 GELF_ENV: "{{GELF_ENV}}"
 
 # services (not in an anchor)
-# the backend-redis command and labels; also inside the HUEY_REDIS_URL values of the secrets file
+# the backend-redis command and labels; also inside the HUEY_REDIS_URL* values of the secrets file
 REDIS_INTERNAL_PORT: "{{REDIS_INTERNAL_PORT}}"
 HOSTNAME_CIRRUS_EXTERNAL: "{{HOSTNAME_CIRRUS_EXTERNAL}}"
 # temporary Redis admin route (commented-out labels)

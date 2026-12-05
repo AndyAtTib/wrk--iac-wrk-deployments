@@ -8,6 +8,9 @@ version: '3.8'
 # cirrus-api and cirrus-worker read env vars, so their services start through this loader. It exports every
 # secret file whose name is an env var name (upper case, digits and `_` only), then starts the command that
 # follows it. A `$$` is a literal `$`, kept away from the stack file's own `${...}` placeholders.
+#
+# A secret with one value per service is named `<ENV VAR>__<SERVICE>`. The service lists it with the env var
+# name as `target`, so the file under /run/secrets/, and the env var, has the name the code reads.
 x-load-secrets: &load-secrets >-
   for f in /run/secrets/*; do
   n=$${f##*/};
@@ -26,15 +29,11 @@ x-env-python: &env-python
 
 x-env-sentry: &env-sentry
   RAVEN_ENV: "${RAVEN_ENV:?required}"
-  # secret: RAVEN_DSN (worker-thumb: RAVEN_DSN__WORKER, its own Sentry DSN)
+  # secret: RAVEN_DSN (worker-thumb: RAVEN_DSN__WORKER, see "Per service" below)
 
 x-env-dart-api: &env-dart-api
   DART_API_URL: "${DART_API_URL:?required}" # API is on 8081 port
   # secret: DART_API_KEY
-
-# x-env-huey: no plain env vars, so no anchor
-#   backend-redis over the redis network, with the `requirepass` of secret secfile_redis as the password
-#   secret: HUEY_REDIS_URL
 
 x-env-common: &env-common
   <<:
@@ -46,10 +45,6 @@ x-env-common: &env-common
 x-env-api-django: &env-api-django
   DJANGO_SETTINGS_MODULE: "${DJANGO_SETTINGS_MODULE:?required}"
   # secret: DATABASE_URL
-
-# x-env-api-huey-special: no plain env vars, so no anchor
-#   only used if SPECIAL_QUEUE_ENABLED=True (defaults to off)
-#   secret: HUEY_REDIS_URL_SPECIAL
 
 # Slack task alerts; BUILD_LABEL and SITE_URL are also required at start-up
 x-env-api-alerts: &env-api-alerts
@@ -109,6 +104,14 @@ x-env-sbs-outgoing: &env-sbs-outgoing
   SBS_QUEUE_OUTGOING: "${SBS_QUEUE_OUTGOING:?required}"
   # secret: SBS_CONN_EXTERNAL
 
+# Per service, so in no group: the huey queue URLs. Each is backend-redis over the service's own redis network,
+# as the service's own Redis user (envs/redis_users.tmpl.yaml).
+#   secret: HUEY_REDIS_URL__API | __QUEUE | __WORKER    as env var HUEY_REDIS_URL
+#   secret: HUEY_REDIS_URL_SPECIAL__API | __QUEUE       as env var HUEY_REDIS_URL_SPECIAL
+#     only used if SPECIAL_QUEUE_ENABLED=True (defaults to off); the worker has none
+# Also per service: worker-thumb's own Sentry DSN, in place of RAVEN_DSN.
+#   secret: RAVEN_DSN__WORKER                           as env var RAVEN_DSN
+
 # common configuration for logging
 x-logging: &gelflogging
   driver: "gelf"
@@ -159,12 +162,6 @@ secrets:
     external: true
   DART_API_KEY:
     external: true
-  # backend-redis over the redis network, with the `requirepass` of secfile_redis as the password
-  HUEY_REDIS_URL:
-    external: true
-  # only used if SPECIAL_QUEUE_ENABLED=True (defaults to off)
-  HUEY_REDIS_URL_SPECIAL:
-    external: true
   DATABASE_URL:
     external: true
   SLACK_HOOK_URL:
@@ -179,6 +176,17 @@ secrets:
     external: true
   # outgoing Service Bus connection for STATUS_UPDATE_MODE=combined
   SBS_CONN_EXTERNAL:
+    external: true
+  # per service: the huey queue URLs (see "Per service" above)
+  HUEY_REDIS_URL__API:
+    external: true
+  HUEY_REDIS_URL_SPECIAL__API:
+    external: true
+  HUEY_REDIS_URL__QUEUE:
+    external: true
+  HUEY_REDIS_URL_SPECIAL__QUEUE:
+    external: true
+  HUEY_REDIS_URL__WORKER:
     external: true
   # per service: worker-thumb's own Sentry DSN
   RAVEN_DSN__WORKER:
@@ -200,13 +208,16 @@ services:
       # x-env-common
       - RAVEN_DSN
       - DART_API_KEY
-      - HUEY_REDIS_URL
       # x-env-cirrus-api-common
       - DATABASE_URL
-      - HUEY_REDIS_URL_SPECIAL
       - SLACK_HOOK_URL
       - GRAYLOG_AUTH
       - INFLUXDB_PASSWORD
+      # backend-app specific
+      - source: HUEY_REDIS_URL__API
+        target: HUEY_REDIS_URL
+      - source: HUEY_REDIS_URL_SPECIAL__API
+        target: HUEY_REDIS_URL_SPECIAL
     stdin_open: true
     tty: true
     networks:
@@ -251,15 +262,18 @@ services:
       # x-env-common
       - RAVEN_DSN
       - DART_API_KEY
-      - HUEY_REDIS_URL
       # x-env-cirrus-api-common
       - DATABASE_URL
-      - HUEY_REDIS_URL_SPECIAL
       - SLACK_HOOK_URL
       - GRAYLOG_AUTH
       - INFLUXDB_PASSWORD
       # x-env-vigil
       - VIGIL_TOKEN
+      # backend-queue specific
+      - source: HUEY_REDIS_URL__QUEUE
+        target: HUEY_REDIS_URL
+      - source: HUEY_REDIS_URL_SPECIAL__QUEUE
+        target: HUEY_REDIS_URL_SPECIAL
     stdin_open: true
     tty: true
     networks:
@@ -291,12 +305,13 @@ services:
       # Do not set uid/gid/mode: this container runs as root. Only change if its user becomes non-root.
       # x-env-common (its RAVEN_DSN is RAVEN_DSN__WORKER, below)
       - DART_API_KEY
-      - HUEY_REDIS_URL
       # x-env-cirrus-master
       - CIRRUS_API_TOKEN
       # x-env-sbs-outgoing
       - SBS_CONN_EXTERNAL
-      # worker-thumb specific: under the env var name its code reads
+      # worker-thumb specific
+      - source: HUEY_REDIS_URL__WORKER
+        target: HUEY_REDIS_URL
       - source: RAVEN_DSN__WORKER
         target: RAVEN_DSN
     stdin_open: true
