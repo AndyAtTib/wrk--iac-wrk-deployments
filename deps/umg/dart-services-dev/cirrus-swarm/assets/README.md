@@ -32,43 +32,75 @@ Work through it top to bottom, once per environment. A `{{NAME}}` is a placehold
 
 ### 1. Decide
 
-- [ ] **Hostnames** (values group "hostnames"), and for each whether it is a record this deployment
-      creates or a name elsewhere that points at one (step 2):
+- [ ] **Hostnames** (values group "hostnames"). None is a record this deployment creates: each is a
+      name elsewhere that points at one (step 2). The design behind the frontends, hostnames and DNS
+      records: `docker/README-network-traffic-routing.md`.
 
-  | Value | Used for |
-  |---|---|
-  | `HOSTNAME_CIRRUS_EXTERNAL` | the API, for outside clients; served Traefik's default certificate |
-  | `HOSTNAME_CIRRUS_INTERNAL` | the API, for the worker and other inside clients; the API's own certificate |
-  | `HOSTNAME_CIRRUS_LB_SWARM` | the Traefik dashboard |
-  | `HOSTNAME_CERT_DEFAULT` | the name on Traefik's default certificate (no SNI, or an SNI without a certificate) |
-  | `HOSTNAME_CIRRUS_REDIS` | the temporary Redis admin route: internal load balancer only |
+  | Value | Used for | Served on |
+  |---|---|---|
+  | `HOSTNAME_CIRRUS_EXTERNAL` | the API, for outside clients: through the WAF where there is one | public frontend 1 |
+  | `HOSTNAME_CIRRUS_EXTERNAL_CERT_CN` | the certificate for the external hostname: the value of `HOSTNAME_CIRRUS_EXTERNAL` (its own certificate) or of `HOSTNAME_CERT_DEFAULT` (Traefik's default certificate) | |
+  | `HOSTNAME_CIRRUS_INTERNAL` | the API, for the worker and the inside clients; the API's own certificate | internal load balancer; public frontend 3 until the inside clients use the internal load balancer (the cutover, step 7) |
+  | `HOSTNAME_CIRRUS_LB_SWARM` | the Traefik dashboard | public frontend 2 |
+  | `HOSTNAME_CERT_DEFAULT` | the name on Traefik's default certificate (no SNI, or an SNI without a certificate) | |
+  | `HOSTNAME_CIRRUS_REDIS` | the temporary Redis admin route (TLS) | public frontend 2 |
 
 - [ ] **Certificate authority**: `ACME_CA_SERVER` with its `ACME_STORAGE_FILE` (the pairs are in
       `values.tmpl.yaml`), and `ACME_EMAIL`. Use a staging CA for the first deploy.
 - [ ] **Image versions**: the four `IMAGE_*` names. Check that each exists:
       `docker manifest inspect <image>` (after `docker login` for a private one).
-- [ ] **Ports**: `REDIS_INTERNAL_PORT` and `REDIS_PUBLIC_PORT`.
+- [ ] **Ports**: `REDIS_INTERNAL_PORT` (Redis itself) and `REDIS_TRAEFIK_PORT` (Traefik's port for the Redis
+      admin route). The port an admin's client uses is a third one, set in the layout file (step 2, "Inbound").
 
 ### 2. External preparation
 
 - [ ] **DNS records of this deployment**: in the layout file, `public_dns_config.record_names` (one
-      alias record per public frontend) and `private_dns_config.record_name` (the internal load
-      balancer). After the apply the outputs `public_dns` and `private_dns` list them.
-- [ ] **DNS names that point at those records**: every hostname of step 1 that is not itself one of
-      them needs a CNAME, set by whoever owns its zone:
-  - a name for outside clients: CNAME to the public record of its frontend. If a WAF or CDN fronts
-    the name, the name points at that service and the service's origin is the public record.
-  - a name used only inside linked networks (`HOSTNAME_CIRRUS_REDIS`): CNAME to the private record.
+      alias record per public frontend: three) and `private_dns_config.record_name` (the internal load
+      balancer; its zone is the private zone of the switch domain, below). After the apply the
+      outputs `public_dns` and `private_dns` list them.
+- [ ] **DNS names that point at those records**, set by whoever owns their zones:
+  - `HOSTNAME_CIRRUS_LB_SWARM` and `HOSTNAME_CIRRUS_REDIS`: a CNAME to the record of frontend 2.
+  - `HOSTNAME_CIRRUS_INTERNAL`: a CNAME to its switch record, a name in the switch domain (a subdomain
+    of its zone) that exists twice:
+    - in public DNS, a CNAME to the record of frontend 1. Frontend 1 does not serve the internal
+      hostname: the name is the origin address of the WAF.
+    - in the private zone of the switch domain, a CNAME to the record of frontend 3 and, from the
+      cutover, to that of the internal load balancer. The vnet of the inside clients is linked to
+      this zone, so they alone are sent there.
+  - `HOSTNAME_CIRRUS_EXTERNAL`: where a WAF fronts it, it points at the WAF; elsewhere a CNAME to
+    `HOSTNAME_CIRRUS_INTERNAL`.
+
+  The switch records are created and changed in step 7.
+- [ ] **WAF**, where one fronts `HOSTNAME_CIRRUS_EXTERNAL`: its origin address is the name
+      `HOSTNAME_CIRRUS_INTERNAL`, which leads it to public frontend 1. Have its owner confirm that it
+  - forwards the visitor's `Host` header unchanged. Any other name, the internal hostname included,
+    gets a 404 on frontend 1.
+  - accepts an origin certificate with another name: it is served Traefik's default certificate, or
+    that of the name it sends as SNI.
 - [ ] **Certificates (DNS-01)**: Traefik asks for a certificate for `HOSTNAME_CIRRUS_INTERNAL`,
-      `HOSTNAME_CIRRUS_LB_SWARM`, `HOSTNAME_CERT_DEFAULT`, and `HOSTNAME_CIRRUS_REDIS` while its
-      route is enabled. Each must be a name in the ACME zone (`AZURE_ZONE_NAME`). A name outside it
-      needs `_acme-challenge.<name>` as a CNAME to a name inside it (not tested here).
+      `HOSTNAME_CIRRUS_LB_SWARM`, `HOSTNAME_CERT_DEFAULT`, `HOSTNAME_CIRRUS_EXTERNAL_CERT_CN`, and `HOSTNAME_CIRRUS_REDIS` while its
+      route is enabled. For each, `_acme-challenge.<name>` is a CNAME into the ACME zone
+      (`AZURE_ZONE_NAME`), a zone of its own for these deployments (not tested here).
 - [ ] **ACME zone access**: the VM's identity is in a group that holds DNS Zone Contributor on the
       ACME zone (`vm_identity_group_ids` in the layout file).
 - [ ] **Outbound allowlists**: the VM's only outbound address is the output `nat_gateway_public_ip`.
       Have it allowed where needed: the database, the Dart API, Service Bus, Graylog, InfluxDB.
-- [ ] **Inbound**: load balancer rules and NSG rules in the layout file for 80 and 443. None for
-      `REDIS_PUBLIC_PORT` except during an admin session.
+- [ ] **Inbound**: load balancer rules and NSG rules in the layout file. Each frontend maps its
+      clients' ports to ports of its own at Traefik, so that an NSG rule can name one frontend:
+
+  | Frontend | Clients' port -> Traefik's port | Serves | NSG: allowed sources |
+  |---|---|---|---|
+  | internal load balancer | 80 -> 80, 443 -> 443 | `HOSTNAME_CIRRUS_INTERNAL` | the peered subnet of the inside clients |
+  | public frontend 1 | 80 -> 81, 443 -> 941 | `HOSTNAME_CIRRUS_EXTERNAL` | the WAF, scanners |
+  | public frontend 2 | 80 -> 82, 443 -> 942 | `HOSTNAME_CIRRUS_LB_SWARM` | admins |
+  | public frontend 2 | a port of choice -> `REDIS_TRAEFIK_PORT` | `HOSTNAME_CIRRUS_REDIS` | admins, only during an admin session |
+  | public frontend 2 | a port of choice -> 22 (`ssh_nat_config`) | SSH | admins, only on demand |
+  | public frontend 3 | 80 -> 83, 443 -> 943 | `HOSTNAME_CIRRUS_INTERNAL` | the inside clients' public address, until the cutover (step 7) |
+
+  An NSG rule names Traefik's port: the NSG sees a packet after the load balancer has mapped the
+  port. The rules are the same in every environment, also where no WAF is in front.
+  A frontend answers only for its hostname: any other gets a 404, with the default certificate or
+  that of the name sent as SNI.
 - [ ] **GitLab deploy token**, to pull the private images:
   1. GitLab, the group that holds the cirrus projects > Settings > Repository > Deploy tokens.
   2. New token: named after the environment, an expiry date, scope `read_registry` only.
@@ -112,11 +144,11 @@ Copy each template to its `*.sops.*` name, replace every `{{NAME}}`, and encrypt
 
   | Group | Keys | Source |
   |---|---|---|
-  | ACME zone | `AZURE_SUBSCRIPTION_ID`, `AZURE_RESOURCE_GROUP`, `AZURE_ZONE_NAME` | `terraform output -raw acme_dns_env`, or read from `public_dns_config.zone_id` |
+  | ACME zone | `AZURE_SUBSCRIPTION_ID`, `AZURE_RESOURCE_GROUP`, `AZURE_ZONE_NAME` | the ACME zone of step 2 (not the zone of `public_dns_config`, which the output `acme_dns_env` names) |
   | Certificates | `ACME_EMAIL`, `ACME_CA_SERVER`, `ACME_STORAGE_FILE` | step 1 |
   | Images | `IMAGE_TRAEFIK`, `IMAGE_CIRRUS_API`, `IMAGE_CIRRUS_WORKER`, `IMAGE_REDIS` | step 1 |
-  | Hostnames | `HOSTNAME_CIRRUS_EXTERNAL`, `HOSTNAME_CIRRUS_INTERNAL`, `HOSTNAME_CIRRUS_LB_SWARM`, `HOSTNAME_CERT_DEFAULT`, `HOSTNAME_CIRRUS_REDIS` | step 1 |
-  | Ports | `REDIS_INTERNAL_PORT`, `REDIS_PUBLIC_PORT` | step 1 |
+  | Hostnames | `HOSTNAME_CIRRUS_EXTERNAL`, `HOSTNAME_CIRRUS_EXTERNAL_CERT_CN`, `HOSTNAME_CIRRUS_INTERNAL`, `HOSTNAME_CIRRUS_LB_SWARM`, `HOSTNAME_CERT_DEFAULT`, `HOSTNAME_CIRRUS_REDIS` | step 1 |
+  | Ports | `REDIS_INTERNAL_PORT`, `REDIS_TRAEFIK_PORT` | step 1 |
   | Shared by API and worker | `PYTHONUNBUFFERED`, `RAVEN_ENV`, `DART_API_URL` | the environment's Sentry name and Dart API |
   | API | `DJANGO_SETTINGS_MODULE`, `BUILD_LABEL`, `DART_FRONT_URL`, `SITE_URL`, `CORS_ORIGIN_ALLOW_ALL` | the image (settings module), the release, the environment's URLs |
   | Monitoring | `GRAYLOG_URL`, `INFLUXDB_DATABASE`, `INFLUXDB_DISABLED`, `INFLUXDB_HOST`, `INFLUXDB_PORT`, `INFLUXDB_USER`, `VIGIL_NODE_ID_QUEUE_STUCK`, `VIGIL_NODE_ID_ZOMBIES`, `VIGIL_PROBE_ID`, `VIGIL_URL` | the Graylog, InfluxDB and Vigil set-up of the environment |
@@ -191,17 +223,49 @@ The keys are the ones the manifest uses; a key missing on either side fails the 
 - [ ] Apply. On the VM, `/var/log/cloud-init-output.log` ends with the second playbook's recap and
       no failed task.
 - [ ] `sudo docker service ls`: every service has its replicas.
-- [ ] Each hostname of step 1 resolves as planned and serves a certificate of the staging CA.
+- [ ] Each hostname of step 1 that points here already (the dashboard; the others from step 7) resolves
+      as planned and serves a certificate of the staging CA.
 - [ ] Switch `ACME_CA_SERVER` and `ACME_STORAGE_FILE` to the production CA, apply, and run
       `sudo /opt/cirrus/bin/run-ansible.sh` on the VM.
 - [ ] A thumbnail task goes through: the API accepts it, the worker reports back.
 
-### 7. Post-deploy
+### 7. Migrate
+
+The hostnames move here from the old Docker host by changes to the switch records of step 2 alone.
+Steps 1 to 6 are done, with the production CA.
+
+Migration step 1, prepare (nothing changes for a client):
+
+- [ ] create the public and the private switch record, both pointing at the old Docker host
+- [ ] make `HOSTNAME_CIRRUS_INTERNAL` a CNAME to the public switch record
+- [ ] link the drtmvc vnet to the private zone of the switch domain, once the private switch record
+      is there; check that drtmvc still reaches the old host
+- [ ] add the outbound pip for cdvm to the drtmvc inbound allowlist
+
+Migration step 2, move to this VM:
+
+- [ ] point the public switch record at the record of frontend 1: the WAF, and where there is none
+      the external hostname, now lead here
+- [ ] point the private switch record at the record of frontend 3: drtmvc now reaches cdvm, from its
+      public address
+- [ ] test public comms in each direction
+
+Migration step 3, the cutover to private networking:
 
 - [ ] peer the cdvm and drtmvc vnets
-- [ ] add the outbound pip for cdvm to the drtmvc inbound allowlist, test public comms in each direction
-- [ ] link drtmvc to the private DNS for the cirrus hostname entry, check drtmvc->cdvm private flow
-- [ ] remove the drtmvc pip from the cdvm nsgs
+- [ ] point the private switch record at the record of the internal load balancer, check
+      drtmvc->cdvm private flow
+
+Clean up:
+
+- [ ] remove the drtmvc pip from the cdvm nsgs, and frontend 3 from the layout file
+      (`public_lb_rules`, `public_dns_config.record_names`)
+- [ ] take frontend 3 out of the stack files: in `docker/lb.yaml` the entry points
+      `http-internal-public` and `https-internal-public`, their `certResolver` line and their two
+      ports; in `docker/backend.yaml` `https-internal-public` from the entry points of the
+      `backend-app` router. Then as in "Changing a value".
+
+The public records stay as they are: the WAF finds its origin by them.
 
 ## cloud-init
 
