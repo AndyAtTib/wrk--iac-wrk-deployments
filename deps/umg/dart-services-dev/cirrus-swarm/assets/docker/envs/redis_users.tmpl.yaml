@@ -42,6 +42,24 @@
 # Simpler alternative: `+@all -@dangerous -@admin` with key patterns. It gives back zadd (the worker could add
 # tasks), DEL, RENAME, EVAL and Pub/Sub.
 
+inputs:
+  # admin
+  - REDIS_USERNAME__ADMIN: "{{REDIS_USERNAME__ADMIN}}"
+  - REDIS_PASSWORD__ADMIN: "{{REDIS_PASSWORD__ADMIN}}"
+  - REDIS_PASSWORD_SHA256__ADMIN: "{{REDIS_PASSWORD_SHA256__ADMIN}}"
+  # api
+  - REDIS_USERNAME__API: "{{REDIS_USERNAME__API}}"
+  - REDIS_PASSWORD__API: "{{REDIS_PASSWORD__API}}"
+  - REDIS_PASSWORD_SHA256__API: "{{REDIS_PASSWORD_SHA256__API}}"
+  # queue
+  - REDIS_USERNAME__QUEUE: "{{REDIS_USERNAME__QUEUE}}"
+  - REDIS_PASSWORD__QUEUE: "{{REDIS_PASSWORD__QUEUE}}"
+  - REDIS_PASSWORD_SHA256__QUEUE: "{{REDIS_PASSWORD_SHA256__QUEUE}}"
+  # worker
+  - REDIS_USERNAME__WORKER: "{{REDIS_USERNAME__WORKER}}"
+  - REDIS_PASSWORD__WORKER: "{{REDIS_PASSWORD__WORKER}}"
+  - REDIS_PASSWORD_SHA256__WORKER: "{{REDIS_PASSWORD_SHA256__WORKER}}"
+
 redis_users:
   # No login without a user name (redis://:<password>@...).
   - name: default

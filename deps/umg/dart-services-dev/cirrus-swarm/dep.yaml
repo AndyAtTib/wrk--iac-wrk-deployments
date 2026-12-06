@@ -1,0 +1,37 @@
+deployment_name: dsd-cirrus-swarm
+configs:
+    description: TBD
+    version: TBC
+layers:
+    "1":
+        config: az/c-cirrus-docker-vm
+        tfvar_files:
+            - az-c-cirrus-docker-vm-001.sops.tfvars.yaml
+            - az-c-cirrus-docker-vm-001-peering.sops.tfvars.yaml
+        st_id: ENC[AES256_GCM,data:VAdXucAg4ncdo4GQdMY3U/HF/I5XM3+yXy633gkHDXaPzo5PxYRGGuQyCmbg23CwxDrr4g74xnSJACQY0f0SXKFj/ZvzvO8j6ZPJJHwLJdp2gQ92fb16HKtsiySl/S7hY3/OdeuSWGSoXso1BV6svLEjVx94Z2TJzRAB3ZcEphOXkojziJNPOFFvoFg++9jObq2KmB8n85Tp1g4=,iv:U89JCTGXf3IjHbOe6rKEnmZkgxvj+XJolI2aY7/Gd/U=,tag:LQqzqETherGdCNUw6JP9bw==,type:str]
+        apply_args:
+            e: layer01
+sops:
+    lastmodified: "2026-12-10T13:45:51Z"
+    mac: ENC[AES256_GCM,data:BPFSyZYq8uSeiHAK2vq2Z/16QuLLkW9yb7fPZmhX7j9XBrusCcf4nFDobi5bTK7qt/1W3riH1y+IPHS7lTNyJj/aLRZPAJYBuzvfb04BIR5Iebe/dNVMwOmP9J1GAtLTdgjwNVGKDSPUROxMDb9J+78XqphFqzsDc2YmFirsZbY=,iv:4CNOYX+EYNlgoGvvNFT5M+IOlhZREzrUNd7ASJ6PRhw=,tag:6n5H1sPxZp+M3dY9WOhihA==,type:str]
+    pgp:
+        - created_at: "2026-05-14T23:05:25Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hQGMA4KMO5ZgOOZwAQv+J9aV6d3hHBslLXx44EJ/NyzEeCbEd41RYrsFHCztVeLm
+            P5Iccu4acWHKdxkqBChJT1ED+gzqrlodxfUQzQko3jKD9tgswvKKzM57qvAhU+XL
+            qeAFvXiwWi2HSmHiq6Jxucr+3tpP7EMj8fKNbMc4Rm61eEs6B08A4aLI52GeCuSd
+            DvKnHkcVOde/5CB5F7FsH50qiua+DTVJouK+cKHtr6L0MRAoq8VTjzIPHVTSfhRU
+            HubbU2QvUSOSPkgre7yLiEpURK4oouSW3cuYQgebTbI8/ZBrLwVM5h2ecYWND2yS
+            vnsXNSHdda292NPZK/L9jd4WHnSYYTFR1gFSNZYJPpUS58D0KItqDv11omwBe9pN
+            wMpbm2ZOOsLajdzJHRywygGkngpTudfFBVK7gT3JG2zFdFSVKuds2gkSA2ndkL1g
+            H0rZFu1AsekEjc7YiVAxywDFfvvNF9ZdzmdxP5ed7JvBLhXMIYE/N0S169lr5BCO
+            5LxjWFXGHUeL3z7V0u4m0lwBDXnytEBZv+3pWcjZosaZzXQAmZ10Zoi4rwO9Ny9t
+            9s59ZmP/7537VV7Z2jnW+XBaOrjx3PcZS5R0IHte2eya9SyjlrBQfzBXbWgHKGDf
+            GBO4RjMCkXKOjAwG3A==
+            =Zj5L
+            -----END PGP MESSAGE-----
+          fp: E751B57856FF4B3B7B4C7F5F3E041E30885ADDC3
+    encrypted_regex: ^( |st_id| )$
+    version: 3.12.1
