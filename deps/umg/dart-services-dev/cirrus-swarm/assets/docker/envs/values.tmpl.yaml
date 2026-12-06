@@ -29,8 +29,9 @@ AZURE_ZONE_NAME: "{{AZURE_ZONE_NAME}}"
 # Image names, as `[<registry>/]<path>:<tag>`: pulled by stage 2 before the stacks start. An image of a registry
 # that needs a login: see registries.tmpl.yaml.
 IMAGE_TRAEFIK: "{{IMAGE_TRAEFIK}}"
-# also the Redis admin client command in backend.yaml
-REDIS_PUBLIC_PORT: "{{REDIS_PUBLIC_PORT}}"
+# Traefik's port for the Redis admin route. Frontend 2 of the public load balancer maps a port of its own to it:
+# an NSG rule names this port, the admin's client the load balancer's.
+REDIS_TRAEFIK_PORT: "{{REDIS_TRAEFIK_PORT}}"
 ACME_EMAIL: "{{ACME_EMAIL}}"
 # The CA's directory URL and the account file Traefik uses with it: a file name in /opt/cirrus/acme on the VM.
 # Stage 2 puts the four account files of ../acme/ there (decrypted, `.sops` dropped from the name) unless a file
@@ -122,5 +123,9 @@ IMAGE_REDIS: "{{IMAGE_REDIS}}"
 # the backend-redis command and labels; also inside the HUEY_REDIS_URL* values of the secrets file
 REDIS_INTERNAL_PORT: "{{REDIS_INTERNAL_PORT}}"
 HOSTNAME_CIRRUS_EXTERNAL: "{{HOSTNAME_CIRRUS_EXTERNAL}}"
+# the certificate for the external hostname. One of:
+# - the value of HOSTNAME_CIRRUS_EXTERNAL: a certificate of its own (the hostname must be in the ACME zone)
+# - the value of HOSTNAME_CERT_DEFAULT: none of its own; it is served Traefik's default certificate
+HOSTNAME_CIRRUS_EXTERNAL_CERT_CN: "{{HOSTNAME_CIRRUS_EXTERNAL_CERT_CN}}"
 # temporary Redis admin route (commented-out labels)
 HOSTNAME_CIRRUS_REDIS: "{{HOSTNAME_CIRRUS_REDIS}}"

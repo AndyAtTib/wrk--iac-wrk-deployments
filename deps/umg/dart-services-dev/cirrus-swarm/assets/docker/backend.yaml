@@ -256,20 +256,30 @@ services:
       replicas: 1
       labels:
         - traefik.enable=true
-        - traefik.http.routers.backend-app.rule=Host(`${HOSTNAME_CIRRUS_INTERNAL:?required}`) || Host(`${HOSTNAME_CIRRUS_EXTERNAL:?required}`)
-        - traefik.http.routers.backend-app.entrypoints=https
         - traefik.http.services.backend-app.loadbalancer.server.port=9050
         - traefik.swarm.network=web-backend-app
-        # DEV ONLY
-        # If a WAF fronts the "external" hostname, it may try and redirect acme HTTP-01 http requests, and TLS-ALPN-01 requests may terminate at the WAF
-        #   So we need to only serve a certificate for the "internal" hostname, even if this is not addressed to the pip by the public DNS.
+        # One router per hostname, each only on the entry points of the load balancer frontends that serve it (see lb.yaml).
+        # Hosts that do not match a router on an entry point receive a cert via SNI, or the default cert, but a 404 for content.
+        # Internal hostname: the internal load balancer, worker-thumb inside the swarm and, until its clients use the
+        # internal load balancer, frontend 3 of the public load balancer. Its certificate comes from the resolver
+        # set on these entry points.
+        # After that cutover: remove https-internal-public here, and its entry points in lb.yaml.
+        - traefik.http.routers.backend-app.rule=Host(`${HOSTNAME_CIRRUS_INTERNAL:?required}`)
+        - traefik.http.routers.backend-app.entrypoints=https,https-internal-public
+        - traefik.http.routers.backend-app.service=backend-app
+        # External hostname: frontend 1 of the public load balancer only, through the WAF where there is one.
+        - traefik.http.routers.backend-app-external.rule=Host(`${HOSTNAME_CIRRUS_EXTERNAL:?required}`)
+        - traefik.http.routers.backend-app-external.entrypoints=https-external
+        - traefik.http.routers.backend-app-external.service=backend-app
+        # Its certificate, per environment: tls.domains replaces the domain taken from the router rule, and
+        # HOSTNAME_CIRRUS_EXTERNAL_CERT_CN (values file) is one of
+        # - the value of HOSTNAME_CIRRUS_EXTERNAL: the hostname gets a certificate of its own.
+        # - the value of HOSTNAME_CERT_DEFAULT: no certificate is issued for the hostname, and it is served Traefik's
+        #   default certificate, set in lb.yaml. For where none can be issued: the hostname is not in the ACME zone,
+        #   and a WAF in front may redirect ACME HTTP-01 requests and terminate TLS-ALPN-01 requests itself.
         #   The WAF tolerates mismatched certs in legacy "non-SNI" mode.
-        # Therefore:
-        # - use tls.domains to replace the domains taken from the router rule.
-        # - a router with its own tls settings does not inherit the entrypoint's certResolver, so set it here.
-        # - the external hostname is then served Traefik's default certificate, set in lb.yaml (HOSTNAME_CERT_DEFAULT)
-        - traefik.http.routers.backend-app.tls.certresolver=dnsresolver
-        - traefik.http.routers.backend-app.tls.domains[0].main=${HOSTNAME_CIRRUS_INTERNAL:?required}
+        - traefik.http.routers.backend-app-external.tls.certresolver=dnsresolver
+        - traefik.http.routers.backend-app-external.tls.domains[0].main=${HOSTNAME_CIRRUS_EXTERNAL_CERT_CN:?required}
     logging:
       <<: *gelflogging
 
@@ -392,12 +402,13 @@ services:
     deploy:
       mode: replicated
       replicas: 1
-      # TEMPORARY ADMIN ACCESS ONLY: routes Traefik's `redis` entry point (TLS, port ${REDIS_PUBLIC_PORT}) to Redis.
+      # TEMPORARY ADMIN ACCESS ONLY: routes Traefik's `redis` entry point (TLS, port ${REDIS_TRAEFIK_PORT}) to Redis.
       # - Keep these labels commented out except during an admin session.
-      # - Must be used with a corresponding temporary NSG rule, for defence-in-depth.
-      # - Access must be through the ILB only, never the public LB.
+      # - Must be used with a corresponding temporary NSG rule (admins to port ${REDIS_TRAEFIK_PORT}), for defence-in-depth.
+      # - Access is through frontend 2 of the public LB only (admins), never another frontend or the ILB. It maps a port
+      #   of its own to ${REDIS_TRAEFIK_PORT}: the client uses the load balancer's port.
       # These are service labels: adding or removing them does not restart Redis.
-      # Client: redis-cli --tls --sni ${HOSTNAME_CIRRUS_REDIS} -h ${HOSTNAME_CIRRUS_REDIS} -p ${REDIS_PUBLIC_PORT} --user <admin user> --askpass
+      # Client: redis-cli --tls --sni ${HOSTNAME_CIRRUS_REDIS} -h ${HOSTNAME_CIRRUS_REDIS} -p <the load balancer's port> --user <admin user> --askpass
       # labels:
       #   - traefik.enable=true
       #   - traefik.tcp.routers.backend-redis.rule=HostSNI(`${HOSTNAME_CIRRUS_REDIS:?required}`)

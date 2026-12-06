@@ -17,15 +17,52 @@ services:
       - --providers.swarm.watch=true
       - --providers.swarm.exposedByDefault=false
       - --providers.file.filename=/etc/traefik/dynamic/tls.yaml
+      # One port pair per load balancer frontend, so the NSG can allow each by destination port. Each pair serves one
+      # hostname: see the routers in backend.yaml and the labels below.
+      # Every client connects to 80 or 443 and the load balancer maps the port, so every redirect goes to the
+      # client's port 443.
+      # Hosts that do not match a router on an entry point receive a cert via SNI, or the default cert, but a 404 for content.
+      #
+      # backend-app, internal hostname, through the internal load balancer (private DNS): 80 -> 80, 443 -> 443.
+      #   also worker-thumb inside the swarm.
       - --entryPoints.http.address=:80
-      - --entryPoints.http.http.redirections.entryPoint.to=https
+      - --entryPoints.http.http.redirections.entryPoint.to=:443
       - --entryPoints.http.http.redirections.entryPoint.scheme=https
       - --entryPoints.https.address=:443
-      # Redis admin access over TLS. Leads nowhere unless the router labels on backend-redis (backend stack) are enabled.
-      - --entryPoints.redis.address=:${REDIS_PUBLIC_PORT:?required}
+      # backend-app, external hostname, through frontend 1 of the public load balancer (the WAF where there is one):
+      #   80 -> 81, 443 -> 941.
+      - --entryPoints.http-external.address=:81
+      - --entryPoints.http-external.http.redirections.entryPoint.to=:443
+      - --entryPoints.http-external.http.redirections.entryPoint.scheme=https
+      - --entryPoints.https-external.address=:941
+      # Traefik dashboard, through frontend 2 of the public load balancer (admins): 80 -> 82, 443 -> 942.
+      - --entryPoints.dashboard-http.address=:82
+      - --entryPoints.dashboard-http.http.redirections.entryPoint.to=:443
+      - --entryPoints.dashboard-http.http.redirections.entryPoint.scheme=https
+      - --entryPoints.dashboard-https.address=:942
+      # backend-app, internal hostname, through frontend 3 of the public load balancer (private DNS points its clients
+      #   here until they use the internal load balancer): 80 -> 83, 443 -> 943.
+      #   After that cutover remove: these four lines, the certResolver line and the two ports below, and
+      #   https-internal-public from the backend-app router (backend.yaml).
+      - --entryPoints.http-internal-public.address=:83
+      - --entryPoints.http-internal-public.http.redirections.entryPoint.to=:443
+      - --entryPoints.http-internal-public.http.redirections.entryPoint.scheme=https
+      - --entryPoints.https-internal-public.address=:943
+      # Redis admin access over TLS, through frontend 2 of the public load balancer (admins): a port of its own ->
+      #   REDIS_TRAEFIK_PORT. Leads nowhere unless the router labels on backend-redis (backend stack) are enabled.
+      - --entryPoints.redis.address=:${REDIS_TRAEFIK_PORT:?required}
       - --api=true
+      #
       # ACME resolvers (can also set in service routing/dynamic config at traefik.http.routers.<name>.tls.certresolver=...)
+      #   N.B. SAN certs are possible, but it leaks sensitive info for endpoints with different audiences.
+      #   If needed, then use the domains.main (string) and domains.san (list of strings) either in install, or routing, configuration.
+      # A certResolver line on an entry point gives each of its routers a certificate for the hostname of the router's
+      # rule, unless the router names a certificate itself.
       - --entryPoints.https.http.tls.certResolver=dnsresolver
+      - --entryPoints.dashboard-https.http.tls.certResolver=dnsresolver
+      - --entryPoints.https-internal-public.http.tls.certResolver=dnsresolver
+      # https-external has no such line on purpose: its only router, backend-app-external (backend.yaml), names its
+      # own certificate, which is not always for the hostname of its rule.
       ## DNS-01 via the VM's managed identity
       ### general
       # The CA and its account file go together: see ACME_CA_SERVER in envs/values.tmpl.yaml.
@@ -44,8 +81,15 @@ services:
     ports:
       - "80:80"
       - "443:443"
-      # Redis admin entry point: reach it through the ILB only, never the public LB; no NSG or LB rule except during an admin session
-      - "${REDIS_PUBLIC_PORT:?required}:${REDIS_PUBLIC_PORT:?required}"
+      - "81:81"
+      - "941:941"
+      - "82:82"
+      - "942:942"
+      - "83:83"
+      - "943:943"
+      # Redis admin entry point: reached through frontend 2 of the public LB only (admins), which maps a port of its own
+      # to this one; no NSG rule except during an admin session
+      - "${REDIS_TRAEFIK_PORT:?required}:${REDIS_TRAEFIK_PORT:?required}"
     networks:
       web-backend-app:
       web-backend-redis:
@@ -75,7 +119,7 @@ services:
       labels:
         - traefik.enable=true
         - traefik.http.routers.traefik-dashboard.rule=Host(`${HOSTNAME_CIRRUS_LB_SWARM:?required}`)
-        - traefik.http.routers.traefik-dashboard.entrypoints=https
+        - traefik.http.routers.traefik-dashboard.entrypoints=dashboard-https
         - traefik.http.routers.traefik-dashboard.service=api@internal
         - traefik.http.routers.traefik-dashboard.middlewares=traefik-dashboard-auth
         - traefik.http.middlewares.traefik-dashboard-auth.basicauth.usersfile=/run/secrets/TRAEFIK_DASHBOARD_USERS
