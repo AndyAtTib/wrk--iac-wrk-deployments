@@ -1,0 +1,44 @@
+# Terraform will be unable to decode this file if it does not contain valid YAML
+# You can retain `---` (start of the document) to indicate an empty document.
+records:
+    - zone_def: ENC[AES256_GCM,data:tfbZjfcxC2QaLP2u6tGuhxQwe+NRclgCHM63,iv:3JTN/7HzKBvbxCY8st0il+usu8RQp23UIdrFT7wUrnE=,tag:Q+uW8iSBR/vx++Uld197pA==,type:str]
+      disabled: ENC[AES256_GCM,data:e+8dOA==,iv:sc/F+SMfhXcRVhurY7DGJNk4hXsgR5zdNfFoQIbo6ac=,tag:ipmDxIHB31y4o8ex00qRmA==,type:bool]
+    - ENC[AES256_GCM,data:pXoEFjSUGEiJ5QG60ZHNCsHl4pvjPDRNymBaoYsOhz3OfrymKh/gdg==,iv:aq9CJDfTzqxJ4dg1dpnJw/PrIl/PUOq3w4fcqry7NFM=,tag:S61fy3nnHUYjzF/2lgCWhw==,type:comment]
+    - ENC[AES256_GCM,data:/o4U0icsaF+tBqcx,iv:XMyC4CdEAY169T+dxdYGvg3aZCPnDKC87/Al2dU1uwc=,tag:HWoIY9LP60GQCRqn/3rCfA==,type:comment]
+    - ENC[AES256_GCM,data:r8CjqsXb908lgA==,iv:CVijKmkL9/ZlyHpfgMoIR4Hl7m5/0gAwq1HzqNvvA8U=,tag:7FkiVdnfYZraLQk3CbOXPQ==,type:comment]
+    - ENC[AES256_GCM,data:cMz59L7tVw7JkpRWQFEDLGcA2CmGSyhXE9VPhaQCN5zOQME/c0vXuxtrQdHJFCrPXFmxL+A9UqRSa4UxmMzLaGOsuskYLAys,iv:Hyk6S6wWrgUAAaOFSF7UkB4LMkLW/RM6XLsNcS41DlY=,tag:5temN0pN5KX5kw1RGoIU/w==,type:comment]
+    - ENC[AES256_GCM,data:5WY0pZ6ztcijyQJDjF9Tj/ckK14hvVxahOiguVBrRtDT5R4iX5i8mceE1S9EQUBKt5gKrMU/BAqb3iTPdG0rZiJiF/cHg6ZCctMgMFU+ZHheGx0hj8lE/wjuBd0SiWWVO34Zqx4=,iv:ZZK9lYHJMGG+AAYreLabRpJD+FoIvAzokVrSEhDi8hU=,tag:tFnTpe5QkOm1F+4/oSzPnQ==,type:comment]
+    - ENC[AES256_GCM,data:n+1Wg7cnREvziVM=,iv:+gdrQwWRt0u3Rh78erjlatuxv7PSNh4xh0zMTpv7VFQ=,tag:gxvLEGdKf94/hrcsDRHoeg==,type:comment]
+    - ENC[AES256_GCM,data:EIz3db0GmDZVsZl7AdI=,iv:yi3SH+lRM7QBqXLJ0FaCoeJ7G91OkSvWafKqRjllWtM=,tag:edlutk+cgRpRydyGnG8Ewg==,type:comment]
+    - ENC[AES256_GCM,data:FtCUGb0noWa67aY=,iv:AyLAfN1b+CIFrx9wsfQupcqvS3yqzLkB5kifN2V2vms=,tag:banmNthC/oYJHjHfnafL6A==,type:comment]
+    - ENC[AES256_GCM,data:ihaLjAeAY7rvfeUTAJk/DHAYwyZi+ETOSbaycA==,iv:eOyfQAKrF3kKkaNM5FkQMwdcUsU2rkhlnDqddNxA1Jo=,tag:Ct9P/6fc4zV3mBI2VjWt5Q==,type:comment]
+    - ENC[AES256_GCM,data:/R9WhU9TChtvyAk4WfF1jhsMCLAVgVBT9xFQoQ==,iv:0WGDE4xH7Fjxsiz7hS44EqdvFvaceqBDxvEFoKSv9+s=,tag:yQTzHkeWbwR5ZSQfz2oVYA==,type:comment]
+    - ENC[AES256_GCM,data:43BYqKbvtj2J2Ll7C/qCdde9OqrDb3l7to9w9w==,iv:cMaVfONeOLpg1m64tRcUQhHA9bfjUqx7arNLjydjIjo=,tag:NmFbtCq2zadK+ZxuHvcqMA==,type:comment]
+    - ENC[AES256_GCM,data:0oOT9i3tubIPUjTAE9i1nh7udAWrbAXEkjLqpXw=,iv:FpdcKtsiotQtfNwNwoCtE8LR8BpQlCBI90Q96H22v/8=,tag:xoERZpK70ffAdnTnYrDxhA==,type:comment]
+    - ENC[AES256_GCM,data:d4r4kBTI7JSYjkUa4BGiUrhG,iv:RPYyN+UZt4bpAkfUSO6TS85gFvAIzZVUQcYot2s7EEA=,tag:Wzb5tZwJJ8RASSsA5MBepw==,type:comment]
+    - zone_def: ENC[AES256_GCM,data:AbiJj2TMZWT5p2S4yauwGyv/1rRnmOHLdQ==,iv:ti2JytCx7LKinZ7em5Kqd8XKQgg16TG3S/mpv2C9qy0=,tag:WVoJpPun+QjSQxRC25AL0Q==,type:str]
+      disabled: ENC[AES256_GCM,data:e+8dOA==,iv:sc/F+SMfhXcRVhurY7DGJNk4hXsgR5zdNfFoQIbo6ac=,tag:ipmDxIHB31y4o8ex00qRmA==,type:bool]
+sops:
+    lastmodified: "2026-12-07T23:50:21Z"
+    mac: ENC[AES256_GCM,data:x2ZJX6taDPB8JAgKgrpQUfdps+6zs/xQULSma9UQMhofGaI4+JD4itTVaDLKgXyLd8aaVnsBcUqpL8e/5FUM9E+IiTPjJiGSJ5NW5vyAZ9AlsnuSCiv9PEentNIhuguFM15nknN7jyZweXH8aqSB8vaOYCN+h9J1MrsNGXC9PUw=,iv:rDf7dq+AFeL4MMZtFC7V+8daYuZ+lSFRCz9kugkOCxU=,tag:fX7sqbSa+XioxbzBE99I6A==,type:str]
+    pgp:
+        - created_at: "2026-05-14T22:08:04Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hQGMA4KMO5ZgOOZwAQwAjl1qN5nKBujefyq9NcQD/4u3Kk9/XqDuMcnelzLQAzFK
+            hpqRJs/mIhV/tw6CGAy7uq2ZQW2sPFyWQstX/2gnSwoRC3oYImSv4mJGAuZKk5+C
+            fLzVFOw5NEBdRuSwGWfVy72gdoQYxmvRDgZgCj/kntmCAHFjVBdb6jZZ60WqionT
+            9H3EJLO/hBFWuxA05RnrWM47FgtlNHcs5AugofW/zIH7F6MsGCK3+zIxUhGqlGuM
+            hYYLoNZke9ksL8W5T6yIJmxf5YUFJR0AJVDiIvnoBPKHs6UoZIQDtd0uVP+w+Ptw
+            a1WaNPe6naFOYReN6r57DSctVTwtEWYOnjcjvSzdBLemM+6Z2W/Q4i5Ef8D/N66O
+            9C1K1giAxGr1jZUZ7Kl/a2GksLyGe2X5IHziVkmMi125f5MCLjb4VgnuUIFv4vSh
+            /pqz+928mXhbIQDvrQBsVQK14wnrsZuzVSsZESWBLf6kzfac+wkqwKdh7A0avCVH
+            G/oxXjx1FDMeGen+b4AQ0l4B/6f5i/QIG914hgwP3tDozi9fcXuwB6ZLKA2j7bvC
+            5kBa8HRplUJzoLi+mPQiUYsw7sQtoX7Pt7I7rrV1UZ2KDiXp2sHUeLTVe8g9sH+j
+            edHWb9PmmhDMD+ACYdbk
+            =aLRW
+            -----END PGP MESSAGE-----
+          fp: E751B57856FF4B3B7B4C7F5F3E041E30885ADDC3
+    encrypted_regex: ^.+$
+    version: 3.12.1

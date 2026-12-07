@@ -1,0 +1,37 @@
+deployment_name: dart-services-prod-dns-switch-cirrus-pw
+configs:
+    description: 1.7.0-alpha.61+Branch.develop.Sha.b4ec682a5bb4ff9f068647ef275706d84428b9fc
+    version: b4ec682a5bb4ff9f068647ef275706d84428b9fc
+layers:
+    "1":
+        config: az/c-dns-zone
+        entry_point: apply.sh
+        tfvar_files:
+            - az-c-dns-zone-001.sops.tfvars.yaml
+        st_id: ENC[AES256_GCM,data:7lSuXfCcGLGoPsj7egc6n17tEY8J1+JeobH0jszxUVpjbTz4uSZKTQ/XRuo4DPjI1w1WjMDARzmWwYIkwoZrIvrFyLmDHZLwjhCUMOrlabMPFvId8DJVw5bnRP5DxB3b8kPPCLOaOUq9GL4cscfwAIFWPnamocacnk2hRPRDAEdh7QPs+cPUTC8xej74l2PeXX21TaR1pwo2+00=,iv:dvjWgqX064RfgofsXDA9q56jPLeMtx6TEa5ct2Paxk8=,tag:wNhveJuA+MuNtdSznHp3xA==,type:str]
+        apply_args:
+            e: layer01
+sops:
+    lastmodified: "2026-12-07T23:47:38Z"
+    mac: ENC[AES256_GCM,data:WEe9PgXvlkL2/FOcW0GdbAUi+edifrJCxqfdZei5X8wcBETyp2zJySmDGIuVpjMaNom50BDCi0Mto3jmKSrbxHO35QoPJX4ofI9CFR/cNNRgIANKYCyJGdm7u6w6DqNRRhhR14VwhVpgAc49Sb5cgz9gfpj8ckk6DWPxy0ckq18=,iv:iTnYFkILIADon15POyRJaCnXA31DUdEDOvJt9lXMFc8=,tag:UsTVq4/moJ+Z4rJqc0lTcA==,type:str]
+    pgp:
+        - created_at: "2026-05-14T22:08:03Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hQGMA4KMO5ZgOOZwAQv/dc/DUMSNMr5L52VXJqoihAiIcVXQJxy/pOBe4q6XN5ZH
+            6XfR6YIJf/OjzSpi/3fA2HBra+cWGdAsskyA288vIkU/zA9TD8RiJEqRzqWPrI2c
+            8bzh5b/U4CLKmW/lrTZY0hfczSMifXyTXRRn9rK2mU5F85yl7TCJysq0KXtwdVWD
+            L9XRb9Kw+K5s6WV4dwCuCWWuovSs+pOhWCMv+IL/Sm+LHsQHTOLqfBfMhoJdXDKp
+            W2sp9SEcjhvc0Rs39qLPd3ltEC6VlYLYwV8FSL9xUPs31Aczuuw9klqvkRT55UAO
+            dtXlvJXRrTxhHeBJFInYNNH6/Lcu46bahRks+aSf91lDO/8d99gFwLRLYf2tYCrV
+            itvFE4Y9nYkTaohmJJbz/3XQkU86LvwMBxcbUg/wNMfEwvk+ctAZd+hXql9YBbpu
+            37+4ohpmba86BRiDSknewNAkPtVGoHX+udoJvZk4+cWue2VOoRj4Sy8oM/oZ319e
+            14dNW4otMpJqli8edjQp0l4BO8DI3bxLeqKmiSfxPzVYVV6eMP4pMK7UfhRc1gf7
+            5PX9RT8b54MENJu8hoUgyTZbCETFgcow8Oe5dhp+PrpnEp52M211LS46dyoN7/CA
+            L4XPWXrHEc7A1lvszYyE
+            =ZJDK
+            -----END PGP MESSAGE-----
+          fp: E751B57856FF4B3B7B4C7F5F3E041E30885ADDC3
+    encrypted_regex: ^( |st_id| )$
+    version: 3.12.1
