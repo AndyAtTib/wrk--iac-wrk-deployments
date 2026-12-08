@@ -1,7 +1,7 @@
 # Terraform will be unable to decode this file if it does not contain valid YAML
 # You can retain `---` (start of the document) to indicate an empty document.
 records:
-    - zone_def: ENC[AES256_GCM,data:tfbZjfcxC2QaLP2u6tGuhxQwe+NRclgCHM63,iv:3JTN/7HzKBvbxCY8st0il+usu8RQp23UIdrFT7wUrnE=,tag:Q+uW8iSBR/vx++Uld197pA==,type:str]
+    - zone_def: ENC[AES256_GCM,data:CZQTGoSxMpUIsf/8iJw6jyUvV+OqAA==,iv:ThPO2CvdkbzO9mBgocAYYYgK7T3Qa6zm1SSA6WaDYH0=,tag:DmABNGHSEF35wRarPuiEvw==,type:str]
       disabled: ENC[AES256_GCM,data:e+8dOA==,iv:sc/F+SMfhXcRVhurY7DGJNk4hXsgR5zdNfFoQIbo6ac=,tag:ipmDxIHB31y4o8ex00qRmA==,type:bool]
     - ENC[AES256_GCM,data:pXoEFjSUGEiJ5QG60ZHNCsHl4pvjPDRNymBaoYsOhz3OfrymKh/gdg==,iv:aq9CJDfTzqxJ4dg1dpnJw/PrIl/PUOq3w4fcqry7NFM=,tag:S61fy3nnHUYjzF/2lgCWhw==,type:comment]
     - ENC[AES256_GCM,data:/o4U0icsaF+tBqcx,iv:XMyC4CdEAY169T+dxdYGvg3aZCPnDKC87/Al2dU1uwc=,tag:HWoIY9LP60GQCRqn/3rCfA==,type:comment]
@@ -16,11 +16,10 @@ records:
     - ENC[AES256_GCM,data:43BYqKbvtj2J2Ll7C/qCdde9OqrDb3l7to9w9w==,iv:cMaVfONeOLpg1m64tRcUQhHA9bfjUqx7arNLjydjIjo=,tag:NmFbtCq2zadK+ZxuHvcqMA==,type:comment]
     - ENC[AES256_GCM,data:0oOT9i3tubIPUjTAE9i1nh7udAWrbAXEkjLqpXw=,iv:FpdcKtsiotQtfNwNwoCtE8LR8BpQlCBI90Q96H22v/8=,tag:xoERZpK70ffAdnTnYrDxhA==,type:comment]
     - ENC[AES256_GCM,data:d4r4kBTI7JSYjkUa4BGiUrhG,iv:RPYyN+UZt4bpAkfUSO6TS85gFvAIzZVUQcYot2s7EEA=,tag:Wzb5tZwJJ8RASSsA5MBepw==,type:comment]
-    - zone_def: ENC[AES256_GCM,data:AbiJj2TMZWT5p2S4yauwGyv/1rRnmOHLdQ==,iv:ti2JytCx7LKinZ7em5Kqd8XKQgg16TG3S/mpv2C9qy0=,tag:WVoJpPun+QjSQxRC25AL0Q==,type:str]
-      disabled: ENC[AES256_GCM,data:e+8dOA==,iv:sc/F+SMfhXcRVhurY7DGJNk4hXsgR5zdNfFoQIbo6ac=,tag:ipmDxIHB31y4o8ex00qRmA==,type:bool]
+    - zone_def: ENC[AES256_GCM,data:Mw+1aMhBKFnCs6TD3ii1osIJAV2jeUn5x8x/mmkKxccOMkU6ImC5cOod3A==,iv:xY+Z7n9LtFxUevuhlho5x6Pxxe6NO+UhfA5WP3vCujs=,tag:uNJ9FnVs8gDZkBh71JmvqQ==,type:str]
 sops:
-    lastmodified: "2026-12-07T23:50:21Z"
-    mac: ENC[AES256_GCM,data:x2ZJX6taDPB8JAgKgrpQUfdps+6zs/xQULSma9UQMhofGaI4+JD4itTVaDLKgXyLd8aaVnsBcUqpL8e/5FUM9E+IiTPjJiGSJ5NW5vyAZ9AlsnuSCiv9PEentNIhuguFM15nknN7jyZweXH8aqSB8vaOYCN+h9J1MrsNGXC9PUw=,iv:rDf7dq+AFeL4MMZtFC7V+8daYuZ+lSFRCz9kugkOCxU=,tag:fX7sqbSa+XioxbzBE99I6A==,type:str]
+    lastmodified: "2026-12-10T16:53:43Z"
+    mac: ENC[AES256_GCM,data:aM7I6k62UTYakpl3ZqwjiGlMvAuDz1vrQ4kTodUDpYp3+Qtt4blHit9LkhhTxaVUK6CcHoFnnTgVHQNtKGqET9VP2N3GiTTbt9Thpk6UQQ/lw6B/mX15CIvD6ykM2+fCuoAFCaTfc7zNtyVTLzVM6tAtBvM1hsvxr6H+rLR0S/o=,iv:M0Rf+aTHr6FDJZH+yZlR6iURIqA4uqhaccv74PKNLz8=,tag:7BDtjdr0kE+5Ftv7UYY64g==,type:str]
     pgp:
         - created_at: "2026-05-14T22:08:04Z"
           enc: |-
