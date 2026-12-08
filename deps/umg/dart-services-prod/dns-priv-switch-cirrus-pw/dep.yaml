@@ -1,0 +1,39 @@
+deployment_name: dsp-pdns-switch-cirrus-pw
+notes: |
+    Live private DNS zone used by prod deps of c-cses (drtmvc), c-cirrus-docker-vm
+configs:
+    description: 1.7.0-alpha.61+Branch.develop.Sha.b4ec682a5bb4ff9f068647ef275706d84428b9fc
+    version: b4ec682a5bb4ff9f068647ef275706d84428b9fc
+layers:
+    "1":
+        config: az/c-dns-private-zone
+        entry_point: apply.sh
+        tfvar_files:
+            - az-c-dns-private-zone-001.sops.tfvars.yaml
+        st_id: ENC[AES256_GCM,data:VbAt6ir1wbfQb6SR07UY6A92bQAzAbWyx0Hzn+UxEEbpkt3HOxFtbZTwtFTk2j1ecUVpEgGKmKXQ8Oc8hVJT5yoPDPTJtpoEu2n6gJEJy20mWUUdTz0Co0rHpi5Gph+UmAVg1NVCQOn4+2TT6u0+GON5YV5gp/mhWm849oWhwVtioCDx38XDJEgIXKiKQLAhUU6ILsPRpKdLqBw=,iv:D2YZBFwPZmJsNHe9vBMsd9iegM1didkgqP9lkxLM9rc=,tag:Yeb9Lxls8WsDHcit4WwQyw==,type:str]
+        apply_args:
+            e: layer01
+sops:
+    lastmodified: "2026-12-08T08:59:39Z"
+    mac: ENC[AES256_GCM,data:KigRdLPBn6BRat0dyiJCFKGKi77nO9P9AACjRwaH5jB55LMUgYZWS4Vr/nR1StP4BuurtMzs/UQehvmFX/6a0+CHRZvr7dDZQqg7x0UVDv8cjJGNCgX79r5092OR76rdVFQ8cos+A57x8Abv3aAEA+Bug6N7VLqzTSYWU9y7UXo=,iv:OXUPI2NAgw4tYRyVaW5psSkLsdripcIO4gAAK6Q74T4=,tag:25wlj2NxHBMnQJNsgpOVNw==,type:str]
+    pgp:
+        - created_at: "2026-05-14T22:07:54Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hQGMA4KMO5ZgOOZwAQv+Iy32xlESMH7HqPYbhKA7F//UnxEfPhH1uW1eb1jcMwmm
+            hfcbFtsifP1qWEQKaFLMclrIiIY4lzxmES5RU6Nax8zSY6er/vE03Xov1JQB5uiR
+            MUfVuMn7TMhtfbU02qJ+cQ/clCu+huG9oXOzUKubEO91mf21sw5VZnAKuVAF8ROt
+            4/Bl5IOSGf/OZvOuY1nec38kkuAaw0GpEzdso3bji1Nn5fhDmqBi007nL7BXf9nE
+            21IBoHD85/ICDplAR9e+bjuJ0QkVDOrnDPSYwNCQc4IQwOtNQP+UzVgaawzrrR36
+            bkWQ5M45mvvU8sUBqN6RD9GJW1w5I0vPf3+Th1AioC01W/R1eYFp0kiydZjfqx4q
+            tLtmpP1AEtU8Zy3z1KP9OK+5WoLNjXTV2G3g9j/ZBqRSaczVeYiTlFNj+26gXwTr
+            z2YyuFiKu3pEQislzn2mjbsJfG5NBNmx+uvT7+VsxxdFCZLvT5iLCPfVixflOd6U
+            lOISEJebfNYQLcVHtq6A0lwBFcOY6YbTFwcijWECJv8M6jnqmR6eklLCzbIVGcj0
+            f11DqbmYMthp34KqJLkZq7cg4asRFrn9HBwOMSuAQC5D09YwfQL+Gcn08K2FibXw
+            P9AqlxG0Ay9R+s4U1w==
+            =ByLS
+            -----END PGP MESSAGE-----
+          fp: E751B57856FF4B3B7B4C7F5F3E041E30885ADDC3
+    encrypted_regex: ^( |st_id| )$
+    version: 3.12.1
