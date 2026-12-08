@@ -1,0 +1,30 @@
+# Terraform will be unable to decode this file if it does not contain valid YAML
+# You can retain `---` (start of the document) to indicate an empty document.
+records:
+    - ENC[AES256_GCM,data:BL4Gc0SlsttmgMWIGLW5bJwcq6jxlAR2Tlq1xk//damXoeu8mCZ3UDFNpq/MXYAW/g2WYVZY3aF5UIyVqplKlnqTng9DZJtyRVk1Z889BhutLBZCwiB7/mO2pCiHxIeHKYEFtsWwKofEiDVL4Xtq6rXJTTeRDqC/m4xazG8WguwhD20yBgy1hfDIa1cz6S+eRyE+5M3+C5uvRjJO8a6/l/uBgQ==,iv:k84fqAGkEJsEzwfyu8gBdxWCwRi2YEKvoLa60BaxX6Q=,tag:zd6xgZND9qHuDIc4EcYegg==,type:comment]
+    - zone_def: ENC[AES256_GCM,data:KSw/lBJdfxs5gxe25tiFnwkyorv6bA==,iv:tLBVF4yxY3MYCijME8Xt93sfXlmIwvHWykoIR/0mpEY=,tag:wjylFoj7A/nOdykSxN9o+Q==,type:str]
+      disabled: ENC[AES256_GCM,data:ve690A==,iv:O3XloFG+6y2TeBmffafNPoTxioWqHy+s1uxgxjyTKyk=,tag:zs1il8MtrqfPRgzUHoayIg==,type:bool]
+sops:
+    lastmodified: "2026-12-08T09:01:47Z"
+    mac: ENC[AES256_GCM,data:rbTjUxAF5fd6EwSpqUa24f7wPonJQzRxi6lu/+0/c7EWp3bZAuOI+rsRHwb0kMGTUas9zGL0zvr1qbM6+5MFk13cYvjX/iNCGFYMp0dY8n5go6iTk51c4nKaI3ygp+fldq0OW3Hc68CvR3htUavOHrzyFm2GxR7VJC5O3Vgl8rk=,iv:ljM6lAyKvm25JNn8d9R4OhYTq9Hji3CTuNRmcyCFzu0=,tag:bhEwNo7CbKXzt3BNmDO9pQ==,type:str]
+    pgp:
+        - created_at: "2026-05-14T22:01:53Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hQGMA4KMO5ZgOOZwAQv/Tfegt6mjkfqnAbwg9M5in+mWON5RornFD9FYeH6EsQb1
+            qW2kAv87EGA7vFbFYSRFUgfq/2tKRVEPlZClD6kEpEI7iBkh9fcI3s3rX3vx2WqB
+            mDJG9geEFnh6bFJym3iatdj2ZM/lftBSfqBSXFuf7WFN49alJ+6VbaxBZADPgJXo
+            DIpHGMtn+H6ojrfnR05wxYDLQidaqK/gOLXrSib7TDNnDJIybu/t+vRIoY/P7gT0
+            YoeEbQnNHo2lAUcLS5iLv8WWhCEdRKMLK7ka3tOkj7BHwn7K9p2AljEdVxFUaIXO
+            gYNzPgqnVERrUfv8aeqz+Tnmdnfw1SdZ17lYMhtgAHBkd10xNR3DsekVb7wKMYYL
+            SxE10TbiXlRq9S4JqT7Ui5pgAlgyQfZWjzOHoZxZ+FdSFrKmpnlCX6ZsrW9KBbtQ
+            fu+Nq+9HNEchXCbaZE5937haqM/bFR1l761/1g3YjGFH2zVxgl/Rqas+CPVOmT1P
+            Qkt/1/nwmajvdVm6gLE20lwBXIpsnCnXQTwF6qYdvoPxezQW3k1QJ2RYfc1NU2+d
+            4S4e1Q4SCVqaZGvtddkNMPDYW0n2jUvOCLGfPI3Jh4lhNWpUC2fxjrR7Xj9oajAD
+            /RVCQR6S+9Kql3WUYw==
+            =62Fy
+            -----END PGP MESSAGE-----
+          fp: E751B57856FF4B3B7B4C7F5F3E041E30885ADDC3
+    encrypted_regex: ^.+$
+    version: 3.12.1
