@@ -2,13 +2,10 @@
 # You can retain `---` (start of the document) to indicate an empty document.
 cses_subnet_0:
     - description: ENC[AES256_GCM,data:v9VVrHfgME5wPIxmN5H4vOLiQoRA3TBRD0qSD6jxTxeqK45X3aitDNba8TkEkaaRr3GSZkiC+hzNf5EiNi4=,iv:8OM0whL0qYcVzuN3eHzqqBSCqKtbg2Mgv/dxHpMCaRo=,tag:zlYwhSoVy12u+r4kmRcMNw==,type:str]
-      value: ENC[AES256_GCM,data:UpfX+mWTalugBZ0=,iv:OWh86i6mjxzCFyqQzi0tHaXMEBF4LLyFIDJiGC9ozVk=,tag:iKdyZ3kN+MphKOthQfdCkg==,type:str]
+      value: ENC[AES256_GCM,data:QiaZ0kThT77fw6Wl,iv:R17MfiP+E4qzqG+y2PIY85eyk+kQYMiOGNaIhYyi46E=,tag:PR5+hN2XTrO+PGwl19oQAw==,type:str]
 cses_subnet_1:
     - description: ENC[AES256_GCM,data:ndBFnO+1EZrLX/5WzwVsFCtYKBupQ5+T1M/4CQF0N55c3/RVMKoaQJ4+1Tk/H0aCmvBGuWg1xuFhO7HPhn8=,iv:K+1Csa9g2+trPouaIDa8AoRgasfomBgPWRFqej/F8Gs=,tag:hhpY3ZPb29jUQurR7APhkw==,type:str]
-      value: ENC[AES256_GCM,data:t+oHlHgkdYq0SdfW,iv:WhRvYhaC9U24HSmzYhwvnWXcZcvq2rx7K17cFG35Pn8=,tag:o6+1yKkT3X138jlgOkZw1g==,type:str]
-cses_subnet_ilb:
-    - description: ENC[AES256_GCM,data:yHE26AzMNnSTcsCBw/7YlhKA6mpekCZCGmzWDjEzUjyIiYUFLJpOq0gaUnOLVMR7IXD3EfRs/DxoUz0=,iv:QP0xnHZl3KPGLQWUJDCS6Dwk5+bjPBcFBA51WGALx0o=,tag:LBjROvXz0Tci7AcfO3EPbw==,type:str]
-      value: ENC[AES256_GCM,data:NAEn8AUiWhNTXzNm,iv:5m6ky8r3llz6BHzKbvwghxjGdJEWdKL7u2mM007Q6EY=,tag:9+eS6U384JkvVRsMiWI5uA==,type:str]
+      value: ENC[AES256_GCM,data:SK6cNQhQ8cZnz1V8,iv:DSe0V7nj+QmMeOus5oTzFQwieNzgPOjHFlcQmq+Ymks=,tag:1iA6bVm+bI6BqbfIAPzJbw==,type:str]
 peered_subnet:
     - description: ENC[AES256_GCM,data:+pZWsMmsQ25cZ+O0+zBn4rDbYZA=,iv:A5YltJ6ecduq9s021hkE9LnBrNWIz75UuHFxd5KqyUw=,tag:Mb7pcfvVouKCLt2YXdVlTQ==,type:str]
       value: ENC[AES256_GCM,data:vxrPH3U/Lw4RUfI=,iv:haR+OL64mhtl+QHGPX72PPy1uT3cFeVjzWzz3HqnpxQ=,tag:B1mVAJaLKtLHYr41g7HiYQ==,type:str]
@@ -71,8 +68,8 @@ umg_test:
     - description: ENC[AES256_GCM,data:YxYdh39mIqjS,iv:xOKpemO0IrjPgnxWGYc3L64CNico034VYWYhDYyMLQ4=,tag:gZOyx9rtRl82jRHKGzYjSQ==,type:str]
       value: ENC[AES256_GCM,data:ct/kssrdRVys0thYaV6e,iv:TlgjWVoXc7qPj8HL1DBNdpz5XeRqVpVADaP50j1ltWc=,tag:4FYOrwbs0no74DZ50AytTQ==,type:str]
 sops:
-    lastmodified: "2026-12-04T18:47:59Z"
-    mac: ENC[AES256_GCM,data:8JdSMKbrR5rbiRilzMr4PS5tz2uV57XuAuWh51jo7msb8WFVcCEQXngKLc8hzNjn9pCiYNy9Ks6Kfjf8g0UPpiI+enoZxNL/PVwrbCv/eUgqR+E975lEIxl9lBvKYkt2vg2zNmzUv9oYo8KJKgJtXfEsh6LXVXGrMGPqLfhTGdM=,iv:zD79SuYc05YHDHmhhMvNMGEOpiaPsh8Wyo4Fh/USQLk=,tag:d1teq4ktZgr9s8mCtUytxg==,type:str]
+    lastmodified: "2026-12-08T19:29:16Z"
+    mac: ENC[AES256_GCM,data:579Q6B6D0EKieKun477CBSVRmFz89ilfNKC483NGqN22XycxLqvjmBMzGovJPNpFqxhVMxtpaoLyS2JfzuKx3WWOXjfnkaxR5W47JhcZKXSVW0bPdm/eMRDYurH4rPlCHQdkA2RUZH0EZTdB7bd51JrObYBlYxeq1FlSFeLifsg=,iv:50qTLm5m86NHrVvhi9BELveIiPaQah5CAvebjSpo68I=,tag:q8NzIYwpIbxYJENU0uy+cw==,type:str]
     pgp:
         - created_at: "2026-05-14T22:51:16Z"
           enc: |-
