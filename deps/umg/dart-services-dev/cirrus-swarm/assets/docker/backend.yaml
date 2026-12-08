@@ -220,7 +220,7 @@ secrets:
 
 services:
   backend-app:
-    image: "${IMAGE_CIRRUS_API:?required}"
+    image: "${IMAGE_CIRRUS_API__A:?required}"
     environment:
       <<:
         - *env-common
@@ -285,7 +285,7 @@ services:
 
   # Cirrus periodic tasks (monitoring mainly)
   backend-queue:
-    image: "${IMAGE_CIRRUS_API:?required}"
+    image: "${IMAGE_CIRRUS_API__Q:?required}"
     # the secrets loader, then the queue's start command
     command: ["bash", "-c", *load-secrets, "load-secrets", "./deploy/docker/queue-entrypoint.sh"]
     environment:
