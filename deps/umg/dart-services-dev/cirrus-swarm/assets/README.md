@@ -47,7 +47,7 @@ Work through it top to bottom, once per environment. A `{{NAME}}` is a placehold
 
 - [ ] **Certificate authority**: `ACME_CA_SERVER` with its `ACME_STORAGE_FILE` (the pairs are in
       `values.tmpl.yaml`), and `ACME_EMAIL`. Use a staging CA for the first deploy.
-- [ ] **Image versions**: the four `IMAGE_*` names. Check that each exists:
+- [ ] **Image versions**: the five `IMAGE_*` names. Check that each exists:
       `docker manifest inspect <image>` (after `docker login` for a private one).
 - [ ] **Ports**: `REDIS_INTERNAL_PORT` (Redis itself) and `REDIS_TRAEFIK_PORT` (Traefik's port for the Redis
       admin route). The port an admin's client uses is a third one, set in the layout file (step 2, "Inbound").
@@ -146,7 +146,7 @@ Copy each template to its `*.sops.*` name, replace every `{{NAME}}`, and encrypt
   |---|---|---|
   | ACME zone | `AZURE_SUBSCRIPTION_ID`, `AZURE_RESOURCE_GROUP`, `AZURE_ZONE_NAME` | the ACME zone of step 2 (not the zone of `public_dns_config`, which the output `acme_dns_env` names) |
   | Certificates | `ACME_EMAIL`, `ACME_CA_SERVER`, `ACME_STORAGE_FILE` | step 1 |
-  | Images | `IMAGE_TRAEFIK`, `IMAGE_CIRRUS_API`, `IMAGE_CIRRUS_WORKER`, `IMAGE_REDIS` | step 1 |
+  | Images | `IMAGE_TRAEFIK`, `IMAGE_CIRRUS_API__A`, `IMAGE_CIRRUS_API__Q`, `IMAGE_CIRRUS_WORKER`, `IMAGE_REDIS` | step 1 |
   | Hostnames | `HOSTNAME_CIRRUS_EXTERNAL`, `HOSTNAME_CIRRUS_EXTERNAL_CERT_CN`, `HOSTNAME_CIRRUS_INTERNAL`, `HOSTNAME_CIRRUS_LB_SWARM`, `HOSTNAME_CERT_DEFAULT`, `HOSTNAME_CIRRUS_REDIS` | step 1 |
   | Ports | `REDIS_INTERNAL_PORT`, `REDIS_TRAEFIK_PORT` | step 1 |
   | Shared by API and worker | `PYTHONUNBUFFERED`, `RAVEN_ENV`, `DART_API_URL` | the environment's Sentry name and Dart API |

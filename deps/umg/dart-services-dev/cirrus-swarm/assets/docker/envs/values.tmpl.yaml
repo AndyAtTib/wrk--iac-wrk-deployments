@@ -114,8 +114,10 @@ GELF_ENV: "{{GELF_ENV}}"
 
 # services (not in an anchor)
 # Image names (see IMAGE_TRAEFIK): names that a registry serves, not tags that exist on one machine only.
-# - backend-app and backend-queue
-IMAGE_CIRRUS_API: "{{IMAGE_CIRRUS_API}}"
+# - backend-app
+IMAGE_CIRRUS_API__A: "{{IMAGE_CIRRUS_API__A}}"
+# - backend-queue
+IMAGE_CIRRUS_API__Q: "{{IMAGE_CIRRUS_API__Q}}"
 # - worker-thumb
 IMAGE_CIRRUS_WORKER: "{{IMAGE_CIRRUS_WORKER}}"
 # - backend-redis: a version that reads the users file (see redis_users.tmpl.yaml)
