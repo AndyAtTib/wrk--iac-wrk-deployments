@@ -1,7 +1,7 @@
 deployment_name: dart-web-stage-drtmvc
 configs:
-    description: 1.7.0-alpha.63+Branch.develop.Sha.0964900502c41af1acbf7b0ce3b570fb4ed549ef
-    version: 0964900502c41af1acbf7b0ce3b570fb4ed549ef
+    description: 1.7.0-alpha.71+Branch.develop.Sha.7869c265b5e4c3c6bb837d616582fbd3fbf23a43
+    version: 7869c265b5e4c3c6bb837d616582fbd3fbf23a43
 layers:
     "1":
         config: az/c-pip-basic
@@ -15,12 +15,13 @@ layers:
         tfvar_files:
             - az-c-cses-001.sops.tfvars.yaml
             - az-c-cses-001-nsg.sops.tfvars.yaml
+            - az-c-cses-001-fl.sops.tfvars.yaml
         st_id: ENC[AES256_GCM,data:37HiY1Gx0ENfM/ehJox0c8K5hqRJbYeD3BU/UnpW2uywAR/m+OkW+ugNXAFPvZs4GsBD5+PdpXRzqet7YA1KSnQZ7q8wTLsBVh7BxvH1GgQQXheWJir+RC3T/QewVwB3erAWu3H+jpPsBDZKdg+8RPIh1DjCKqIOUw+Afl56of/r6arTaIQ0UUbF46NxKNsa2CV27boxH19GHtI=,iv:wwG4JHn8u27cvWnJ3oahYhjaUrnLLtT8lQQfmq+x1hg=,tag:JI2qss2x5PXYkX1dymjAsA==,type:str]
         apply_args:
             e: layer01
 sops:
-    lastmodified: "2026-12-08T15:53:36Z"
-    mac: ENC[AES256_GCM,data:/ZW2xMfCm7d4IL3A0m245Z5+zevAZ+FY7Kllb8G6p9jf6CXrW+//e5n9Fz0HCC4eDwcJQenGsZhJ7OaC0I234BYRjwgVgFhDjq2qKmxWCa58DRCtUiyeziY37lZLcFpIPx9EUrPU9DVqJjbDH9NrWTGVu7/YNrAtNKmG5hOymQ8=,iv:IGhlqaGhRJKMqSjY0M+e5Wf/Y5jd3KCDFyvOoR5oREs=,tag:ozk7qkRjbGw07v6V0iX/lg==,type:str]
+    lastmodified: "2026-12-08T19:39:47Z"
+    mac: ENC[AES256_GCM,data:5JrjLqgWz/7gNslBn3d7vPg6MrWis2zGpW7rAgCyWaLbA8BHedJ8TgBLigjPpmR4pRm9Xxku76W1uvwaDQxe/t53+fK1srDxhArnkKSqtwbb/5f0WYTbmkzIXG4eZfM2n4Xa0diaB53SwWlJo8mWQzeAVe/7WQ1Q8rvXUtoBsZg=,iv:746U2BijZTqsfcCEhBxcoWG7PW71g1BfZHbenDVPRKU=,tag:lg15AH1RYACFKEWd7okq8g==,type:str]
     pgp:
         - created_at: "2026-05-14T23:22:28Z"
           enc: |-
