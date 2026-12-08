@@ -67,7 +67,8 @@ public_dns_config:
     record_name: ENC[AES256_GCM,data:Ly8s,iv:637idYYYWDzuP6DhFL/6uwpITYoXgmy3YXlSFpiJVMo=,tag:4PSCkKyPgYkjojGISoXBZg==,type:str]
     record_ttl: ENC[AES256_GCM,data:ueLb,iv:x/KoUZy97yFca4zgpfJHBSjR4MOLiiTpD6xJm0YtJnQ=,tag:dADginjhCrm4IUbT8aOG/Q==,type:int]
 private_dns_config: null
-private_dns_link_config: null
+private_dns_link_config:
+    zone_id: ENC[AES256_GCM,data:j2KPTsZvha/xKdI0n3JmW8tNY/eMxaYnfBBG8BxJ6GWwpQTuXp/FdatwwmNkRHgitRH6yz1wBDq0fLGN+KiCYFtt1tG5nYAu3zU1vP+fhp8eCDh5YNrYAEBaFDbD9lfBTuaIT289xahSFKp9GFdDUgNEJN4efXVrJFzZxn5bfXnAE3gQlC02oxPzj63254s14rl1LWXU9HKFwg==,iv:YdSfJzeIH3WcZzyyZcNNvm82JrNHulLNMSImcM6OcBg=,tag:Ko8Sazh7MSmusI0xPJ6R2Q==,type:str]
 #endregion DNS Inputs
 #region Shared resource group and public IP Inputs
 pip_basic_config:
@@ -85,8 +86,8 @@ naming:
         - ENC[AES256_GCM,data:Pcdf,iv:n1DtuO03TvGWbtqQgcL+KPcoO0HTTfKjxPFLrZle7PY=,tag:zIcUOfy33v6bDHzKinxHqw==,type:str]
 #endregion Naming Inputs
 sops:
-    lastmodified: "2026-11-08T22:33:15Z"
-    mac: ENC[AES256_GCM,data:Ikc6FgUBVvgOTtxmpYQT0KZ7IVqKIC4Ik4AxwUEGcjL/xj10FNRbqjXz2GoBnedNvxliKFQThMn9kqLiOG7tlMJLopUp2Zz8SuL+QCINBdaB1WU4+mTnegic5Z0D1rpcWYdBffeDPx2j97bCBbEmLxh04htEc3YXlUIB0sungpU=,iv:5583to0lrInHIsaynNk5Q5kt9GanNb1hY6s69wtot6s=,tag:bVOkaMps24zMvXyhQkE6fA==,type:str]
+    lastmodified: "2026-12-08T13:32:07Z"
+    mac: ENC[AES256_GCM,data:T3euR45VglIEg9IhHPMnLDFXuGIzWKA/Xb/lQbxScBF/kWbEM4mZRawH0NOR5poRR4U92z+JVt/PqLE0cPrccfVWCLcrDYekZ0aO2fkcg039uy9/uJ7IUter7cMaPECCh0mP8c0sia3ZdEM5FgqTKiIQmayGkMdyVzNr9MmqMWI=,iv:Wmc81DL6t2oyCkEs82KoYv1Qvx8F3zInJUw6EdZW+2w=,tag:Bbp7cedb6jCfDydsQlAYTQ==,type:str]
     pgp:
         - created_at: "2026-05-14T23:22:12Z"
           enc: |-
