@@ -1,0 +1,40 @@
+deployment_name: dws-dns-cacs-cpw
+notes: |-
+    This domain is used by the cirrus-swarm for ACME _acme-challenge records
+    cacs = (c)irrus swarm, version (a), acme (c)hallenge , (s)tage
+configs:
+    description: 1.7.0-alpha.71+Branch.develop.Sha.7869c265b5e4c3c6bb837d616582fbd3fbf23a43
+    version: 7869c265b5e4c3c6bb837d616582fbd3fbf23a43
+layers:
+    "1":
+        config: az/c-dns-zone
+        entry_point: apply.sh
+        tfvar_files:
+            - az-c-dns-zone-001.sops.tfvars.yaml
+        st_id: ENC[AES256_GCM,data:zcZDRvaYLVSikk/3i9Ij/rZnAXbVvMJ2TI5vUHLSUwmrknBsw6xksMbv0/XFh68US4lavLqeA2QWfgvSqVi+OzxwmJkdam3kqe6JeOHrD2ukdifkApitW1mx4aDKndy/FJ29KFJTToYJAFkZWR5qQgAiJFwxWDBENC+VHGv4oO8uskpk9DCBKM6Z9d8TyxPz0G6ZOUzdNaD7PTk=,iv:GwIjYrJ4PY7tScFDS5zekiZ/nPQWorf6CXVAu6p/U6I=,tag:SEIEi/sHgd/YGCpBxRLW9A==,type:str]
+        apply_args:
+            e: layer01
+sops:
+    lastmodified: "2026-12-09T11:36:29Z"
+    mac: ENC[AES256_GCM,data:1IRKJ+do7qGsyz23hwdvnK3T3HuTtnnwBwYZMeRIPlTCm2YltvNL1Y5ojGs5LrQWW83q6sPflJpBcmbmtLWrk2bCpUgBufyr8Ts0XRmYXXOdKYYlz8X0O0j34cINfpG3y//Vo23bTMYApHOJVKYyxlbaW30meHlYAskM5sefjGI=,iv:uT2YiEEhO8LgDaPgx1v17mHwCMSx7aB3ZHQ3GrLgf9k=,tag:io4SvENSTPyj3GpaU+dxrA==,type:str]
+    pgp:
+        - created_at: "2026-05-14T22:08:03Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hQGMA4KMO5ZgOOZwAQv/dc/DUMSNMr5L52VXJqoihAiIcVXQJxy/pOBe4q6XN5ZH
+            6XfR6YIJf/OjzSpi/3fA2HBra+cWGdAsskyA288vIkU/zA9TD8RiJEqRzqWPrI2c
+            8bzh5b/U4CLKmW/lrTZY0hfczSMifXyTXRRn9rK2mU5F85yl7TCJysq0KXtwdVWD
+            L9XRb9Kw+K5s6WV4dwCuCWWuovSs+pOhWCMv+IL/Sm+LHsQHTOLqfBfMhoJdXDKp
+            W2sp9SEcjhvc0Rs39qLPd3ltEC6VlYLYwV8FSL9xUPs31Aczuuw9klqvkRT55UAO
+            dtXlvJXRrTxhHeBJFInYNNH6/Lcu46bahRks+aSf91lDO/8d99gFwLRLYf2tYCrV
+            itvFE4Y9nYkTaohmJJbz/3XQkU86LvwMBxcbUg/wNMfEwvk+ctAZd+hXql9YBbpu
+            37+4ohpmba86BRiDSknewNAkPtVGoHX+udoJvZk4+cWue2VOoRj4Sy8oM/oZ319e
+            14dNW4otMpJqli8edjQp0l4BO8DI3bxLeqKmiSfxPzVYVV6eMP4pMK7UfhRc1gf7
+            5PX9RT8b54MENJu8hoUgyTZbCETFgcow8Oe5dhp+PrpnEp52M211LS46dyoN7/CA
+            L4XPWXrHEc7A1lvszYyE
+            =ZJDK
+            -----END PGP MESSAGE-----
+          fp: E751B57856FF4B3B7B4C7F5F3E041E30885ADDC3
+    encrypted_regex: ^( |st_id| )$
+    version: 3.12.1
