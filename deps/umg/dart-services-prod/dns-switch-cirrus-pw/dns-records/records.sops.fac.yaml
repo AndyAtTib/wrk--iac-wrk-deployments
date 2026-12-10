@@ -16,10 +16,10 @@ records:
     - ENC[AES256_GCM,data:43BYqKbvtj2J2Ll7C/qCdde9OqrDb3l7to9w9w==,iv:cMaVfONeOLpg1m64tRcUQhHA9bfjUqx7arNLjydjIjo=,tag:NmFbtCq2zadK+ZxuHvcqMA==,type:comment]
     - ENC[AES256_GCM,data:0oOT9i3tubIPUjTAE9i1nh7udAWrbAXEkjLqpXw=,iv:FpdcKtsiotQtfNwNwoCtE8LR8BpQlCBI90Q96H22v/8=,tag:xoERZpK70ffAdnTnYrDxhA==,type:comment]
     - ENC[AES256_GCM,data:d4r4kBTI7JSYjkUa4BGiUrhG,iv:RPYyN+UZt4bpAkfUSO6TS85gFvAIzZVUQcYot2s7EEA=,tag:Wzb5tZwJJ8RASSsA5MBepw==,type:comment]
-    - zone_def: ENC[AES256_GCM,data:Mw+1aMhBKFnCs6TD3ii1osIJAV2jeUn5x8x/mmkKxccOMkU6ImC5cOod3A==,iv:xY+Z7n9LtFxUevuhlho5x6Pxxe6NO+UhfA5WP3vCujs=,tag:uNJ9FnVs8gDZkBh71JmvqQ==,type:str]
+    - zone_def: ENC[AES256_GCM,data:5qiioXMtZoXBhxDPcpolTeHXINEOpmtmqRmMs07r0ecgEUQbWgFhZtrCl3E=,iv:FLlGvXgdg/lD0HPVYvu1Lfxpkxg4zJsE3s7DoEKWTGI=,tag:8i0A33wAfV4DaP2AnvzY3A==,type:str]
 sops:
-    lastmodified: "2026-12-10T16:53:43Z"
-    mac: ENC[AES256_GCM,data:aM7I6k62UTYakpl3ZqwjiGlMvAuDz1vrQ4kTodUDpYp3+Qtt4blHit9LkhhTxaVUK6CcHoFnnTgVHQNtKGqET9VP2N3GiTTbt9Thpk6UQQ/lw6B/mX15CIvD6ykM2+fCuoAFCaTfc7zNtyVTLzVM6tAtBvM1hsvxr6H+rLR0S/o=,iv:M0Rf+aTHr6FDJZH+yZlR6iURIqA4uqhaccv74PKNLz8=,tag:7BDtjdr0kE+5Ftv7UYY64g==,type:str]
+    lastmodified: "2026-12-10T16:54:05Z"
+    mac: ENC[AES256_GCM,data:0svgeAvszk0PjkxzuYR7u6TeOJpqWQV1rOUy+UCUpi8qo4fmW5gpO9GiNDr5buvvE4HlIoC3S3zx00dhYYUWTsKVThjcv4CYSTypi7m5KK0ja5KBB4ECdB52v6w27+FT08mRdfK+M5vXz8gT20emOatPb8ofp82yI0XYYeS/UoE=,iv:FRmejDw9sjAGH6VMvM+joc9yXjRuk151zQTdi7KaGKk=,tag:VmmtlGIwz5cGdAuEA4TmZA==,type:str]
     pgp:
         - created_at: "2026-05-14T22:08:04Z"
           enc: |-
