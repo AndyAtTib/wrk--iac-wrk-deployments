@@ -12,6 +12,13 @@ cses_subnet_ilb:
 peered_subnet:
     - description: ENC[AES256_GCM,data:+pZWsMmsQ25cZ+O0+zBn4rDbYZA=,iv:A5YltJ6ecduq9s021hkE9LnBrNWIz75UuHFxd5KqyUw=,tag:Mb7pcfvVouKCLt2YXdVlTQ==,type:str]
       value: ENC[AES256_GCM,data:vxrPH3U/Lw4RUfI=,iv:haR+OL64mhtl+QHGPX72PPy1uT3cFeVjzWzz3HqnpxQ=,tag:B1mVAJaLKtLHYr41g7HiYQ==,type:str]
+cirrus_swarm:
+    - description: ENC[AES256_GCM,data:N1MLnq/0isDcekGao3Bi,iv:aIFSaehQASmcD/NEJLlgmaDXvxofTR+wiVNaMomb+BM=,tag:TNTUsMqaFPj8LKbw9Qc4MA==,type:str]
+      notes: ENC[AES256_GCM,data:SuT5OmPHz5Zazc8wSauuZ3qHc6A6qZPtt7KkrHz9JLZnRipvoZAAg4mtREd8n6A=,iv:EWEuX80OQBAcA7xh34FhdEET81tjMvzXe8ebdkbipEU=,tag:DgNO5lCUJqwI2I12rwiPmg==,type:str]
+      value: ENC[AES256_GCM,data:DmtV1HLoP02GfdFYTD8=,iv:bnaFY86R/DTIuivi0uYV1LsrntsbH0h0cpS5bVqi9r4=,tag:/ackFMpEuZoDX3PgjcTMCg==,type:str]
+    - description: ENC[AES256_GCM,data:LALH3F74p1QjA1wE,iv:pIB+ffT+2lS+0uIxvFMiRZULf2Y4RsRvtSAihKF2eHU=,tag:VldH0njjxFGB5lPAmFNMJw==,type:str]
+      notes: ENC[AES256_GCM,data:q+y6W/8F8MrDymYQ2vuLLJJ3LdwxBv3PQszj,iv:rSRVQWWjx4R/bVVQkn5rErUVyxW0wF1jr2ChSgG7IMs=,tag:GQVMuk311U5U/l0JFUGnZg==,type:str]
+      value: ENC[AES256_GCM,data:q5bKLLouapduwhe5vA==,iv:ezXxC210cgi9AxnYccHMbZ9Yut31EwUbngZ7DcFzWro=,tag:ze1vdwBdodDVxNEjT7KZjA==,type:str]
 pip:
     - description: ENC[AES256_GCM,data:UIrCgroRSLKIRyMMuGlt/pJNXVChdfwAjTrHlWWZDgBWJd+vnbqdtaEBugOupjMUofNwKAXKxwf4,iv:2fv+LvlF8ilsl0xmjygeDt+7V3/bDda/G1XGgXalnd8=,tag:ndn0bN+j6kVVeJIa9V54wQ==,type:str]
       value: ENC[AES256_GCM,data:TuWGMiUcHzdR5GG+,iv:Rj8KdVtdDj68qf3MeVApRtYeXCz29UNdowqJ1dYRq5w=,tag:ugo85x+7XrhgfGbjRLNoSw==,type:str]
@@ -85,8 +92,6 @@ bp_dev_ips:
       value: ENC[AES256_GCM,data:d0AE8HxvGnf8X0Lu/nA=,iv:thWvjhSzfoUBKGlB/TL18HBeehcgnC+bomUCYPo9kNc=,tag:/uxLypNcopCUZRp2/ryKZQ==,type:str]
     - description: ENC[AES256_GCM,data:esTL0hqmxwWwofk=,iv:fJz0q3fZCbms3NaHDf4MWZAe+RemMpPqa0Sp+aXSw6Q=,tag:bqtLGvMJepd+nD/2Duk9DQ==,type:str]
       value: ENC[AES256_GCM,data:paSPlVdLVa+mZsY=,iv:viRY172nCEfhIfiIMy6RkJMyMhDEFHHVmiMVh5sIFQo=,tag:9I1+F81p6Df1e3D2jXysjg==,type:str]
-    - description: ENC[AES256_GCM,data:vCdLWAKxq7uYIjY=,iv:0CYV7PhgFieTrCZbnbhgBy5YfXcq6ZbyXDuRQU49rMo=,tag:6Iqn6zxBbNQ01L5kaZPujw==,type:str]
-      value: ENC[AES256_GCM,data:grfJaXfP3D3cYNEQLkw=,iv:53lRM1FJPeLjRCzy7qMHEHXVqo4aCjBiAe9DXObC5F8=,tag:tjXZgAmKZN8ENTUAofCX3Q==,type:str]
     - ENC[AES256_GCM,data:uSk2D9qe7Mc+fq2+0yo=,iv:YGj1y6tVwAdzJHQ/AURfA5l4Is5fMcd/yEe1vlzLZVI=,tag:CjCUoq6y+3Z1gjtK/+09jA==,type:comment]
     - description: ENC[AES256_GCM,data:R20i6y07EyC3sSZa5fOq,iv:IfCEOm5NCIW9dnSk/NYpZNcOQDCVoMSoBqxHOLfG2tg=,tag:UocfdGvjnbikfZ91e/xZpA==,type:str]
       value: ENC[AES256_GCM,data:7EZjNJeufIvb9G5ABfo=,iv:tNezVutk505zAPO7W2i3HBq1d3cwqZjAM0BcKpELGNo=,tag:BAJe+E7TOxN981FZ++1qLA==,type:str]
@@ -116,8 +121,8 @@ umg_test:
     - description: ENC[AES256_GCM,data:mdwc+sKzGe75,iv:ZjFISh+/1rLOvi34xI1Wi5DzT/M2A846ZrHK6/AiD6o=,tag:LrLZgnnCJYRtH5Cbr57hng==,type:str]
       value: ENC[AES256_GCM,data:Te/oGpDSeb/hyEFPps0L,iv:KTbnEtRWxlfP24gL+Zb2M6UnbL8xGWlcRRS0qH2e8Aw=,tag:WFM7Rj3Xc2BghOC5kTzTSA==,type:str]
 sops:
-    lastmodified: "2026-12-04T17:52:52Z"
-    mac: ENC[AES256_GCM,data:+B0ZRcqCOGu3U5ZDHd1xqrkW3XXJ0EzxulDrsY3EYy4vEasinMFUTBf5tFD+HOQjZnaPSPVWlCoQ/FNr/0wTho4WzpZODteAZ8iUVQjsA9lyMmA56ShdDUBP5EzX68yzSqLmFquwzDBpaSFe9X2o/H2WWWahjgmbk7D56HAnNkU=,iv:0rGy9Dr1nhxA5C25OTqczuQPTL/03d4Ueo8ZcmohleI=,tag:CdAu5/V1iomm6QTJ9yN32Q==,type:str]
+    lastmodified: "2026-12-10T16:41:49Z"
+    mac: ENC[AES256_GCM,data:A7Z7EYF1qL3NL9YO9M3SRNS9PGF0TFm9GCoKEeDVZnmsHGaTJycyQxobTwIshcZWxqSwKJ2Z2Bg+J1YU6VEgAvJw37G03NTDUnWWhHpRAm2H+PNn0MOQ2M3akuXTRVJ23IG7P1W2dDv2ILM4mHIeFocFURSUw+ISS5OyAmbJmno=,iv:d//OpPdCtXtHCyABcLkZxKwUXHQcdoSPegkGLtIi94A=,tag:gvfp7yuRNsvEWPX1F4+PUA==,type:str]
     pgp:
         - created_at: "2026-05-14T22:51:16Z"
           enc: |-
