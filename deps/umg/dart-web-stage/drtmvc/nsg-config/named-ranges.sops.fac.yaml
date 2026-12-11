@@ -44,6 +44,8 @@ imperva_v6:
 bp_dev_ips:
     - description: ENC[AES256_GCM,data:EPv9KzAsXAJ7bbcu,iv:iZiNgSwKMUmcBceD9OhIgO/jmoU32HQHD3WIIisrwbg=,tag:HRYef1DkEMIuXVb1qvT4mQ==,type:str]
       value: ENC[AES256_GCM,data:VKVMRzRPecKEa482,iv:qoU4zbUnXMtRcSuosiCR80qXZsPkW8nB0gdQoD+fHAM=,tag:rtUm7lBmCXnzg8eOrHmbxw==,type:str]
+    - description: ENC[AES256_GCM,data:l9Aj9Dt3c1A7Kq0ylJh2/ueS+dRGSQ==,iv:8jaOc0WA3Jsm5TQdDqSAD/2pdzbxV4mrC0oRD6R4SGM=,tag:3Yr6M7ak3eobpLtKFx+YCg==,type:str]
+      value: ENC[AES256_GCM,data:uP2DJIs2YWN3ItnG3Ho=,iv:RGClKTP6AMlBWFF0oUiMBcP2cTKhreuaIM5sshe40Fs=,tag:B776KsGKEeguHizlw/osig==,type:str]
 umg_test:
     - description: ENC[AES256_GCM,data:01v65mtewEnMnoPL,iv:x/X6fZ48kx8KbO5hr+8B9JbxdsKZwqEZXt26DAGHt9M=,tag:uIAn7Bo7ikd+3vh1ojWDsg==,type:str]
       value: ENC[AES256_GCM,data:McEdSLrLJ+4BpGd6Rg==,iv:VV1pYjyXHGeIvx5r5610sD+Kb9FszAHeSI3a8JICIG4=,tag:GGvkCIDrrPYs33CBdi16VA==,type:str]
@@ -68,8 +70,8 @@ umg_test:
     - description: ENC[AES256_GCM,data:YxYdh39mIqjS,iv:xOKpemO0IrjPgnxWGYc3L64CNico034VYWYhDYyMLQ4=,tag:gZOyx9rtRl82jRHKGzYjSQ==,type:str]
       value: ENC[AES256_GCM,data:ct/kssrdRVys0thYaV6e,iv:TlgjWVoXc7qPj8HL1DBNdpz5XeRqVpVADaP50j1ltWc=,tag:4FYOrwbs0no74DZ50AytTQ==,type:str]
 sops:
-    lastmodified: "2026-12-08T19:29:16Z"
-    mac: ENC[AES256_GCM,data:579Q6B6D0EKieKun477CBSVRmFz89ilfNKC483NGqN22XycxLqvjmBMzGovJPNpFqxhVMxtpaoLyS2JfzuKx3WWOXjfnkaxR5W47JhcZKXSVW0bPdm/eMRDYurH4rPlCHQdkA2RUZH0EZTdB7bd51JrObYBlYxeq1FlSFeLifsg=,iv:50qTLm5m86NHrVvhi9BELveIiPaQah5CAvebjSpo68I=,tag:q8NzIYwpIbxYJENU0uy+cw==,type:str]
+    lastmodified: "2026-12-11T13:00:44Z"
+    mac: ENC[AES256_GCM,data:b0OsjkOkwnTz9nKWJffcBqqcTM8cCTrS+zZXSa6a8vro3WVv37I7RhgcRs3S2Q1kAS23Di1Kil8ceDMAIHTuBiTHq+YGtj+/M/1M5WKcV0GUmJXVg1zThoYraZ8+cqmjrB4Bps2TRL+HVFx3jeoE7+4WXiNhsl1O8bbas/GxB2o=,iv:haWC1l9YANTBwg32fCFoNisZtiZOu20Zehi1y6Hh2ik=,tag:FSBlqt75CVHw8ox6B0RYAA==,type:str]
     pgp:
         - created_at: "2026-05-14T22:51:16Z"
           enc: |-
