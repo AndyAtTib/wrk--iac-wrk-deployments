@@ -40,7 +40,7 @@ Work through it top to bottom, once per environment. A `{{NAME}}` is a placehold
   |---|---|---|
   | `HOSTNAME_CIRRUS_EXTERNAL` | the API, for outside clients: through the WAF where there is one | public frontend 1 |
   | `HOSTNAME_CIRRUS_EXTERNAL_CERT_CN` | the certificate for the external hostname: the value of `HOSTNAME_CIRRUS_EXTERNAL` (its own certificate) or of `HOSTNAME_CERT_DEFAULT` (Traefik's default certificate) | |
-  | `HOSTNAME_CIRRUS_INTERNAL` | the API, for the worker and the inside clients; the API's own certificate | internal load balancer; public frontend 3 until the inside clients use the internal load balancer (the cutover, step 7) |
+  | `HOSTNAME_CIRRUS_INTERNAL` | the API, for the worker and the inside clients; the API's own certificate | internal load balancer |
   | `HOSTNAME_CIRRUS_LB_SWARM` | the Traefik dashboard | public frontend 2 |
   | `HOSTNAME_CERT_DEFAULT` | the name on Traefik's default certificate (no SNI, or an SNI without a certificate) | |
   | `HOSTNAME_CIRRUS_REDIS` | the temporary Redis admin route (TLS) | public frontend 2 |
@@ -55,7 +55,7 @@ Work through it top to bottom, once per environment. A `{{NAME}}` is a placehold
 ### 2. External preparation
 
 - [ ] **DNS records of this deployment**: in the layout file, `public_dns_config.record_names` (one
-      alias record per public frontend: three) and `private_dns_config.record_name` (the internal load
+      alias record per public frontend: two) and `private_dns_config.record_name` (the internal load
       balancer; its zone is the private zone of the switch domain, below). After the apply the
       outputs `public_dns` and `private_dns` list them.
 - [ ] **DNS names that point at those records**, set by whoever owns their zones:
@@ -64,9 +64,8 @@ Work through it top to bottom, once per environment. A `{{NAME}}` is a placehold
     of its zone) that exists twice:
     - in public DNS, a CNAME to the record of frontend 1. Frontend 1 does not serve the internal
       hostname: the name is the origin address of the WAF.
-    - in the private zone of the switch domain, a CNAME to the record of frontend 3 and, from the
-      cutover, to that of the internal load balancer. The vnet of the inside clients is linked to
-      this zone, so they alone are sent there.
+    - in the private zone of the switch domain, a CNAME to the record of the internal load
+      balancer. The vnet of the inside clients is linked to this zone, so they alone are sent there.
   - `HOSTNAME_CIRRUS_EXTERNAL`: where a WAF fronts it, it points at the WAF; elsewhere a CNAME to
     `HOSTNAME_CIRRUS_INTERNAL`.
 
@@ -95,7 +94,6 @@ Work through it top to bottom, once per environment. A `{{NAME}}` is a placehold
   | public frontend 2 | 80 -> 82, 443 -> 942 | `HOSTNAME_CIRRUS_LB_SWARM` | admins |
   | public frontend 2 | a port of choice -> `REDIS_TRAEFIK_PORT` | `HOSTNAME_CIRRUS_REDIS` | admins, only during an admin session |
   | public frontend 2 | a port of choice -> 22 (`ssh_nat_config`) | SSH | admins, only on demand |
-  | public frontend 3 | 80 -> 83, 443 -> 943 | `HOSTNAME_CIRRUS_INTERNAL` | the inside clients' public address, until the cutover (step 7) |
 
   An NSG rule names Traefik's port: the NSG sees a packet after the load balancer has mapped the
   port. The rules are the same in every environment, also where no WAF is in front.
@@ -540,7 +538,7 @@ withenv() { local s=$1; shift; sudo docker exec "$(ctr "$s")" bash -c 'for f in 
   docker service logs --since 30m lb_traefik 2>&1 | grep -E '(ERR|WRN)'
   ```
 
-- [ ] **Ports**: `80 443 81 941 82 942 83 943` and `REDIS_TRAEFIK_PORT`.
+- [ ] **Ports**: `80 443 81 941 82 942` and `REDIS_TRAEFIK_PORT`.
 
   ```sh
   docker service inspect lb_traefik -f '{{range .Endpoint.Ports}}{{.PublishedPort}} {{end}}'
@@ -570,23 +568,21 @@ withenv() { local s=$1; shift; sudo docker exec "$(ctr "$s")" bash -c 'for f in 
   api='302 0 text/html; charset=utf-8'
   traefik404='404 19 text/plain; charset=utf-8'
   check "$api"                           "$INT" 443
-  check "$api"                           "$INT" 943
   check "$api"                           "$EXT" 941
   check "$traefik404"                    "$EXT" 443
-  check "$traefik404"                    "$EXT" 943
   check "$traefik404"                    "$INT" 941
   check "$traefik404"                    "$INT" 942
   check "$traefik404"                    "$DASH" 443
   check '401 17 text/plain'              "$DASH" 942 /dashboard/
   check '200 689 text/html; charset=utf-8' "$DASH" 942 /dashboard/ -u "$dash_user"
-  echo "failed: $fails of 10"
+  echo "failed: $fails of 8"
   ```
 
   | Command | Expect |
   |---|---|
-  | `hit $INT 443`, `hit $INT 943` | the API |
+  | `hit $INT 443` | the API |
   | `hit $EXT 941` | the API |
-  | `hit $EXT 443`, `hit $EXT 943`, `hit $INT 941`, `hit $INT 942`, `hit $DASH 443` | Traefik's own 404 |
+  | `hit $EXT 443`, `hit $INT 941`, `hit $INT 942`, `hit $DASH 443` | Traefik's own 404 |
   | `hit $DASH 942 /dashboard/` | `401` |
   | `hit $DASH 942 /dashboard/ -u <user>` | `200` (the dashboard user and password of step 3) |
 
@@ -597,16 +593,16 @@ withenv() { local s=$1; shift; sudo docker exec "$(ctr "$s")" bash -c 'for f in 
   ```sh
   fails=0
   want="301 https://$EXT/"
-  for p in 80 81 82 83; do
+  for p in 80 81 82; do
     got=$(curl -s -m 10 -o /dev/null -w '%{http_code} %{redirect_url}' --resolve "$EXT:$p:$IP" "http://$EXT:$p/")
     r=PASS; [ "$got" = "$want" ] || { r=FAIL; fails=$((fails + 1)); }
     printf '%s  http %-10s %s\n' "$r" "$p" "$got"
     if [ "$r" = FAIL ]; then printf '      %-15s %s\n' 'expected:' "$want"; fi
   done
-  echo "failed: $fails of 4"
+  echo "failed: $fails of 3"
   ```
 
-- [ ] **Routers**: three lines, each `enabled`: `backend-app@swarm` on `https,https-internal-public`,
+- [ ] **Routers**: three lines, each `enabled`: `backend-app@swarm` on `https`,
       `backend-app-external@swarm` on `https-external`, `traefik-dashboard@swarm` on
       `dashboard-https`, each with the `Host` rule of its hostname. The second command prints `[]`:
       the Redis admin route is closed.
@@ -635,16 +631,15 @@ withenv() { local s=$1; shift; sudo docker exec "$(ctr "$s")" bash -c 'for f in 
     printf '%s\n' "$got" | sed 's/^/      /'
   }
   certcheck "$INT"  "$INT" 443
-  certcheck "$INT"  "$INT" 943
   certcheck "$DASH" "$DASH" 942
   certcheck "$(val HOSTNAME_CIRRUS_EXTERNAL_CERT_CN)" "$EXT" 941
   certcheck "$(val HOSTNAME_CERT_DEFAULT)" '' 443
-  echo "failed: $fails of 5"
+  echo "failed: $fails of 4"
   ```
 
   | Command | Name on the certificate |
   |---|---|
-  | `cert $INT 443`, `cert $INT 943` | `HOSTNAME_CIRRUS_INTERNAL` |
+  | `cert $INT 443` | `HOSTNAME_CIRRUS_INTERNAL` |
   | `cert $DASH 942` | `HOSTNAME_CIRRUS_LB_SWARM` |
   | `cert $EXT 941` | the value of `HOSTNAME_CIRRUS_EXTERNAL_CERT_CN` |
   | `cert '' 443` | `HOSTNAME_CERT_DEFAULT` |
@@ -1048,7 +1043,7 @@ while the certificate is a staging one.
   | an address frontend 1 allows (the WAF, a scanner) | `https://<HOSTNAME_CIRRUS_EXTERNAL>/` at frontend 1 | the API |
   | the same | `https://<HOSTNAME_CIRRUS_INTERNAL>/` at frontend 1 | Traefik's own 404 |
   | a visitor, where a WAF is in front | `https://<HOSTNAME_CIRRUS_EXTERNAL>/` | the API, on the WAF's certificate |
-  | an inside client | `https://<HOSTNAME_CIRRUS_INTERNAL>/` | the API, on a valid certificate: through frontend 3 before the cutover, the internal load balancer after it |
+  | an inside client | `https://<HOSTNAME_CIRRUS_INTERNAL>/` | the API, on a valid certificate: through the internal load balancer |
   | any of these | the same with `http://` | a redirect to `https://`, same hostname, no port |
   | any other address | ports 80 and 443 of each public frontend | no answer (`curl -m 10` times out): the NSG |
   | any address | the SSH and Redis ports of frontend 2 | no answer, unless an admin session has opened them |
