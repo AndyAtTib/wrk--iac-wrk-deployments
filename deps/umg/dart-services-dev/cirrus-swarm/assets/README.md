@@ -1050,3 +1050,12 @@ while the certificate is a staging one.
 
 - [ ] **Outbound address**: a remote service that logs its clients (the database, the Dart API)
       shows the address of the output `nat_gateway_public_ip`.
+
+### 8. Update password stores
+
+| Item name                | URL                                             | User                    | Where the value comes from                     |
+| ------------------------ | ----------------------------------------------- | ----------------------- | ---------------------------------------------- |
+| `TRAEFIK_PASSWORD_PLAIN` | `https://<HOSTNAME_CIRRUS_LB_SWARM>/dashboard/` | `TRAEFIK_USER`          | `secrets.yaml.sops.txt`                        |
+| `REDIS_PASSWORD__ADMIN`  | `rediss://<HOSTNAME_CIRRUS_REDIS>`              | `REDIS_USERNAME__ADMIN` | `redis_users.yaml.sops.txt`, the `inputs` list |
+| cirrus swarm ssh key     | `<HOSTNAME_CIRRUS_LB_SWARM>`                    | `admin_username`        | tfvars file for username and public key,<br /> disk for private key |
+Hostnames are in `values.yaml.sops.txt`
