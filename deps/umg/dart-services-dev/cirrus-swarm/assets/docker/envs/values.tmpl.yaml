@@ -45,6 +45,9 @@ ACME_CA_SERVER: "{{ACME_CA_SERVER}}"
 ACME_STORAGE_FILE: "{{ACME_STORAGE_FILE}}"
 HOSTNAME_CIRRUS_LB_SWARM: "{{HOSTNAME_CIRRUS_LB_SWARM}}"
 HOSTNAME_CERT_DEFAULT: "{{HOSTNAME_CERT_DEFAULT}}"
+# Traefik's log level: TRACE, DEBUG, INFO, WARN, ERROR (Traefik's default), FATAL or PANIC.
+# ERROR normally. DEBUG for a while to follow the ACME steps (DNS-01 record, validation, issue, renewal); it is noisy.
+TRAEFIK_LOG_LEVEL: "{{TRAEFIK_LOG_LEVEL}}"
 
 # ===== backend.yaml =====
 
