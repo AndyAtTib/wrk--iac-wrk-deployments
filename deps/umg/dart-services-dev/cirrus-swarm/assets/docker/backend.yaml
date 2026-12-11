@@ -258,14 +258,12 @@ services:
         - traefik.enable=true
         - traefik.http.services.backend-app.loadbalancer.server.port=9050
         - traefik.swarm.network=web-backend-app
-        # One router per hostname, each only on the entry points of the load balancer frontends that serve it (see lb.yaml).
+        # One router per hostname, each only on the entry point of the load balancer frontend that serves it (see lb.yaml).
         # Hosts that do not match a router on an entry point receive a cert via SNI, or the default cert, but a 404 for content.
-        # Internal hostname: the internal load balancer, worker-thumb inside the swarm and, until its clients use the
-        # internal load balancer, frontend 3 of the public load balancer. Its certificate comes from the resolver
-        # set on these entry points.
-        # After that cutover: remove https-internal-public here, and its entry points in lb.yaml.
+        # Internal hostname: the internal load balancer, and worker-thumb inside the swarm. Its certificate comes from
+        # the resolver set on this entry point.
         - traefik.http.routers.backend-app.rule=Host(`${HOSTNAME_CIRRUS_INTERNAL:?required}`)
-        - traefik.http.routers.backend-app.entrypoints=https,https-internal-public
+        - traefik.http.routers.backend-app.entrypoints=https
         - traefik.http.routers.backend-app.service=backend-app
         # External hostname: frontend 1 of the public load balancer only, through the WAF where there is one.
         - traefik.http.routers.backend-app-external.rule=Host(`${HOSTNAME_CIRRUS_EXTERNAL:?required}`)
