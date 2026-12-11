@@ -24,6 +24,11 @@ redis_admins:
       value: ENC[AES256_GCM,data:rPla9/+2B4lU5xZ4PI8=,iv:dNEAlZEPE1LMkMGbfMYOTRY+pK7yfCyiT/R4y6IWDVE=,tag:oq5Apj/KMb1gP32efqz4ZA==,type:str]
     - description: ENC[AES256_GCM,data:McsiSF/ZAImhw3xJHutc,iv:X3vhB/Mpi4NysJlOtzK2Scy9Ig3lLP+C7jmzEUpIuGA=,tag:vDAqz+dSjX+t7872obPRJQ==,type:str]
       value: ENC[AES256_GCM,data:5r5JNSAzGoTcWXy9cg==,iv:gElv00jfvxHmsdCXj3ihL6e+8c/NszOExAwYnN8cw2c=,tag:Jj8C373uozgRXn6fJpRQpQ==,type:str]
+cirrus_admins:
+    - description: ENC[AES256_GCM,data:s9/rfAS9SbZ4H+8jUyJr,iv:OaLnUItf+P5eIrAkHpAVWmFV5mfJ2z2s+BOggWe4p2g=,tag:tHK3co2qI0vZV0YjrvBxIg==,type:str]
+      value: ENC[AES256_GCM,data:ALrzPr7rHYR4Pefkq24=,iv:pRXgUcjn60v89iSvoo4/ne/YhlQeg5I0KKrwyRbDczk=,tag:muscBB/Z8xuGaSC2A+mHzw==,type:str]
+    - description: ENC[AES256_GCM,data:KEciAuabRZ3NraY/nVZV,iv:4YN/J1y8RmhtO2BzKVCih9EY8T4bfoDQ3WEAQ0vhFkI=,tag:HHKPw6Jzo6xWmkqWxYEwkw==,type:str]
+      value: ENC[AES256_GCM,data:d4hRkozH7nQ2nqsFaA==,iv:qFBttuDFaPCFICCD32cHyMAl91Vk9v2EsaFt7E5grwM=,tag:Dk1yMph/KX8erAwLEuDxCg==,type:str]
 imperva:
     - description: ENC[AES256_GCM,data:3wUKtkPk91EJ9YA=,iv:rdqb5Mek9fJwPLr4HCAVNPS5YRA4YhK26IOXJJmctvs=,tag:srp5TnxcXNcPujnJbwu7fw==,type:str]
       value: ENC[AES256_GCM,data:Mvo1iM9jqsiWXclekVBC,iv:kPanG2juDuW0jlP58mXufDI71cJnhgeEfJXPOPpwyfQ=,tag:BisuilrQYaMFh+uaJc5QRA==,type:str]
@@ -75,8 +80,8 @@ umg_scan:
     - description: ENC[AES256_GCM,data:Oio8PuhXOml0,iv:D+TQLQb+gzKSuHUL21TLGmGGBV4yLNOviMqJfIQH4Lo=,tag:Gu7G+Cm3HXJVrZXrcrp7sw==,type:str]
       value: ENC[AES256_GCM,data:GP54rjTa0uSfOTvIiRy0,iv:Lb0HT+9MlSCLijcmD8HQjHBmWgXuMfe0JFJC0L8iqIk=,tag:qQbU4E93GfWNalGMN9GNIQ==,type:str]
 sops:
-    lastmodified: "2026-12-10T12:17:44Z"
-    mac: ENC[AES256_GCM,data:zjPI0sS3IRy56uYmZhbDORAWloFR2FfqONmBloU+f4ULoVNMQ5pjmxK9AYOrrd/9n4S3qVUurOZ2XjuQPhzi3Duv7xck9z6DYu8TeSmwfBKKemrFCpsMiob7e8mAeuLbZVmk+gpco24J0nx5kE96Vj6yeoe2+zyD1yZAr1AgbYU=,iv:XcPKn3PkUxi4IR//JMeMHHrlKdnnxZ3wLbdLnGOOiF8=,tag:XD5t/Vl7Lxivx5luanG9pw==,type:str]
+    lastmodified: "2026-12-11T17:13:11Z"
+    mac: ENC[AES256_GCM,data:OJ+PRmx9G9t6hQgD/KjG+GS0Tdmzx2akLLqFe5WuG3TgmlK2+0wX5Qn0uK5AGHGPV8PQm5wHLv6sVkZNQ13BjdUbbFa0y+9MGBGDyDmuAAFo/CsvkhP7vO8hGq/yPJv+CS4ls+5AM3HVW5W6X+omsmBKJ8CpNqnaqN8Hkrfg+fE=,iv:dDcm0mpxQxxeE+yxrj6eunvU6/O7CUwn83peIBPxtrU=,tag:QnfNJ2Vhtn06KneD43nB+A==,type:str]
     pgp:
         - created_at: "2026-05-14T22:51:16Z"
           enc: |-
