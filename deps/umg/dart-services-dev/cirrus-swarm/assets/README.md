@@ -153,6 +153,7 @@ Copy each template to its `*.sops.*` name, replace every `{{NAME}}`, and encrypt
   | API | `DJANGO_SETTINGS_MODULE`, `BUILD_LABEL`, `DART_FRONT_URL`, `SITE_URL`, `CORS_ORIGIN_ALLOW_ALL` | the image (settings module), the release, the environment's URLs |
   | Monitoring | `GRAYLOG_URL`, `INFLUXDB_DATABASE`, `INFLUXDB_DISABLED`, `INFLUXDB_HOST`, `INFLUXDB_PORT`, `INFLUXDB_USER`, `VIGIL_NODE_ID_QUEUE_STUCK`, `VIGIL_NODE_ID_ZOMBIES`, `VIGIL_PROBE_ID`, `VIGIL_URL` | the Graylog, InfluxDB and Vigil set-up of the environment |
   | Logging | `GELF_ADDRESS`, `GELF_ENV`, `GRAYLOG_HOST`, `GRAYLOG_PORT` | the Graylog GELF input |
+  | Traefik | `TRAEFIK_LOG_LEVEL` | `ERROR`; `DEBUG` for a while to follow the ACME steps |
   | Worker | `PROCESSING_QUEUE`, `SHARED_DIR`, `WORK_DIR` (optional), `STATUS_UPDATE_MODE`, `SBS_QUEUE_OUTGOING` | the worker's role; the Service Bus queue |
 
 - [ ] **`docker/envs/secrets.sops.yaml`** from `secrets.tmpl.yaml`:
@@ -367,10 +368,10 @@ ctr() { sudo docker ps -q -f "name=$1" | head -n 1; }
 # the VM's own address: where the load balancers send to
 IP=$(ip route get 1.1.1.1 | sed -n 's/.* src \([0-9.]*\).*/\1/p')
 INT=$(val HOSTNAME_CIRRUS_INTERNAL) EXT=$(val HOSTNAME_CIRRUS_EXTERNAL) DASH=$(val HOSTNAME_CIRRUS_LB_SWARM)
-echo $IP
-echo $INT
-echo $EXT
-echo $DASH
+echo " IP=\"$IP\""
+echo " INT=\"$INT\""
+echo " EXT=\"$EXT\""
+echo " DASH=\"$DASH\""
 # hit <host> <port> [<path> [<curl options>]]: status, body size and type, asked of Traefik's port directly
 hit() { curl -sk -m 10 -o /dev/null -w '%{http_code} %{size_download} %{content_type}\n' --resolve "$1:$2:$IP" "https://$1:$2${3:-/}" "${@:4}"; }
 # cert <host> <port>: the certificate served for that SNI; '' as host sends none
@@ -531,7 +532,9 @@ withenv() { local s=$1; shift; sudo docker exec "$(ctr "$s")" bash -c 'for f in 
 ### 4. Traefik
 
 - [ ] **Log**: no line. An error names what failed: a certificate (`acme`, `azuredns`), a router, the
-      users file, `tls.yaml`.
+      users file, `tls.yaml`. At `TRAEFIK_LOG_LEVEL` `ERROR` an issued certificate leaves no line; to
+      follow the ACME steps set it to `DEBUG` for a while and filter with
+      `grep -iE 'acme|lego|certif|resolver|azuredns|challenge'`.
 
   ```sh
   docker service logs --since 30m lb_traefik 2>&1 | grep -E '(ERR|WRN)'

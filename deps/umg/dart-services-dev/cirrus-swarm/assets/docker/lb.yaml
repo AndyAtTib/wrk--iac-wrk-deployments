@@ -52,6 +52,9 @@ services:
       #   REDIS_TRAEFIK_PORT. Leads nowhere unless the router labels on backend-redis (backend stack) are enabled.
       - --entryPoints.redis.address=:${REDIS_TRAEFIK_PORT:?required}
       - --api=true
+      # ERROR logs only failures: a certificate issued or renewed is logged at DEBUG only.
+      # See TRAEFIK_LOG_LEVEL in envs/values.tmpl.yaml.
+      - --log.level=${TRAEFIK_LOG_LEVEL:?required}
       #
       # ACME resolvers (can also set in service routing/dynamic config at traefik.http.routers.<name>.tls.certresolver=...)
       #   N.B. SAN certs are possible, but it leaks sensitive info for endpoints with different audiences.
