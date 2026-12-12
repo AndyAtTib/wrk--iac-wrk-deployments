@@ -1,18 +1,18 @@
-deployment_name: pearl-web-dev-csprl
+deployment_name: pearl-web-dev-csprl2
 configs:
-    description: 1.2.0+Branch.master.Sha.6c0bc2d333d0fc6d1172ed432284fa5f9e9c4ddf
-    version: 6c0bc2d333d0fc6d1172ed432284fa5f9e9c4ddf
+    description: 1.7.0-alpha.113+Branch.develop.Sha.f37f972885c6cb58ff9f97d5b789ecdbb053c0cb
+    version: f37f972885c6cb58ff9f97d5b789ecdbb053c0cb
 layers:
     "1":
-        config: az/c-cses
+        config: az/c-pip-basic
         tfvar_files:
-            - az-c-cses-001.sops.tfvars.yaml
-        st_id: ENC[AES256_GCM,data:Fjggizbsgsy138TgkKxr710ZEHgOEwTuRmF5UMR8muHYTBza9qnZdOPmb+mxYoISUjMhaM0/dqKOMl/DmvTyIhhUNQQ5pPEbyooT/iX63qOLHYx7d8KWqM1TEXgLxOPS2tpQ7sjUNzUCHnp14B656maI0Qxnv3m49v8yyvIuRzTXKSSkhSGgc86Pf7NCe21xe4e51RClL5AFxos=,iv:2Yc49FWRLwcJC9NglgeBLX1SKcYm+O3yPpqvpcYmJ50=,tag:NU55LSQYi/GWMET9L4ymgA==,type:str]
+            - az-c-pip-basic-001.sops.tfvars.yaml
+        st_id: ENC[AES256_GCM,data:RqwzT17wVgKotHpzFwbwJJtsdgjV1KBoFPfMt5Rk5xKZZPEdDr3E21yrn3WBXm/ObhS8DMnk8CaZFuZvA1uWrf01H3wvD+Y/MsKrlL2Mltxlciazoq2o1a6JUaHXNhtPO5cIrsp60TDrCq3mSiE27Jx5RyT6wmxZeyGMw/Y5o19jKyrCIgZEIPD/plxGBYtsU7cdebIeew3B1cs=,iv:r6njVYT1C8ohyOBXguvCtT6ryCSxZU+l4Qa56VIaQno=,tag:dxm5azXI/fjk6fxfM2sTqw==,type:str]
         apply_args:
-            e: layer01
+            e: layer01pip
 sops:
-    lastmodified: "2026-08-10T17:37:00Z"
-    mac: ENC[AES256_GCM,data:JzPl83ivILr6baZzsDZFDWA3B69tXW+XkaOksD3FF5sqWgCF/JXkRcP+k0qaVp4q1O+G5HBKPFomHNjIQDGrNZJXXktV+snWB4M/fV2EkEeegsiBqqX4AhNWkny0TnXK/U1Q6MKtPLhpeaaltmhpx2mUwhagaiPmMyorBU87N/w=,iv:Ur4Bf+PqPviw9fN1ErBq9VD60gXdVkZ6EVPkxGTMp5I=,tag:vzJ9vcqRPWRNbQQmR8qZcA==,type:str]
+    lastmodified: "2026-12-12T14:30:47Z"
+    mac: ENC[AES256_GCM,data:vPhWWUHQwUCN2slMXcsU64YjULiCXW5dZt/VPI3R77skOvsQnGnIiydjDZoaChNa2KoCnBSkb3s7OLfu5mVXmmbXaUQ2NBJXie/R1a6C6dOFCuD2eDumIMviUqL6WVf372R8IUonJRluZBPf0BNAGoUJZCFreVMDz2oL3gzNicI=,iv:MClS2UvmkBAlU38ogYcRay/mwgO67ub9jHsSsSz/nFg=,tag:6U2m2Q2pJgJzItCFSctwLA==,type:str]
     pgp:
         - created_at: "2026-05-14T22:53:35Z"
           enc: |-
