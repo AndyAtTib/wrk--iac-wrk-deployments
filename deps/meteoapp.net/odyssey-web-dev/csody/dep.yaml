@@ -1,18 +1,18 @@
-deployment_name: odyssey-web-dev-csody
+deployment_name: odyssey-web-dev-csody2
 configs:
-    description: 1.2.0+Branch.master.Sha.6c0bc2d333d0fc6d1172ed432284fa5f9e9c4ddf
-    version: 6c0bc2d333d0fc6d1172ed432284fa5f9e9c4ddf
+    description: 1.7.0-alpha.113+Branch.develop.Sha.f37f972885c6cb58ff9f97d5b789ecdbb053c0cb
+    version: f37f972885c6cb58ff9f97d5b789ecdbb053c0cb
 layers:
     "1":
-        config: az/c-cses
+        config: az/c-pip-basic
         tfvar_files:
-            - az-c-cses-001.sops.tfvars.yaml
+            - az-c-pip-basic-001.sops.tfvars.yaml
         st_id: ENC[AES256_GCM,data:4CLspnvAY0WrueJH8qfnJoXwJZFFvoz8ql8BiDjmoKwENeg+azLZ+IoxmZaLHG51RANrPWvATipjSUxd/6IsLR6KIp6bv87bsvSUKcQx6VPiQRc+oIH6hhxcZsns4BYkeSvr21uZCrOvQELowDuJQSHv8gW0+5Avp599aEA/rlicst8e+KHAMD81LKvvjYmvhqfX83/ScUWZfo8=,iv:Iox5ZPH3pCONwhL064I/XQAQMkv4BaaOyYsdYY0HpJU=,tag:cSV/+Jdvn+dht363MM6LKQ==,type:str]
         apply_args:
-            e: layer01
+            e: layer01pip
 sops:
-    lastmodified: "2026-08-10T16:59:39Z"
-    mac: ENC[AES256_GCM,data:gkL1W1L3ee1V2M3qIS4XA2X+Wq3Ntgn8SU1BraF2XpUYVI64QCs3FZA8+BaAHNT64/WtaZXqSZ1RGk2f+qThtDM3CcB1yt5a+a73j72N8kFRWKouigPGfbxBC0NDYnSjdE5q/hl9sqK2FIHwIz2xYLgs3kDCsjO3QwgZf2p17BI=,iv:myWouG/0h6SNEX6alsA4DkQCOFLU02QIIIc69n4eA7E=,tag:BU7vSmPJm3kKQk8JZEWz6Q==,type:str]
+    lastmodified: "2026-12-12T16:23:07Z"
+    mac: ENC[AES256_GCM,data:HD6txRB3qz/lQlWB9cQwS3K9NzqOQXf2aCW/FJ3wzksXjfuPXVaumE5re9TzLgYSuaofBN2xGdzwfeITGlhrg8S539f26Gi7hcteYgiWKk5/Ly0Nvp5vKi9UvbFhQsN9nP0KVDoAFu+dTm0p8o1nJiNOzger9k9mRtjp9yFYdrc=,iv:o33FwAuzCBVfLBiIAvzaEz8QCRhYe3yItXarXYO9Xq0=,tag:ZyZpKDVj/elhjZ8xLfaYLg==,type:str]
     pgp:
         - created_at: "2026-05-14T22:42:28Z"
           enc: |-
