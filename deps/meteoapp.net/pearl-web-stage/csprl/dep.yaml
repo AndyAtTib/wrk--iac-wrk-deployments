@@ -1,18 +1,18 @@
-deployment_name: pearl-web-stage-csprl
+deployment_name: pearl-web-stage-csprl2
 configs:
-    description: 1.2.0+Branch.master.Sha.6c0bc2d333d0fc6d1172ed432284fa5f9e9c4ddf
-    version: 6c0bc2d333d0fc6d1172ed432284fa5f9e9c4ddf
+    description: 1.7.0-alpha.113+Branch.develop.Sha.f37f972885c6cb58ff9f97d5b789ecdbb053c0cb
+    version: f37f972885c6cb58ff9f97d5b789ecdbb053c0cb
 layers:
     "1":
-        config: az/c-cses
+        config: az/c-pip-basic
         tfvar_files:
-            - az-c-cses-001.sops.tfvars.yaml
+            - az-c-pip-basic-001.sops.tfvars.yaml
         st_id: ENC[AES256_GCM,data:Fjggizbsgsy138TgkKxr710ZEHgOEwTuRmF5UMR8muHYTBza9qnZdOPmb+mxYoISUjMhaM0/dqKOMl/DmvTyIhhUNQQ5pPEbyooT/iX63qOLHYx7d8KWqM1TEXgLxOPS2tpQ7sjUNzUCHnp14B656maI0Qxnv3m49v8yyvIuRzTXKSSkhSGgc86Pf7NCe21xe4e51RClL5AFxos=,iv:2Yc49FWRLwcJC9NglgeBLX1SKcYm+O3yPpqvpcYmJ50=,tag:NU55LSQYi/GWMET9L4ymgA==,type:str]
         apply_args:
-            e: layer01
+            e: layer01pip
 sops:
-    lastmodified: "2026-08-10T17:52:58Z"
-    mac: ENC[AES256_GCM,data:HL4ZSjRaUIAd5I2KuXg7Za9CizEnFTjWxJEhy3t+IE5fHzS8VE7etRlZIUIiUOoQbVL+LkKV2oD0By5FXtRZAOlgaps97wY9OmEjW+tBi8i/jKDJOxfjMYInjR/93vpwB282rdBG77OW9gjvsBzfSvfRVDJnTG3rktU3qlFQlcM=,iv:ygp6L68PYryspTeUnD3bNx/TKkjSKI6hUd4hrBsfqpQ=,tag:qfwrkcTmslyIgEcgbhRfmQ==,type:str]
+    lastmodified: "2026-12-12T15:21:51Z"
+    mac: ENC[AES256_GCM,data:+8h/zFdpgQvQleb+0i13ByVMtamGVwJ19oorVyxj6Q+veFAe/uFeU19a6+IYErnc025NnNOwJ3p/JMi7fH/LGmz/AR0jF+hAZdptlMPK81VV+D5hLMomi+VQdqCOYW0is+AVv1j1Cqh/XMp3leQs4nF0SSgxMtXzenTddvHKnLk=,iv:4ZR+O3sbPwTydy8+2tv9P+PmOiTzgNJON70wA8C17K8=,tag:kqk4l9V9w2EEZ+8uA/ZDPA==,type:str]
     pgp:
         - created_at: "2026-05-14T22:53:35Z"
           enc: |-
