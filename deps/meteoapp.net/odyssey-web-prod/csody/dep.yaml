@@ -10,9 +10,16 @@ layers:
         st_id: ENC[AES256_GCM,data:4CLspnvAY0WrueJH8qfnJoXwJZFFvoz8ql8BiDjmoKwENeg+azLZ+IoxmZaLHG51RANrPWvATipjSUxd/6IsLR6KIp6bv87bsvSUKcQx6VPiQRc+oIH6hhxcZsns4BYkeSvr21uZCrOvQELowDuJQSHv8gW0+5Avp599aEA/rlicst8e+KHAMD81LKvvjYmvhqfX83/ScUWZfo8=,iv:Iox5ZPH3pCONwhL064I/XQAQMkv4BaaOyYsdYY0HpJU=,tag:cSV/+Jdvn+dht363MM6LKQ==,type:str]
         apply_args:
             e: layer01pip
+    "2":
+        config: az/c-cses
+        tfvar_files:
+            - az-c-cses-001.sops.tfvars.yaml
+        st_id: ENC[AES256_GCM,data:nqIRBnGslXC51+gcjDnInbmGsCbj30lSxCDGbIzhb+ByuagrlqEjAA6EfPNKuCfq5ajXZ06jeumfm7Wqaiv180L34snDcC5u9XspkfJrQge29kqV5lrFftuUHNBv79H1TBC60+/za1LuGSW3kD+WQn9EUFmw6haZJyJKSwkn1NukFOiK/JBGrvD9kvkeQLZ3xb+JPmOBt6hyi7Y=,iv:cePpwks9AF0P80xgUik7e/1eJRKNPZ2Ep+PD34kTWHU=,tag:1AGnBDWimLJ8m7rsHi+lvQ==,type:str]
+        apply_args:
+            e: layer01
 sops:
-    lastmodified: "2026-12-12T16:25:30Z"
-    mac: ENC[AES256_GCM,data:DjO5kqD4Rz4KKtd7YWt+rVlx0a6yFdLGifZvt/pZQdF4EvC0ME1LNi2bRhF0EdSbx5vthTko0X7W87FggaQIjSqojgo+e5gpyyXfrIcKQChL2X9XpSzWl/JVPiqWbp8ZfMIHBr5c02DP3npHybjjllYz5Ce7S7TqArC1d1C0eQo=,iv:SQwVbIwYk+tX0gqEWBbcelUQ9h7Mzg8LcynOdZbLAeo=,tag:C9sVm8UNbd6aSDQX+9JGdg==,type:str]
+    lastmodified: "2026-12-12T16:46:18Z"
+    mac: ENC[AES256_GCM,data:Wv+8ToyINUV7L+qm1hDw0VztzGuFj/lC7QT27xF88uj7ZVidgxHSJ3CbH0gcOAfYRLuMzepeA7Bh4TksyELlJzdtfRKL2GPMLyq2ypK5cLqmU1Jt4kLY9QrPt5QiAUqYjFzQJk9UukaH954fYhUuuZbQKJR6krBqKAELeilWspM=,iv:kp1UpkonLH8zTIGLk8YR8m262AbSyaQ8GZtEqxbTW7g=,tag:2zSS30W4Nx7iYsNAyk+9yA==,type:str]
     pgp:
         - created_at: "2026-05-14T22:42:28Z"
           enc: |-
