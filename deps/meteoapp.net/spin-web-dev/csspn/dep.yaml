@@ -1,18 +1,18 @@
-deployment_name: spin-web-dev-csspn
+deployment_name: spin-web-dev-csspn2
 configs:
-    description: 1.2.0+Branch.master.Sha.6c0bc2d333d0fc6d1172ed432284fa5f9e9c4ddf
-    version: 6c0bc2d333d0fc6d1172ed432284fa5f9e9c4ddf
+    description: 1.7.0-alpha.113+Branch.develop.Sha.f37f972885c6cb58ff9f97d5b789ecdbb053c0cb
+    version: f37f972885c6cb58ff9f97d5b789ecdbb053c0cb
 layers:
     "1":
-        config: az/c-cses
+        config: az/c-pip-basic
         tfvar_files:
-            - az-c-cses-001.sops.tfvars.yaml
+            - az-c-pip-basic-001.sops.tfvars.yaml
         st_id: ENC[AES256_GCM,data:HRyx5NAt0sCcDLKEs96C8X/g895ZJA/q2EnjlVt6SmDIqud7hFoUvhMa/plc6+ZgeLJe3hjw3xssEvhcliExepqPpUMdbIHDgILhz9kFuATFdO/V6qgLwshDRcnPFxwTAslWsg289yBBh/HksXeU92gCM3Cs4gxuN3b0lu0HcGDNlJM9ug2PNM8lqnH83XgqNmtz+kT9eIv/1a0=,iv:UMk2t2fYF8yZdKdI6O6mnhx15xDfO4uJNTGHHBG/Dko=,tag:hUun9Qumu/sclur3r7Xe/g==,type:str]
         apply_args:
-            e: layer01
+            e: layer01pip
 sops:
-    lastmodified: "2026-08-10T18:04:44Z"
-    mac: ENC[AES256_GCM,data:fgX5cwJYuBOlFduyG3TUMjglQYBaflFDsokeM/GENYWhGNHnRq6vXYT6VDVoEv2PEIQg/LD8i+QpjSDrdyf1E+0cR1PMmUNTT2uVCy20ISQs4bdpfKYUv+zDAY1QSX8iTNZ9F1d+U59R4p8Q0X4ONsakBR3syuqK75EcVMNmIxk=,iv:1XSIX0THMq7riMq0b2L8IZQ/s6GFZO16I/fbwOixbf0=,tag:JNbUIY0fkJei2DMePPmAxQ==,type:str]
+    lastmodified: "2026-12-13T11:03:15Z"
+    mac: ENC[AES256_GCM,data:VPpP9yQ74eO9x9Brx+kSX5y9SqL/GvNyMvedYtZxHkIw/AotRl98R37Q9T9k4rax/9PV1kG3blkNpWhcTpJfghMvzY99mE0WP9RXaqEA+ll0owtYL9vA9WHJW66GxcOovyS3Adp6j7ccvd4lp95SNCb8dBhByZQau1lzGBNyeZs=,iv:GRah7LQTPLQtzM+LHZRHLvPLBJh/Y6Tjq5hZxN7OMSk=,tag:5JHfGwbaP15Lx9VXfe+fhA==,type:str]
     pgp:
         - created_at: "2026-05-14T22:56:12Z"
           enc: |-
