@@ -1,7 +1,7 @@
 deployment_name: dart-web-dev-drtmon01
 configs:
-    description: 1.6.0-alpha.24+Branch.develop.Sha.3e335c097c7c61fdded769720c68ce0bb2c88b71
-    version: 3e335c097c7c61fdded769720c68ce0bb2c88b71
+    description: 1.7.0-alpha.113+Branch.develop.Sha.f37f972885c6cb58ff9f97d5b789ecdbb053c0cb
+    version: f37f972885c6cb58ff9f97d5b789ecdbb053c0cb
 layers:
     "1":
         config: az/c-mon-vm
@@ -20,8 +20,8 @@ layers:
             e: layer01
         destroy_action: skip
 sops:
-    lastmodified: "2026-11-19T13:24:18Z"
-    mac: ENC[AES256_GCM,data:7OEuTBWOnebD50E7xa6lKrbtPct2gY5BONlh/crEj5fN4yJve6W5qEt/etWVXjXQwgjhfyJlagZcZaFBCW2PL7cCXHI1Wh5XXHvN+PBstruQKPFV7o38mmudzdmU3C1lerh8nN7WzbEdDSf7AYUFdWcXW+j6IEn2gsogj2LaZ3o=,iv:91hUA/Rni1wkYc1ssfUQLzBbDyA14dHOFtyq7u6hRao=,tag:cpt9nAKVzKbiYdCXUyshgQ==,type:str]
+    lastmodified: "2026-12-14T14:55:44Z"
+    mac: ENC[AES256_GCM,data:65Mkw0XqWjfZE+1ve3q/244E9jfiGbdq6yBsiZuD6nPLlX73eL9dGpOxgNCX/2yEJuvb9x8jwddlSbXBgNh5dswg7k0ErubKyc8dAS1ASp8lO/WQ/ZMSHpV3rVtqXtDgJKj9eZJ+e6B+GeFff2CDCy/sVUTRJNtIBdJtsfEfLeM=,iv:xNSVqAjLVKu+MituERbG9oV8KN3hVBy+bNyTP5YPn6Q=,tag:suVl158d7BBwhzFpxyqkRA==,type:str]
     pgp:
         - created_at: "2026-05-14T23:05:25Z"
           enc: |-
