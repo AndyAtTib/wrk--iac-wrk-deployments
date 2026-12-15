@@ -1,0 +1,53 @@
+debug_output: ENC[AES256_GCM,data:AD0GKA==,iv:hK834dLIS2ZxiN5K/q0Z8hjeBjoh3YAYi4Tkx4YZrkk=,tag:FAT3OlomPTSEVL2LYfHZKw==,type:bool]
+env: ENC[AES256_GCM,data:eco=,iv:nCfxldp48TVE+rCvr5CKet7V3Nzw65qaf2pZGJMRMsQ=,tag:BjuZ51O+hzuLZjiSZExGJg==,type:str]
+tenant_id: ENC[AES256_GCM,data:7JSEYEYtvJ9r8RkC0Jgi6nsehczDsaLXWBg0BHk0eYxXopg8,iv:2YWeFpipQwET/uyZUY0+GEZhw9nFM6CCjjtT5qTUmt0=,tag:dOwHImIgOyH5wgRH7meY8Q==,type:str]
+subscription_id: ENC[AES256_GCM,data:BW0rDD7DLLN+mKqIZ6JBhRSi31xOmjgX2D09a3zyV2H5xWCx,iv:5fakfXVJHdqc8zzX0vfozk7b/CnkFtkolrVFKTAqhzk=,tag:hdqve6oN3nQ32Hwx4onnEg==,type:str]
+location: ENC[AES256_GCM,data:fm8j+VX9zX02YrrQ,iv:DqMCFvUrOs6BqNuVhsNZ9MWi+UMYj5OqrWqrYQZ8VX4=,tag:fL7Ex+efIIvhZJoHd8JZ3w==,type:str]
+tags: null
+tag_contact_name: ENC[AES256_GCM,data:PdtaLbJ/zFPUzu8=,iv:a6yHD68Q42ppfCKju7SMjU703dbxFTfJpsfY/TEK94c=,tag:1FMEc6+eXumLvKzQrqICKw==,type:str]
+project_name: ENC[AES256_GCM,data:mY5T1tTlpg==,iv:sSf+6kX/zaOKxMBD4gcjoWOlE8D2rck+FZ1Yn+K09e8=,tag:dErwcCxJoY6XfmZJKI6dLA==,type:str]
+naming_seed: null
+# Standard is required for flow logs (Premium is not supported).
+storage_account_tier: ENC[AES256_GCM,data:bNQHa7sYviU=,iv:dCSgQXvt3ywNu15qU7Xn6Oe1m33kDd4ZJ7geSFk4ZGI=,tag:09Bkeuv9dOC/qk0Qg1EgXQ==,type:str]
+storage_account_replication_type: ENC[AES256_GCM,data:MuGb,iv:mtqEcFvsrRq8Hz7fr2AmeWZ8eeT+tLM3ULUbLSZcCRc=,tag:4ZxUwlEtVMzlePQudT42QA==,type:str]
+# Off, so that each per-minute write does not become a version and the flow log
+# retention really removes the data.
+blob_data_protection_enabled: ENC[AES256_GCM,data:9lnmyQ8=,iv:WEVO1Zt+etKFcLTYCruzCeSXC7GTjtMIphEVhCBPdBc=,tag:LoFS/7PEO/2jbzUVM8lLRQ==,type:bool]
+# Leave empty: Network Watcher creates insights-logs-flowlogflowevent itself.
+container_names: []
+# The principal that applies c-cses needs Storage Account Contributor on the account,
+# which membership of this group gives.
+storage_contributor_members:
+    - user_label: ENC[AES256_GCM,data:/fFHMn2NvRPrylaPLsLbCthhO+MzB4J1vX5HBtDpFCUXzXA7WzGUQ1p5PZu0qvSdu1g=,iv:NlBfV4OuHDuWyfauhPMPve+63U9rt8YAjc+FGd4NtXk=,tag:mLxNN4tgUqzECLL6CuOxhA==,type:str]
+      id: ENC[AES256_GCM,data:tVY+bKqbVg53AgWNNwyWdHVWPHjFEXdfj3qlHtpRDAhoYWvF,iv:TAHFeeV5eEtXP8PUpe8EjbeRTXq+ILqSNv4pVnasifE=,tag:yY8bJJECcxWE4Gx2QLPRJA==,type:str]
+    - user_label: ENC[AES256_GCM,data:l/Rsxf47YzTx+93shLAeekcqqdvtk2p5vKQKH8gVyTkm70V/Fc7QcFqZonF29h0cgXYh8K72lh5zyOxNgiBxT2fY4uz+y0sOgqc=,iv:lnhIIcBsWBZWyRll8+pJ9LGHSejIz2cL2tB4qykEpSY=,tag:Z4AJ8ZB+7r2HQ8KjG6onUw==,type:str]
+      id: ENC[AES256_GCM,data:a1Jy7sY0rJkroUEDCF56BCF5JOVOTpdX0MJhJQt82adjqsiG,iv:3pu6lGJlwm+HSV33cEWeimYO46mnGPGYAQGqpO18wYs=,tag:R6Br81BB1sg3RBYgUBQW2g==,type:str]
+storage_blob_data_contributor_members:
+    - user_label: ENC[AES256_GCM,data:Bgoht5HU9rWWrWa7g4mK06cwTQCknNFvXB+2b8qbNxpPP0lsODN8vjWqMLowzDwTzY4=,iv:u1KZfqimjZ7ZK7pQueKyLS25tFZ3Gs5FFmfqpH+qsyI=,tag:hnfB50jBjsVdB+QmWWNQ9Q==,type:str]
+      id: ENC[AES256_GCM,data:4Yhcc6CJ+pE4pkSIVnu+w966BVyPfBSX4xHlv05rx7/ikbRA,iv:NHod3Iwi8hizbsBL5nw1oDiYqMf3pjXjlcnFXpNzBFc=,tag:lmRwXfG7B7BYAc88alroMA==,type:str]
+    - user_label: ENC[AES256_GCM,data:U0SKodATnZjuvP2J/sAdBS9MRjECvc4TMWO5LZCUjqLMDL+YLBsSkQ9NPqRd2cF2RiKU39tc6Pz/rNIChFI9niujlezXvjF3DJE=,iv:R59ZfTL6tY/0JofW4tQmeQB7HRFm8w/Gamf0yJ0Zubw=,tag:7HV2FZdY8I4CDMYwf1Z5BQ==,type:str]
+      id: ENC[AES256_GCM,data:M2u6JfI+d2kIWBFvyWsh8b5J6IzsLk3XLtDgLXM7uYg43uzq,iv:ItoKr4ZE19N52zF5L/iNaEECsfGsoTk+LVSep7SsS90=,tag:Ee9Hd2SmjWsA4XDxq9iY2A==,type:str]
+sops:
+    lastmodified: "2026-12-08T18:35:40Z"
+    mac: ENC[AES256_GCM,data:Z83SQ7PcF16a7x4znWQTqDbeb083fqLdFhrqT0uipCVKYxvK7LbUTVqlKkBeuHeo1dA876W9PqHkRPG2Gb7aadPJq/HzwAaZ5HvKDrD6Q1AeJMJYbKtVNWBBJOohdqlSSBeo3qVyxmYXa/dsZo0/MOUSgpoMs0wOP5REpKiFUVg=,iv:b9Kr6o8tmPxL34qcyc6CnMoEUWNLVOSmo22UqGmN4f8=,tag:4qp1eSYSDCgc/OF81NkoPQ==,type:str]
+    pgp:
+        - created_at: "2026-05-14T22:06:29Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hQGMA4KMO5ZgOOZwAQv+PbKHVe9tKWnESYwQ6dtVR6sB4DbOZA9gkXhmzJGq8orh
+            qMAqs2UmfYfq7gZ5BQpf7hE6kuSF1jgpXKwSDWfXfysaRN2gOvkS/QDWN4l7SNw7
+            U/MoHM7aLsOaw50TL7CHxsmNve8SvxnzOxAm2dTYYkgSh7s+5LZg0aBTXGBO2SDx
+            h/x6zXsF8bcdIIBpGajHFfDaBMupW59BjPqlyqJy6a8FiXONyHPkQ7mtKMIFEAcR
+            MGHhmVq5FcvGbaPMyYcm5K15/+IglxVo5H5svSAooPgTHoDnxliAonpkwQMA1URC
+            fbYzDzJlhJR34vlx7GYYXLY3heXOCxWqE0OtkdSeffyWBMtgWyQ0vkFf6gCPugM4
+            5xyh5yhTsYEEGx7VvrUxqk4ONI0KQW0O3NIiQb0Nqy0x1mxs9I00RiKFSMyoj9Jv
+            5rUEgkLNrrMCd97N4WQ8OsRU1UPq0eaKTTaRgQrNhr+QbNCm2G6q0+0iXdxZHzm7
+            pPvZ9zYTvhEjLl57LZ5z0lwB+s1jVxfufW4O4kWZohBFDgrxTINdnyCVJ6i8LbTG
+            qgDSB6EKz9tYx1JeCHYvKCuJVv5Tb8fGqsTngln21KtgTWfVtT/NALT1Rh3PwcOR
+            vZRtCHl6zkSXFgHtvA==
+            =px14
+            -----END PGP MESSAGE-----
+          fp: E751B57856FF4B3B7B4C7F5F3E041E30885ADDC3
+    encrypted_regex: ^.+$
+    version: 3.12.1

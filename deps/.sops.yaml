@@ -36,7 +36,7 @@ creation_rules:
     encrypted_regex: '^.+$'
 
   # txt files don't use encrypted regex - they are only fully encrypted.
-  - path_regex: '^(.+/)?.+\.sops.txt$'
+  - path_regex: '^(.+/)?.+\.sops.(conf|txt)$'
     pgp: E751B57856FF4B3B7B4C7F5F3E041E30885ADDC3
 
   - path_regex: '^(.+/)?.+\.sops\.(list|fac)\.(yaml|json)$'

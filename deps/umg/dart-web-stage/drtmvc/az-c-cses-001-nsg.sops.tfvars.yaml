@@ -1,0 +1,34 @@
+#region Network Inputs
+nsg_config:
+    default_rules_config:
+        disabled: ENC[AES256_GCM,data:4Zn/f/o=,iv:sfTifhp8NFKIM7Wt1EIas4GrTHnULGuJMeRpGzraSTY=,tag:bC3T5pO72UrUY8eElKqwgw==,type:bool]
+        allow_lb_inbound: ENC[AES256_GCM,data:vPVjDw==,iv:FDwgmkO2aEQs4gv5hSPBi6c/jo7ArTi04u9k48Tqm6k=,tag:+jvMK2zu9fYl6KbfPzfVtQ==,type:bool]
+        admin_ranges: []
+    factories_config:
+        rules_folder: ENC[AES256_GCM,data:ef9Soz65KCJe8EME6JNdO56LnF1ZZRk=,iv:2sutI96W9ycwxtGLMyyXB9dYkqtKdBgf87KFnlOOH9c=,tag:hrw6MXdw+enBqDEAkNF6Mg==,type:str]
+        named_ranges_file: ENC[AES256_GCM,data:H6wek29ESpsD4uQQRfJDZTAwP70CM/zbdTF6pBLeg1/fQt9Lhk7hQp5aK/v57w==,iv:+9n70ED6EKI5mcDL54SrJlkbrz7I9SXDbEKzPl3a/2I=,tag:cEKu/TgWRz1k5dXekaPlTg==,type:str]
+#endregion Network Inputs
+sops:
+    lastmodified: "2026-12-04T18:06:18Z"
+    mac: ENC[AES256_GCM,data:3xxw10fGSPGuklM8WiSoBMaRI+7K0iVjFYwHgEQ2cvPB7Cr++cMqdvUcA94uLbPzkOJa5QDQu+hUnN1wTeDXGhNODBPi06v5EIWItLl5XomgCX2bDuLWT0YwXe6lE4XT4+qNSpvDlRknsQ0zAcNeYXQRL9SNQCE70OZRQjDNkdc=,iv:nci2YaE2tdznlYTrFM+7/OvFHHm9w27LDHNi1j2koTQ=,tag:iZVx9+B1jpXGeS0IaT3nJw==,type:str]
+    pgp:
+        - created_at: "2026-05-14T22:02:26Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hQGMA4KMO5ZgOOZwAQv/aTZvqEfQ+T3hH2vobocpWbEkt7HPoRe1SI5BV4chiiHT
+            yz/RAWR0fiFRxj1Ca0BoDrfBCsB7K+9sGO8YCGSdDMDEARvzIeI8IL1X7o5vLQk2
+            qsXtXHbfBLykkhwXhHJeEAR8jIqpF4TfAwCeSlc/A1aLLH9OVCX/+RsgS6dAl6lj
+            ZhbUIrWDizyN0oe7JCpKVR0u8IJYymaLbjy1eym62McpwZiH8Q/uUIFfSTGlyWX1
+            GGB7AO7LMeNlqSC5qwDpfpXjEfa7b0c0JVm8/xiUX77QMFstZ85iREzDrf/NzPuB
+            xvGMaU04IRRvUkTRtPIFkCRwJo9BD/gjs6D68e0VMBHVuJ6TAnRMir0CPI6IPJp8
+            QZvh3stJrYUXJ/rxZZH0aL9t0D4HLulaForgMUyJ9ouTibNGb3NTwEAgWxw4tuaO
+            X5STmvawn6mwHkJkQAy5DBkyPzeP9CFvX8k3AQ7OpkSRQbcdpo5/Kpz+3feGio/J
+            N4puVVHUTHXZqXjp0lGI0l4BlP4fpFJcKTqqH8w9IrJTcb/DUFLC7M212hnHhaeX
+            mjIPRb36BwrBNEL9Gs4ZMRciwY35mQ6REyF22RUtOWKJQANpu6ZZuNOxQd884cwP
+            OAhqXPpTI4PPb6xKALu3
+            =u3ls
+            -----END PGP MESSAGE-----
+          fp: E751B57856FF4B3B7B4C7F5F3E041E30885ADDC3
+    encrypted_regex: ^.+$
+    version: 3.12.1

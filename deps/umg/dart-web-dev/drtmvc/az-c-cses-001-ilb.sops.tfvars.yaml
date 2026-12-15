@@ -8,7 +8,14 @@ subnet_address_prefixes:
 internal_lb_config:
     name: ENC[AES256_GCM,data:ZZlp+HT61+c=,iv:GPusk5oIBf7aaPb3Bos674R6O+ry5aNr2fq3E71eoN4=,tag:HCF9CvPfff/fLK5ySWyw+Q==,type:str]
     private_ip_address: ENC[AES256_GCM,data:F6lS6LxUjguv,iv:RCjvdmG+u+XIp0PyDGEm43ZumDttmvQzC/pUYt+1YZ8=,tag:gPiEIZ3H8E92+uaAw6TafA==,type:str]
-nsg_config: null
+nsg_config:
+    default_rules_config:
+        disabled: ENC[AES256_GCM,data:4Zn/f/o=,iv:sfTifhp8NFKIM7Wt1EIas4GrTHnULGuJMeRpGzraSTY=,tag:bC3T5pO72UrUY8eElKqwgw==,type:bool]
+        allow_lb_inbound: ENC[AES256_GCM,data:vPVjDw==,iv:FDwgmkO2aEQs4gv5hSPBi6c/jo7ArTi04u9k48Tqm6k=,tag:+jvMK2zu9fYl6KbfPzfVtQ==,type:bool]
+        admin_ranges: []
+    factories_config:
+        rules_folder: ENC[AES256_GCM,data:ef9Soz65KCJe8EME6JNdO56LnF1ZZRk=,iv:2sutI96W9ycwxtGLMyyXB9dYkqtKdBgf87KFnlOOH9c=,tag:hrw6MXdw+enBqDEAkNF6Mg==,type:str]
+        named_ranges_file: ENC[AES256_GCM,data:H6wek29ESpsD4uQQRfJDZTAwP70CM/zbdTF6pBLeg1/fQt9Lhk7hQp5aK/v57w==,iv:+9n70ED6EKI5mcDL54SrJlkbrz7I9SXDbEKzPl3a/2I=,tag:cEKu/TgWRz1k5dXekaPlTg==,type:str]
 #endregion Network Inputs
 #region CSES Inputs
 csdef_file_path: ENC[AES256_GCM,data:zvE1T4nA0qtL8w6I5DutUA+gYYTnn7FZYMvF1JWqV1/Srqq+zeI=,iv:QMf4mlVeET7B/LfbAUlE6ctH5yQgEH9yShcNFwgCJAg=,tag:bZNjFxOTw+EcrFrUH1bjVA==,type:str]
@@ -16,8 +23,8 @@ cspkg_file_path: ENC[AES256_GCM,data:xrJr57dttm3Zy3KpO/R02ucs4IO21d8oRRMAVXoyAgc
 cscfg_file_path: ENC[AES256_GCM,data:+RGTrJKpl1UrnoGIyD0lUUBoC18qFlqJRuKaiXXQGLbhCGYsT+s=,iv:a6WsCqxin8iy1dI71FvIlbMlGp9NaLT+hz+uwgea4rE=,tag:RUp8YDk0NLp2SD1mJGxlxw==,type:str]
 #endregion CSES Inputs
 sops:
-    lastmodified: "2026-12-04T14:15:37Z"
-    mac: ENC[AES256_GCM,data:WGjmLjhzst5ZOdMTswCbO4i4zP7FUIhCXFiXs/aKu+xw5ojd57CIHKMSf0Nj1qMm2h15rrts0ZFls9R7ISJ8fr0QW9EgU9d7xmqc0LhVHLjL3+/DzvG/8xW5g0iZfMc3aCYHMishwbZ6s+qLmKm6XINU3qQGgnA1LGlKl3IHoPI=,iv:xn4RSltB4VuUl/5FdtDrfIEmQCIchJMHhnYJ30lyIaE=,tag:dpt6KVzTcl6UHTv9EUQ1GA==,type:str]
+    lastmodified: "2026-11-14T13:26:34Z"
+    mac: ENC[AES256_GCM,data:+rfmx5yC5Wt93S53xtzm3nvdupL7zoIm+6vcLH9YNzhFK4EGM5ISABIrQJ/2AI9BwQgM9W3wAxIw4d5nSXC0VY5kJuhrQHUx2nLH+OJcYIW1lpL2afckg9qPvsQ6xAy0pvnXUrE7JiYF61vXiSERO3/pI/02b8dFfAWou/PgrFA=,iv:S4IReWcAzzFzubME7bCP/hoSkY7yg14JlCmiyKuTyMA=,tag:4I/w2APBQywYopvSGBrTPQ==,type:str]
     pgp:
         - created_at: "2026-05-14T22:02:26Z"
           enc: |-

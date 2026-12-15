@@ -1,17 +1,54 @@
+#region Standard Inputs
 debug_output: ENC[AES256_GCM,data:qb/5ww==,iv:lYtnZZWFMFRz6WNcr3RRCUrm22tZRZb4G1Hll3HXBaQ=,tag:vZ/1evbtpxDBZFQb44gIqw==,type:bool]
 env: ENC[AES256_GCM,data:hpI=,iv:OAZaJ+6HID2ORoKM56lqiH4aAojUHHmgOk1jkB6oi2w=,tag:SlUVVaxQ06oIlsHvDIao+g==,type:str]
 tenant_id: ENC[AES256_GCM,data:tvT9N4HeB+P8C778rKmeLI8tEN6s5NVu0/q4OoHK5NSXTWcI,iv:zquZRZckXhs1NN2vCILdY8/yn9vbvcCEUSKwN0shfEY=,tag:F6z8M63sFR4fc6tR7CFjtA==,type:str]
 subscription_id: ENC[AES256_GCM,data:sJp6V8JsrWjw4kzAjkl0q+BSzOjvC0FAMnZcQQ4cukQGoDDQ,iv:NtjXLWHWcPYIeR4uV+6v91xcowmuMc6qw5hoJQ2F/po=,tag:g7j798fGTdZfOOeU1qMHGw==,type:str]
 location: ENC[AES256_GCM,data:J4Nj4nf+u6yhcjpy,iv:liipuC0ItZOadlVf+I1fS1AVcn17Osp/SdqZo+q58E8=,tag:5ONPcCbx4wW8KPkfl/6Oig==,type:str]
 tag_contact_name: ENC[AES256_GCM,data:lOWidQmlPvPg7h8=,iv:RjcsXHdQ45XFf03bzAYOnIpGeJhOjRY+Rs5uGKR9cRQ=,tag:e/TrtF1YKS8JHNZpJvJ0dg==,type:str]
+#endregion Standard Inputs
+#region Project Inputs
+storage_use_azuread: ENC[AES256_GCM,data:LmLvLg==,iv:G0+u+MkwjzjNmpsYMDGoAbTHHRZpOwm/NR2pgId/hDk=,tag:c0W2jmfiXD8n+8wV+lOl/Q==,type:bool]
 project_name: ENC[AES256_GCM,data:XN4hQuM=,iv:M7SJTlKgaTL37MmYv3bNI5yh+eK4kAsTiucay7pW1E8=,tag:kPc94Im/RVAK4l1bMfLCGw==,type:str]
-cses_deploy_id: ENC[AES256_GCM,data:dRcZhnyrzyojUqi0,iv:ZlufHYCQVO/YuHRRQ34Rw8pVfRQna3EBmFiY/91FiSY=,tag:txJOzailVEvy3x8sGiKs+g==,type:str]
+cses_deploy_id: ENC[AES256_GCM,data:1B6Hf6F8Tsqw9NFo,iv:Ios4n4v9otb0pGEa6y+X4y8h4YrzKv3htUT6qJh5BrQ=,tag:fjOw4z+Q6fwGCYQJfv41bg==,type:str]
 phase: ENC[AES256_GCM,data:Bqsh,iv:AHd5uXrRMKeV+awS4zT/O12i5xweJKfGfPGOIO2vXT8=,tag:MIIaJfKdtf/bCAiVOc96KA==,type:str]
 tf_operator_principal_ids:
     - user_label: ENC[AES256_GCM,data:ze7SIn57D4Rlbu6ORqKycFDJlJ51cJBgCRjFKZf9,iv:mTOlgt1wZKjvOTp27QweyM0nRufXCe7UiAh/iWOzJDo=,tag:eKql9LYoIB/3vARvIGtWmw==,type:str]
       id: ENC[AES256_GCM,data:BPlYAgXkRWpe2BuqIe8WRT3PLCmyUty1zwckJ1fROa5gEWK1,iv:VSt8AGuzFkJKAuQopGd0pQHvbGegjNTVvCCaollnqks=,tag:viulEXWJT8xrZZgHZf1gMw==,type:str]
     - user_label: ENC[AES256_GCM,data:7REqHjn3HUHO0MPWVSoGnh7tyjOIVIRY0T0wpyhCp2Il+uw=,iv:OZqcz/8/656gvUkpDoK7IKRlzjzIL+wiSp3JUpKJmNk=,tag:dNR7KV9hRdY+eYXc4yOxSQ==,type:str]
       id: ENC[AES256_GCM,data:FK3P63pvEojj7EpAcGU9Kd4kgNyF58SDJOtqgLE4ZlQTWCfQ,iv:MHxGFg9/lLhwaD68nPZLuGoEOFfHe4mV1B+DbbVQn+8=,tag:Z2IAin3G3CqsHBJIVWWHVg==,type:str]
+#endregion Project Inputs
+#region RBAC
+cses_deployer_principal_ids:
+    - user_label: ENC[AES256_GCM,data:OFGoYKtX5daGlwdNixqs1m5ZQL9Lz1M0NwWZZd4r,iv:btZxnUUqP78xfM4bKmjgoXZEoQer4wMByt4wZAi0JxE=,tag:F+QwCt5idUyIf1UXgeqa2w==,type:str]
+      id: ENC[AES256_GCM,data:Gv8UIwtF8MMifFNTOmoDSlI85BkaV8RWkG+cd4Tw/diXX3TC,iv:i4Nz7gM7AdL2VO/sCVkkJoPnh4xolNfGJsUBGrBmdT0=,tag:L2EhjORiQhd14RycRZTuGQ==,type:str]
+    - user_label: ENC[AES256_GCM,data:pEwhbdO66c06g2QVt7G5mn3hxKtxn3tdWCKAJuk=,iv:pypaWlX2FuHVRgnQKYbB0+N3wjKlvgCckRY9V1fb7x8=,tag:1rZv+pvm1fl792xQ5o+6IA==,type:str]
+      id: ENC[AES256_GCM,data:kPAdPTCnw22FUAbt7ClxpSITg3x/lZdZ2QAS9srQM7FJaHBH,iv:0qhlmcSEgjlHrkUCqnaQbKs1aLmIFibzxJfA0zBkvCs=,tag:/EUMmWNn334jFUmn6X4pIA==,type:str]
+    - user_label: ENC[AES256_GCM,data:lEb3H+FIaHQ+7YuNMbsnpeOCav4Q/SG5dcPKGawooGt5GBs=,iv:W4p2JEzaXfQyaUPbYr7KMOdfFrDrYRIlgYaCwC7bKos=,tag:PXQQauEKwGDT1/4g4Jjm5Q==,type:str]
+      id: ENC[AES256_GCM,data:UzbW1jmBDeEaz3TDLzHX36MjyhlKcD53cSUrPhIY7n6/MKs+,iv:BEV4zabt6TaUuxkIVOCvCNUbGTorjpBRBQE57v8NqWU=,tag:tD4K45ZjfZ8iXG9P7+qdKQ==,type:str]
+    - user_label: ENC[AES256_GCM,data:1maLRPVEtNZywFfxhlTnHv1l7gqfUwXK,iv:91YPhagh6uKRaRY3G3Q+1FmLoc0uSHkE4rJ+HPvjJKQ=,tag:VOK54HVXiO6wDqLZCVbJdw==,type:str]
+      id: ENC[AES256_GCM,data:yFEJCIkwXI5GLXgniwYbO/0/oQYKookLx+fUuZGcgCUl86Ay,iv:wG6L1RmcS8ts5ZaaA9XCIT83cDaCWOAMd0zDFzAGsPs=,tag:NKdtQ65lOrca9yrhaMCQSw==,type:str]
+#endregion RBAC
+#region Network Inputs
+vnet_address_space:
+    - ENC[AES256_GCM,data:xlcAlovZcS9nOMw=,iv:TBsR/CStmngI8Wsb10kISYukoNuozlMD1w3waSOWgqw=,tag:iMkfCm+VbffW5i4EiM6otA==,type:str]
+subnet_address_prefixes:
+    - ENC[AES256_GCM,data:aE4mxKsxDhyaBK0=,iv:wRDk1/6XuVX2+QuerGCl/vggO2R6LlFuqItljt7hxFk=,tag:1EJjP74ak3NhkZUQz2DpGA==,type:str]
+    - ENC[AES256_GCM,data:nPIbZtMcDL4zN5Mp,iv:dNr5isDUgI4QYnLaiSRss/SoZwjp7GqX4ubyVlEp9PA=,tag:78P0rBoEsUYUpCkjXOnP7g==,type:str]
+internal_lb_config: null
+nsg_config:
+    default_rules_config:
+        disabled: ENC[AES256_GCM,data:FhqFYJw=,iv:s1d0IvGojzE4PQOae4IKe5qCs5ZIVMBylQz/0Lmr+8E=,tag:8e196E8fQcGiB5Ag2kbzUQ==,type:bool]
+        allow_lb_inbound: ENC[AES256_GCM,data:mOU/eg==,iv:mEW3ID3Fepwa+fKkVl0lHS8APrvpdznQQZkUldeY6PA=,tag:Lw20sXJJlmopOLbxnfAHtQ==,type:bool]
+        admin_ranges: []
+    factories_config:
+        rules_folder: ENC[AES256_GCM,data:cyZA+f26HQyDIbH7Zc3b1WKHkIfEhNU=,iv:Cile+UyKRJOa7YSraDth2bvMmHh9tAb3KKeU1/R4pEE=,tag:0T0dkVMxcT0rI/vHtLRjeA==,type:str]
+        named_ranges_file: ENC[AES256_GCM,data:qn7Cptn6TGYyBCPYSKE/4O/pzj4EK++EBy3/mQkY3JNF8X5Qv/Cpi9eidXnzrw==,iv:xvQLzHYOPUx/PIIsU3fo4ahkbvpsEs+mM5G3KvZ6jeI=,tag:K2+DSxS3Its0HlO7q+5bMw==,type:str]
+peering_config: null
+#endregion Network Inputs
+#region Storage Inputs
+storage_blob_owner_principal_ids: []
+#endregion Storage Inputs
+#region CSES Inputs
 cses_roles:
     - name: ENC[AES256_GCM,data:dS3XC8WRt+MV2Q==,iv:xEEow0chs/5E6wjK3CuQZt6MbOcBJ1TbqlnLBHWXTd8=,tag:hF/RQ2RkG6DQ1cTXbGpScg==,type:str]
       vmsize: ENC[AES256_GCM,data:20IaOtAAUedDpSpQIgc=,iv:wR/VSosbfMZC1fAP6JfEnbkdCotEfN4uHqMIDZb00o4=,tag:1FCYj8tmEULeKd1b9T6hkA==,type:str]
@@ -22,33 +59,42 @@ cses_roles:
 csdef_file_path: ENC[AES256_GCM,data:d4ycKhIgYNZ7cpio/dUnb11r3aMvD+Tm76AkwtuQdcu53orpVEJj,iv:vF9a2LJinDgHb0AohR72TnySwLFAQ/P1EQBpuCAEgeA=,tag:6jXk2U568IMddMNujHRSAA==,type:str]
 cspkg_file_path: ENC[AES256_GCM,data:Da8ptiszzBNmJE3HShYrTuooU/E7qRp/hkvtSGn3daBgfFITfGo8,iv:pzUMnhK426si6g/1M4jozwcOKZPVf2C5tVq3yTunhRU=,tag:GrkG0LPyz4N3IIQqa8NdAQ==,type:str]
 cscfg_file_path: ENC[AES256_GCM,data:EGziCF5KK+ZtK+plLJVDYZHCVFTjNpgdupuEWChJrhxDiD3xbuRb,iv:t2C9gmr4KbQKC9Puhx3CXKlK/i35xy7Q3b4nM7bW98w=,tag:mAES3gX6YOcyI0FN0L1feA==,type:str]
-cses_deployer_principal_ids:
-    - user_label: ENC[AES256_GCM,data:pEwhbdO66c06g2QVt7G5mn3hxKtxn3tdWCKAJuk=,iv:pypaWlX2FuHVRgnQKYbB0+N3wjKlvgCckRY9V1fb7x8=,tag:1rZv+pvm1fl792xQ5o+6IA==,type:str]
-      id: ENC[AES256_GCM,data:kPAdPTCnw22FUAbt7ClxpSITg3x/lZdZ2QAS9srQM7FJaHBH,iv:0qhlmcSEgjlHrkUCqnaQbKs1aLmIFibzxJfA0zBkvCs=,tag:/EUMmWNn334jFUmn6X4pIA==,type:str]
-    - user_label: ENC[AES256_GCM,data:lEb3H+FIaHQ+7YuNMbsnpeOCav4Q/SG5dcPKGawooGt5GBs=,iv:W4p2JEzaXfQyaUPbYr7KMOdfFrDrYRIlgYaCwC7bKos=,tag:PXQQauEKwGDT1/4g4Jjm5Q==,type:str]
-      id: ENC[AES256_GCM,data:UzbW1jmBDeEaz3TDLzHX36MjyhlKcD53cSUrPhIY7n6/MKs+,iv:BEV4zabt6TaUuxkIVOCvCNUbGTorjpBRBQE57v8NqWU=,tag:tD4K45ZjfZ8iXG9P7+qdKQ==,type:str]
-    - user_label: ENC[AES256_GCM,data:1maLRPVEtNZywFfxhlTnHv1l7gqfUwXK,iv:91YPhagh6uKRaRY3G3Q+1FmLoc0uSHkE4rJ+HPvjJKQ=,tag:VOK54HVXiO6wDqLZCVbJdw==,type:str]
-      id: ENC[AES256_GCM,data:yFEJCIkwXI5GLXgniwYbO/0/oQYKookLx+fUuZGcgCUl86Ay,iv:wG6L1RmcS8ts5ZaaA9XCIT83cDaCWOAMd0zDFzAGsPs=,tag:NKdtQ65lOrca9yrhaMCQSw==,type:str]
-storage_blob_owner_principal_ids: []
+#endregion CSES Inputs
+#region Key Vault Inputs
+build_vm_subnet_ids:
+    - ENC[AES256_GCM,data:wNtSqMDtLHEn9PnNBZEjoxJbDuAeWTS0P75xTGOg9UqgiaAs6RiijOHDp/StW+ol7+uSjzvbLceA8ESmLiSFuQlclRkStHG9/yrQUqXYynDRbXDdtgvht9ruC7e1SVP1VdDqCTP4VCaHNHTfxCS5U541WFibP0fyQkVm4Wzq9ip43iKcObs+BtjFH9hDglFV55eukSuEeGZxppoCb+g62XiOA8nQ9JSgHVyIL6J/a+oJaAM64jXWKyvw9HMBAOmSh6I=,iv:4ByRRnaufMoJ+nT+Wrl2z4v0hl7iQk6mCQJBaND1scM=,tag:QibwcGpBC/iImcslcu7tTA==,type:str]
 kv_policy_assignments:
     cert_officer: []
     cert_secretuser: []
     cert_user: []
-storage_use_azuread: ENC[AES256_GCM,data:LmLvLg==,iv:G0+u+MkwjzjNmpsYMDGoAbTHHRZpOwm/NR2pgId/hDk=,tag:c0W2jmfiXD8n+8wV+lOl/Q==,type:bool]
+#endregion Key Vault Inputs
+#region DNS Inputs
 public_dns_config:
     zone_id: ENC[AES256_GCM,data:1e/mslmfa11qgQlmpDxXnSatm3PF0vHsHlFFGe7oLDBRDerd0wmkmjPJPCcV8T8OEYgTQdoOEg9iMlFNMxYUj5oHWVLoxTlMYoGL7GWhRSRXGr054zTt9xR2C6Vh84paojRQBaGArkzKO0zeocheH5n3j8w6Yp/vlUsMwtFHb2AsAYtBck5j6bw5SMHi34NhQw==,iv:9hkZDCLj3782zHge3LKD9HRJn0SsOpkdFlWkC1Oo1hU=,tag:7NXSUWAYu71m+4k0Q4LCxg==,type:str]
-    record_name: ENC[AES256_GCM,data:YCs6t+c=,iv:6TxmDpxO7A71elGqHLxLFRlSA6Cw9P9e8Qv0wP04VSc=,tag:LuZceOF4BKAA50FF8Lo2sg==,type:str]
+    record_name: ENC[AES256_GCM,data:xkVNrSny,iv:Nz1UnLCWcDdDxhpYX2QK0BnZ/bAN+Yvg07hwigPGCvQ=,tag:f2vq1KD/AoPNmXh8Mk82UQ==,type:str]
     record_ttl: ENC[AES256_GCM,data:PJC7,iv:9oxCZ+ijFhviAnDus9pBWndwZxpl32mIAJjsoi8D26c=,tag:rQgLaUTqa22PP8pBTpNptA==,type:int]
-build_vm_subnet_ids:
-    - ENC[AES256_GCM,data:wNtSqMDtLHEn9PnNBZEjoxJbDuAeWTS0P75xTGOg9UqgiaAs6RiijOHDp/StW+ol7+uSjzvbLceA8ESmLiSFuQlclRkStHG9/yrQUqXYynDRbXDdtgvht9ruC7e1SVP1VdDqCTP4VCaHNHTfxCS5U541WFibP0fyQkVm4Wzq9ip43iKcObs+BtjFH9hDglFV55eukSuEeGZxppoCb+g62XiOA8nQ9JSgHVyIL6J/a+oJaAM64jXWKyvw9HMBAOmSh6I=,iv:4ByRRnaufMoJ+nT+Wrl2z4v0hl7iQk6mCQJBaND1scM=,tag:QibwcGpBC/iImcslcu7tTA==,type:str]
-vnet_address_space:
-    - ENC[AES256_GCM,data:xlcAlovZcS9nOMw=,iv:TBsR/CStmngI8Wsb10kISYukoNuozlMD1w3waSOWgqw=,tag:iMkfCm+VbffW5i4EiM6otA==,type:str]
-subnet_address_prefixes:
-    - ENC[AES256_GCM,data:aE4mxKsxDhyaBK0=,iv:wRDk1/6XuVX2+QuerGCl/vggO2R6LlFuqItljt7hxFk=,tag:1EJjP74ak3NhkZUQz2DpGA==,type:str]
-    - ENC[AES256_GCM,data:nPIbZtMcDL4zN5Mp,iv:dNr5isDUgI4QYnLaiSRss/SoZwjp7GqX4ubyVlEp9PA=,tag:78P0rBoEsUYUpCkjXOnP7g==,type:str]
+private_dns_config: null
+private_dns_link_config: null
+#endregion DNS Inputs
+#region Shared resource group and public IP Inputs
+pip_basic_config:
+    public_ip_id: ENC[AES256_GCM,data:MjmMA6mQaAHtemOTYjvvE07x9u7YjZY/N6XcH/U2YxZp3RMKVqc1cW/33eF05H1hx4FfxoF5/M8svuTV6/Rr4ZWyozPwrac8s+wolO9aIlG3BvlA12GOsOsgdwBCUvG9FmdQvrQ3XsF2fghPs6gjrgLlBWE1fhJO1xcnkjH8KYwU8Fp8JrqI2MoKNGe74Le55w0C8A5OJ/eqypIrDHO1ft8LQ+XWoQdkHbII,iv:miorVw/27KvfFk30dmuZ/sfcEC3ZIBi6K1Gps7nXxtA=,tag:9pBZbEEw76IKb+kCHbXZUw==,type:str]
+    resource_group_id: ENC[AES256_GCM,data:d7mxt+QPNDWNQN8l+Ri3lAoPFzor+YIjq7O6iTYC6BBjJ/nlr7hujWBOEuZO/7KwC0CxnARIDLBHYS6cP3N2AC1tD1cs/MIcRTbsZUdbKKO27EXcsTSyTmTeK221bw==,iv:+Sk0/7hJH2ZsgfpTNtNbWdajQGgxSrf40AMqTTj2xc4=,tag:G4dtAfQ6vKpKPLzddvH6pw==,type:str]
+#endregion Shared resource group and public IP Inputs
+#region Naming Inputs
+naming:
+    pip_random: ENC[AES256_GCM,data:BHA=,iv:TELLaaUVxgW7LBKAJcwP0BUgN26IZyeoWbC4xcomzhY=,tag:oekVNwcFGhojNd3KzYTB1Q==,type:str]
+    random: ENC[AES256_GCM,data:Z84=,iv:bpiIMPWLGtdFtEzkQwCvXto9H4cJPN9x7x/DKNisrBg=,tag:bJszlYLwEuV8J1t9ThnCGQ==,type:str]
+    suffixes:
+        - ENC[AES256_GCM,data:ExCiWw==,iv:ItYzOw0SFi9zxKWEFSQUXHvlT5edl1x0jLRk9TuZbZE=,tag:IYju+JcqtYRoJ05BSPcJ1Q==,type:str]
+        - ENC[AES256_GCM,data:6DU=,iv:e0cqpV8hbq+UWICEi8gSJ6I9vPj+wQYyuya1vs9oH0Y=,tag:4DyKGZYgNW//jukyNqkL1A==,type:str]
+        - ENC[AES256_GCM,data:EiQm,iv:qnbvPMJocrPRdF2pEdRCAjPBxImcUTo8hjp2C/lfL2M=,tag:8B99T40iq1MRR8LuN14tMQ==,type:str]
+        - ENC[AES256_GCM,data:Bxed,iv:YaVIM3GjpCL4p3ImdjJbTKkhGE+62O2YAYetAlcd5ZM=,tag:L9Ghgj+jW+RxbpkOxOVghg==,type:str]
+instance_num: ENC[AES256_GCM,data:JQ==,iv:xj9vX3fo6VSxhj8mW6wPUz6Kuwd/esRny1Agm6LVlZM=,tag:6pqdTq3nlSGFPqpJErrM6A==,type:int]
+#endregion Naming Inputs
 sops:
-    lastmodified: "2026-08-09T15:11:41Z"
-    mac: ENC[AES256_GCM,data:WcWH2dezYqmwWvXufmsWu19o3iJ2wgSn1u1yXrjnCcczAwg/6qswRICMhd8AbkNVBbCNi9/GTxp7HI64OiVdK1VH/povtjXRuW9AVeBtZFUXf+rhmLq7FK2h/2JK++ZXYwxfcGc8wHN0dCHZK3bC7Ro0KuTKOiYcA39oKdzoyhI=,iv:4+im54wY29I2U/U4oaCzHsB4nuhqDS3Ea9r77q/sSk4=,tag:uDOPwXHjasaUVfG9fKCfaA==,type:str]
+    lastmodified: "2026-12-13T12:51:48Z"
+    mac: ENC[AES256_GCM,data:v9k9B0AbcSvxTwQdH2dTFWT8+Ku1FoOUSuRl1mWp156PTHnUovAfvJRaMrnM/dLUNMPwx3cTr8dW+2qdmD8eGzAWCG6gD/fX5z4aj5Kwi4PC3r8HdSyRP3ZYdXlYo/RdUHhJrRlBWQgs2SUxi2pq7WFcmxs9BdEJrzr15E3z7z4=,iv:tnc+IlWwI+yyvUF/hFGsXuNxYSxLDQ02fgPT2lCGK+8=,tag:64+li6cgtXXEJ2TokH+/Ug==,type:str]
     pgp:
         - created_at: "2026-05-14T22:03:23Z"
           enc: |-

@@ -1,0 +1,30 @@
+#region Network Inputs
+flow_logs_config:
+    enabled: ENC[AES256_GCM,data:yfq/fTE=,iv:CE4BgSvQI/dpBjZQQAuEq+yvpKVLFNohPkm3g9HVetI=,tag:Xcc53vk7041zyjvBAFt7Wg==,type:bool]
+    st_id: ENC[AES256_GCM,data:G1mlBGgy6g/LFE+pzChhYoCG4XdGbQKFjkYkitbqUWgXT7kUkHcvxM8lN7Z8aYt7pablM5+8t7xWQpbUYQ9uBCukcmushxOeabDGQifB6m6kJ7lzbaFHfhRJLZezZwKlf28hw2Xf2kXWN83nPAMmzeygDKcuIZrzkPJ0Tr5F0OwL8cbdbUCbXcreUWSQxfB9bMMRb6aGTk6P4fA=,iv:TM92u7vaE9DRaO06/DqW7oudspj4Np3Mlv5iuQBZHic=,tag:kymDlaMaStMpWfYIyH/Ktg==,type:str]
+    retention: ENC[AES256_GCM,data:Y5A=,iv:r7hdzmwRYcUlrpfAVeo3myccuwTLaiprM73NkxH8I1M=,tag:YdgLxDjWpRpCcmOKt+nYhw==,type:str]
+#endregion Network Inputs
+sops:
+    lastmodified: "2026-12-08T19:30:14Z"
+    mac: ENC[AES256_GCM,data:VKy1uyR4fQRrUO4VGp1VRig7ejuKiNs8Yqf0s4OAU8N+RTfB2sGsWMCihL+on3MXHkqOzWD5GDzs94pP4N8aET5Cog1EAntiSe95kWf22G2klwfIwQTxlxkifxn9Wybx+5oulw/h7mgUgQh7q+417dReQVvRnYraFFkwXoe3D+w=,iv:dvMPQNk8p+HN1cEfArNX5b603+mHSzMvBtID31GxjPA=,tag:odH6yu41uU/ihFaWncLtJA==,type:str]
+    pgp:
+        - created_at: "2026-05-14T22:02:26Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hQGMA4KMO5ZgOOZwAQv/aTZvqEfQ+T3hH2vobocpWbEkt7HPoRe1SI5BV4chiiHT
+            yz/RAWR0fiFRxj1Ca0BoDrfBCsB7K+9sGO8YCGSdDMDEARvzIeI8IL1X7o5vLQk2
+            qsXtXHbfBLykkhwXhHJeEAR8jIqpF4TfAwCeSlc/A1aLLH9OVCX/+RsgS6dAl6lj
+            ZhbUIrWDizyN0oe7JCpKVR0u8IJYymaLbjy1eym62McpwZiH8Q/uUIFfSTGlyWX1
+            GGB7AO7LMeNlqSC5qwDpfpXjEfa7b0c0JVm8/xiUX77QMFstZ85iREzDrf/NzPuB
+            xvGMaU04IRRvUkTRtPIFkCRwJo9BD/gjs6D68e0VMBHVuJ6TAnRMir0CPI6IPJp8
+            QZvh3stJrYUXJ/rxZZH0aL9t0D4HLulaForgMUyJ9ouTibNGb3NTwEAgWxw4tuaO
+            X5STmvawn6mwHkJkQAy5DBkyPzeP9CFvX8k3AQ7OpkSRQbcdpo5/Kpz+3feGio/J
+            N4puVVHUTHXZqXjp0lGI0l4BlP4fpFJcKTqqH8w9IrJTcb/DUFLC7M212hnHhaeX
+            mjIPRb36BwrBNEL9Gs4ZMRciwY35mQ6REyF22RUtOWKJQANpu6ZZuNOxQd884cwP
+            OAhqXPpTI4PPb6xKALu3
+            =u3ls
+            -----END PGP MESSAGE-----
+          fp: E751B57856FF4B3B7B4C7F5F3E041E30885ADDC3
+    encrypted_regex: ^.+$
+    version: 3.12.1

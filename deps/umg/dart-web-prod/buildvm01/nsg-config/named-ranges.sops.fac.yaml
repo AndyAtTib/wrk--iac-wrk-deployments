@@ -1,13 +1,13 @@
 # Terraform will be unable to decode this file if it does not contain valid YAML
 # You can retain `---` (start of the document) to indicate an empty document.
 vm_admins:
-    - description: ENC[AES256_GCM,data:e27l9k7yYWC5DqY5BV17qsv5tsS/ma4PrDscD3EF,iv:nqey8hzTUJPc82GTyY7ZbWQlpyagXEftn/edrBn2F5I=,tag:Bq1GQxIhE2qQpc1/qWb+8Q==,type:str]
-      value: ENC[AES256_GCM,data:kNVXammw6eBQrC64oORv3JXl,iv:liOdQ5kBE3VRGX2bvGAi8QBLp0UpOg6ugKhA3Lj+3G4=,tag:PwTlH4NkqdxBYSqkgMbJkw==,type:str]
-    - description: ENC[AES256_GCM,data:irtM7DrOtKoo7gQyuHF/Rmk9513uiWm0SPIU53nH52owHOdfPw==,iv:Hu6HQbLZlOU5/RTYsXJU6cf9WUFC03gb8o2eRhBiP5Y=,tag:eCTAlyGKlczOXVzHpbK8Bw==,type:str]
+    - description: ENC[AES256_GCM,data:YTEdumcOf/XdI7tmjuekkE2BdA==,iv:RDWQ1+FKcey0OwqICeHhSmw3cJoORAwzf3O2CTdwcDw=,tag:h0I788ryZvBdNaD9r1jFOw==,type:str]
+      value: ENC[AES256_GCM,data:XMYgZOileii0YWn8QwXwAls=,iv:dEfsHyq7KHRuE7IQya64ZQbZQc9DtOlXSuP9Pb+5vZM=,tag:Br/bMCNTaG2HGh0oNA3dKw==,type:str]
+    - description: ENC[AES256_GCM,data:+JWqu4lMaAM5gofpCJkzZGJO3AxS6p9VwSJiZg==,iv:aFbaK+6nti5lnU1VhFwU3xmJTSR/lHvyr64VB1W8Dbw=,tag:VVltCgCzEkW7QvvSerD8zw==,type:str]
       value: ENC[AES256_GCM,data:EHzmDbMc05gud2xneLafj4k=,iv:fV8pkub1dT91o9j7w2/OrGVqEmruOl23RDDE8AxBarc=,tag:BsOBvPP1KanggH995dueRA==,type:str]
 sops:
-    lastmodified: "2026-10-30T14:50:01Z"
-    mac: ENC[AES256_GCM,data:tFmuUwC19LnABQNyG4i8ika9WOPoMjvZ2vMLlsflzQ4e/XQnCxRCceOaVUDXjezb/ReqcX4cJ0nOBt553wiFXFNMF5jd1mHjHBr/4UZDhRTP7Tiw7Kpfvtf0MPOeDtOSB+HRgb/tBwCHMdR6QG6RUypyCbc+Xv/vw6VJ/TNKa6w=,iv:kHDgmG7nAPKNRNtOjzNJnI8BeeU5l5F7kPbjOx7qlWg=,tag:KGrX7zx7BwOPxVUrk89RZg==,type:str]
+    lastmodified: "2026-12-13T13:17:12Z"
+    mac: ENC[AES256_GCM,data:P9zgpMdFk42fIU1dU477yQmXQc7RCys2geczF3SNji8pK1YV7wtwEea9xYnh96e523bLDjuI0ebFuM+pTZKpWNtqtV17+Hr82wJIunaGkqjHPTAAY3CTcEP1FRKIvvpDHa34os38f5WvjX3AlUthiKfMh+TYJj2LZOMnVTYNelg=,iv:9wdSIKiL6J/BWqVdK83kgdg6XVLB5Ht2GM0YHIld7UI=,tag:G0E0tYIwIieNaSxw0PrbIw==,type:str]
     pgp:
         - created_at: "2026-05-14T23:05:29Z"
           enc: |-
