@@ -1,0 +1,30 @@
+# Terraform will be unable to decode this file if it does not contain valid YAML
+# You can retain `---` (start of the document) to indicate an empty document.
+records:
+    - zone_def: ENC[AES256_GCM,data:nknCS8+VE38yoKnlynDvvizlDeJ0I+WX,iv:85xEZ9eFLrey3qkF1r4DDO7lJhKNa5FX95t2W3tnt0E=,tag:Q1JBQvvi2iV7eNkuctQR9Q==,type:str]
+      disabled: ENC[AES256_GCM,data:+MvcYXI=,iv:NIS67VJHUG7Tv+dIEqzyIemP/2moFdq1f5Mem/tLkoU=,tag:no8atJ85tgepnt6pquhtgQ==,type:bool]
+    - zone_def: ENC[AES256_GCM,data:9VkV5F2D39PqfwJp2LF4VukYdkUGwGJaLt9iXDIiRWaZibHgdxjVU1YAcalo5bh9J3DglCRqXfArKIpaMQqC,iv:LwqUxAXKivrOIWtVJ39vkb0cPMR68U4EGqtkv9WSg3Y=,tag:R+DEpT1K0THmbJ7/mJVLVA==,type:str]
+sops:
+    lastmodified: "2026-12-10T14:00:19Z"
+    mac: ENC[AES256_GCM,data:3Obvmm3zosfFobCHlgCBkZrl+bRr7VgUie1mfuoMnoGDaqw7F37NT9K2pkFWlo7gKnxkub11AIwG6NVrcHsYSvix1L4cGpuVJKskN+KIFuS21CCKsIDFz/WyjLKzxcFbuyrsxbEYBLwQvysMLepLDopCtjKlNooziYvFtOgQPUU=,iv:tUNekytfuede95SWrGYAd9hOdrY7r3EKbCFi4ZsVhes=,tag:hRD1pHNgT1zOrJxKoZll7w==,type:str]
+    pgp:
+        - created_at: "2026-05-14T22:08:04Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hQGMA4KMO5ZgOOZwAQwAjl1qN5nKBujefyq9NcQD/4u3Kk9/XqDuMcnelzLQAzFK
+            hpqRJs/mIhV/tw6CGAy7uq2ZQW2sPFyWQstX/2gnSwoRC3oYImSv4mJGAuZKk5+C
+            fLzVFOw5NEBdRuSwGWfVy72gdoQYxmvRDgZgCj/kntmCAHFjVBdb6jZZ60WqionT
+            9H3EJLO/hBFWuxA05RnrWM47FgtlNHcs5AugofW/zIH7F6MsGCK3+zIxUhGqlGuM
+            hYYLoNZke9ksL8W5T6yIJmxf5YUFJR0AJVDiIvnoBPKHs6UoZIQDtd0uVP+w+Ptw
+            a1WaNPe6naFOYReN6r57DSctVTwtEWYOnjcjvSzdBLemM+6Z2W/Q4i5Ef8D/N66O
+            9C1K1giAxGr1jZUZ7Kl/a2GksLyGe2X5IHziVkmMi125f5MCLjb4VgnuUIFv4vSh
+            /pqz+928mXhbIQDvrQBsVQK14wnrsZuzVSsZESWBLf6kzfac+wkqwKdh7A0avCVH
+            G/oxXjx1FDMeGen+b4AQ0l4B/6f5i/QIG914hgwP3tDozi9fcXuwB6ZLKA2j7bvC
+            5kBa8HRplUJzoLi+mPQiUYsw7sQtoX7Pt7I7rrV1UZ2KDiXp2sHUeLTVe8g9sH+j
+            edHWb9PmmhDMD+ACYdbk
+            =aLRW
+            -----END PGP MESSAGE-----
+          fp: E751B57856FF4B3B7B4C7F5F3E041E30885ADDC3
+    encrypted_regex: ^.+$
+    version: 3.12.1
