@@ -38,9 +38,9 @@ Work through it top to bottom, once per environment. A `{{NAME}}` is a placehold
 
   | Value | Used for | Served on |
   |---|---|---|
-  | `HOSTNAME_CIRRUS_EXTERNAL` | the API, for outside clients: through the WAF where there is one | public frontend 1 |
+  | `HOSTNAME_CIRRUS_EXTERNAL` | the API, for outside clients, through the WAF; unused where no WAF is in front | public frontend 1 |
   | `HOSTNAME_CIRRUS_EXTERNAL_CERT_CN` | the certificate for the external hostname: the value of `HOSTNAME_CIRRUS_EXTERNAL` (its own certificate) or of `HOSTNAME_CERT_DEFAULT` (Traefik's default certificate) | |
-  | `HOSTNAME_CIRRUS_INTERNAL` | the API, for the worker and the inside clients; the API's own certificate | internal load balancer |
+  | `HOSTNAME_CIRRUS_INTERNAL` | the API, for the worker, the inside clients and, where no WAF is in front, the clients of frontend 1; the API's own certificate | internal load balancer; public frontend 1 |
   | `HOSTNAME_CIRRUS_LB_SWARM` | the Traefik dashboard | public frontend 2 |
   | `HOSTNAME_CERT_DEFAULT` | the name on Traefik's default certificate (no SNI, or an SNI without a certificate) | |
   | `HOSTNAME_CIRRUS_REDIS` | the temporary Redis admin route (TLS) | public frontend 2 |
@@ -62,18 +62,19 @@ Work through it top to bottom, once per environment. A `{{NAME}}` is a placehold
   - `HOSTNAME_CIRRUS_LB_SWARM` and `HOSTNAME_CIRRUS_REDIS`: a CNAME to the record of frontend 2.
   - `HOSTNAME_CIRRUS_INTERNAL`: a CNAME to its switch record, a name in the switch domain (a subdomain
     of its zone) that exists twice:
-    - in public DNS, a CNAME to the record of frontend 1. Frontend 1 does not serve the internal
-      hostname: the name is the origin address of the WAF.
+    - in public DNS, a CNAME to the record of frontend 1, which serves the internal hostname too.
+      The name is the origin address of the WAF.
     - in the private zone of the switch domain, a CNAME to the record of the internal load
       balancer. The vnet of the inside clients is linked to this zone, so they alone are sent there.
   - `HOSTNAME_CIRRUS_EXTERNAL`: where a WAF fronts it, it points at the WAF; elsewhere a CNAME to
-    `HOSTNAME_CIRRUS_INTERNAL`.
+    `HOSTNAME_CIRRUS_INTERNAL`. Where no WAF is in front, no certificate can be issued for it, so the
+    clients of frontend 1 use `HOSTNAME_CIRRUS_INTERNAL`.
 
   The switch records are created and changed in step 7.
 - [ ] **WAF**, where one fronts `HOSTNAME_CIRRUS_EXTERNAL`: its origin address is the name
       `HOSTNAME_CIRRUS_INTERNAL`, which leads it to public frontend 1. Have its owner confirm that it
-  - forwards the visitor's `Host` header unchanged. Any other name, the internal hostname included,
-    gets a 404 on frontend 1.
+  - forwards the visitor's `Host` header unchanged. A name other than the external and the internal
+    hostname gets a 404 on frontend 1.
   - accepts an origin certificate with another name: it is served Traefik's default certificate, or
     that of the name it sends as SNI.
 - [ ] **Certificates (DNS-01)**: Traefik asks for a certificate for `HOSTNAME_CIRRUS_INTERNAL`,
@@ -90,14 +91,14 @@ Work through it top to bottom, once per environment. A `{{NAME}}` is a placehold
   | Frontend | Clients' port -> Traefik's port | Serves | NSG: allowed sources |
   |---|---|---|---|
   | internal load balancer | 80 -> 80, 443 -> 443 | `HOSTNAME_CIRRUS_INTERNAL` | the peered subnet of the inside clients |
-  | public frontend 1 | 80 -> 81, 443 -> 941 | `HOSTNAME_CIRRUS_EXTERNAL` | the WAF, scanners |
+  | public frontend 1 | 80 -> 81, 443 -> 941 | `HOSTNAME_CIRRUS_EXTERNAL`, `HOSTNAME_CIRRUS_INTERNAL` | the WAF, scanners |
   | public frontend 2 | 80 -> 82, 443 -> 942 | `HOSTNAME_CIRRUS_LB_SWARM` | admins |
   | public frontend 2 | a port of choice -> `REDIS_TRAEFIK_PORT` | `HOSTNAME_CIRRUS_REDIS` | admins, only during an admin session |
   | public frontend 2 | a port of choice -> 22 (`ssh_nat_config`) | SSH | admins, only on demand |
 
   An NSG rule names Traefik's port: the NSG sees a packet after the load balancer has mapped the
   port. The rules are the same in every environment, also where no WAF is in front.
-  A frontend answers only for its hostname: any other gets a 404, with the default certificate or
+  A frontend answers only for its hostnames: any other gets a 404, with the default certificate or
   that of the name sent as SNI.
 - [ ] **GitLab deploy token**, to pull the private images:
   1. GitLab, the group that holds the cirrus projects > Settings > Repository > Deploy tokens.
@@ -568,9 +569,9 @@ withenv() { local s=$1; shift; sudo docker exec "$(ctr "$s")" bash -c 'for f in 
   api='302 0 text/html; charset=utf-8'
   traefik404='404 19 text/plain; charset=utf-8'
   check "$api"                           "$INT" 443
+  check "$api"                           "$INT" 941
   check "$api"                           "$EXT" 941
   check "$traefik404"                    "$EXT" 443
-  check "$traefik404"                    "$INT" 941
   check "$traefik404"                    "$INT" 942
   check "$traefik404"                    "$DASH" 443
   check '401 17 text/plain'              "$DASH" 942 /dashboard/
@@ -580,9 +581,9 @@ withenv() { local s=$1; shift; sudo docker exec "$(ctr "$s")" bash -c 'for f in 
 
   | Command | Expect |
   |---|---|
-  | `hit $INT 443` | the API |
+  | `hit $INT 443`, `hit $INT 941` | the API |
   | `hit $EXT 941` | the API |
-  | `hit $EXT 443`, `hit $INT 941`, `hit $INT 942`, `hit $DASH 443` | Traefik's own 404 |
+  | `hit $EXT 443`, `hit $INT 942`, `hit $DASH 443` | Traefik's own 404 |
   | `hit $DASH 942 /dashboard/` | `401` |
   | `hit $DASH 942 /dashboard/ -u <user>` | `200` (the dashboard user and password of step 3) |
 
@@ -602,9 +603,9 @@ withenv() { local s=$1; shift; sudo docker exec "$(ctr "$s")" bash -c 'for f in 
   echo "failed: $fails of 3"
   ```
 
-- [ ] **Routers**: three lines, each `enabled`: `backend-app@swarm` on `https`,
-      `backend-app-external@swarm` on `https-external`, `traefik-dashboard@swarm` on
-      `dashboard-https`, each with the `Host` rule of its hostname. The second command prints `[]`:
+- [ ] **Routers**: four lines, each `enabled`: `backend-app@swarm` on `https`,
+      `backend-app-internal-public@swarm` and `backend-app-external@swarm` on `https-external`,
+      `traefik-dashboard@swarm` on `dashboard-https`, each with the `Host` rule of its hostname. The second command prints `[]`:
       the Redis admin route is closed.
 
   ```sh
@@ -631,15 +632,16 @@ withenv() { local s=$1; shift; sudo docker exec "$(ctr "$s")" bash -c 'for f in 
     printf '%s\n' "$got" | sed 's/^/      /'
   }
   certcheck "$INT"  "$INT" 443
+  certcheck "$INT"  "$INT" 941
   certcheck "$DASH" "$DASH" 942
   certcheck "$(val HOSTNAME_CIRRUS_EXTERNAL_CERT_CN)" "$EXT" 941
   certcheck "$(val HOSTNAME_CERT_DEFAULT)" '' 443
-  echo "failed: $fails of 4"
+  echo "failed: $fails of 5"
   ```
 
   | Command | Name on the certificate |
   |---|---|
-  | `cert $INT 443` | `HOSTNAME_CIRRUS_INTERNAL` |
+  | `cert $INT 443`, `cert $INT 941` | `HOSTNAME_CIRRUS_INTERNAL` |
   | `cert $DASH 942` | `HOSTNAME_CIRRUS_LB_SWARM` |
   | `cert $EXT 941` | the value of `HOSTNAME_CIRRUS_EXTERNAL_CERT_CN` |
   | `cert '' 443` | `HOSTNAME_CERT_DEFAULT` |
@@ -1041,7 +1043,7 @@ while the certificate is a staging one.
   |---|---|---|
   | an admin address | `https://<HOSTNAME_CIRRUS_LB_SWARM>/dashboard/` | `401`; with the dashboard user the dashboard, on a valid certificate |
   | an address frontend 1 allows (the WAF, a scanner) | `https://<HOSTNAME_CIRRUS_EXTERNAL>/` at frontend 1 | the API |
-  | the same | `https://<HOSTNAME_CIRRUS_INTERNAL>/` at frontend 1 | Traefik's own 404 |
+  | the same | `https://<HOSTNAME_CIRRUS_INTERNAL>/` at frontend 1 | the API, on a valid certificate |
   | a visitor, where a WAF is in front | `https://<HOSTNAME_CIRRUS_EXTERNAL>/` | the API, on the WAF's certificate |
   | an inside client | `https://<HOSTNAME_CIRRUS_INTERNAL>/` | the API, on a valid certificate: through the internal load balancer |
   | any of these | the same with `http://` | a redirect to `https://`, same hostname, no port |

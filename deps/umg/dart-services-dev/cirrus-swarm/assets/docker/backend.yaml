@@ -258,19 +258,32 @@ services:
         - traefik.enable=true
         - traefik.http.services.backend-app.loadbalancer.server.port=9050
         - traefik.swarm.network=web-backend-app
-        # One router per hostname, each only on the entry point of the load balancer frontend that serves it (see lb.yaml).
+        # === Routers
+        # One router per hostname and load balancer frontend, each only on the entry point of that frontend (see lb.yaml).
         # Hosts that do not match a router on an entry point receive a cert via SNI, or the default cert, but a 404 for content.
         # Internal hostname: the internal load balancer, and worker-thumb inside the swarm. Its certificate comes from
         # the resolver set on this entry point.
         - traefik.http.routers.backend-app.rule=Host(`${HOSTNAME_CIRRUS_INTERNAL:?required}`)
         - traefik.http.routers.backend-app.entrypoints=https
         - traefik.http.routers.backend-app.service=backend-app
+        # Internal hostname through frontend 1 of the public load balancer: what frontend 1's clients use where no WAF
+        #   is in front, as no certificate can be issued for the external hostname. Where a WAF is in front, it forwards
+        #   only the external hostname, so this router receives no traffic.
+        - traefik.http.routers.backend-app-internal-public.rule=Host(`${HOSTNAME_CIRRUS_INTERNAL:?required}`)
+        - traefik.http.routers.backend-app-internal-public.entrypoints=https-external
+        - traefik.http.routers.backend-app-internal-public.service=backend-app
         # External hostname: frontend 1 of the public load balancer only, through the WAF where there is one.
         - traefik.http.routers.backend-app-external.rule=Host(`${HOSTNAME_CIRRUS_EXTERNAL:?required}`)
         - traefik.http.routers.backend-app-external.entrypoints=https-external
         - traefik.http.routers.backend-app-external.service=backend-app
-        # Its certificate, per environment: tls.domains replaces the domain taken from the router rule, and
-        # HOSTNAME_CIRRUS_EXTERNAL_CERT_CN (values file) is one of
+        # === Router-specific certresolvers
+        # We must specify the certresolver for backend-app-internal-public as https-external has none by
+        #   default deliberately to allow the backend-app-external to have the domain specified explicitly.
+        - traefik.http.routers.backend-app-internal-public.tls.certresolver=dnsresolver
+        # backend-app-external needs a specific domain as it responds to requests for the external hostname which
+        #   we cannot issue certs for in dev (sg, pd probably would work with http, but that changes the
+        #   dv vs sg/pd setup and has no benefit).
+        # tls.domains replaces the domain from the router rule, and HOSTNAME_CIRRUS_EXTERNAL_CERT_CN (values file) is one of:
         # - the value of HOSTNAME_CIRRUS_EXTERNAL: the hostname gets a certificate of its own.
         # - the value of HOSTNAME_CERT_DEFAULT: no certificate is issued for the hostname, and it is served Traefik's
         #   default certificate, set in lb.yaml. For where none can be issued: the hostname is not in the ACME zone,

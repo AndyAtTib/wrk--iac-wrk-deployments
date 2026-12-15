@@ -17,8 +17,8 @@ services:
       - --providers.swarm.watch=true
       - --providers.swarm.exposedByDefault=false
       - --providers.file.filename=/etc/traefik/dynamic/tls.yaml
-      # One port pair per load balancer frontend, so the NSG can allow each by destination port. Each pair serves one
-      # hostname: see the routers in backend.yaml and the labels below.
+      # One port pair per load balancer frontend, so the NSG can allow each by destination port. Each pair serves the
+      # hostnames of its frontend: see the routers in backend.yaml and the labels below.
       # Every client connects to 80 or 443 and the load balancer maps the port, so every redirect goes to the
       # client's port 443.
       # Hosts that do not match a router on an entry point receive a cert via SNI, or the default cert, but a 404 for content.
@@ -29,8 +29,8 @@ services:
       - --entryPoints.http.http.redirections.entryPoint.to=:443
       - --entryPoints.http.http.redirections.entryPoint.scheme=https
       - --entryPoints.https.address=:443
-      # backend-app, external hostname, through frontend 1 of the public load balancer (the WAF where there is one):
-      #   80 -> 81, 443 -> 941.
+      # backend-app, through frontend 1 of the public load balancer: 80 -> 81, 443 -> 941. The external hostname
+      #   where a WAF is in front (it forwards only that one); the internal hostname where none is.
       - --entryPoints.http-external.address=:81
       - --entryPoints.http-external.http.redirections.entryPoint.to=:443
       - --entryPoints.http-external.http.redirections.entryPoint.scheme=https
