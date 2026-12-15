@@ -1,0 +1,136 @@
+# Template of the plain (non-secret) values of the lb and backend stacks, one copy per environment.
+# The real values are in values.sops.yaml (encrypted); the secret ones are in secrets.sops.yaml (see secrets.tmpl.yaml).
+#
+# Each key fills the `${KEY}` placeholders of lb.yaml and backend.yaml. `docker stack deploy` takes them from the
+# environment of the process that runs it and does not read a .env file, so stage 2
+# (../../ansible/stage2/site.yml) loads this file and gives it to the deploy task as its environment.
+#
+# The secret values do not go this way: they are swarm secrets (see secrets.tmpl.yaml). The `SWARM_SECRET__*`
+# and `SWARM_CONFIG__*` placeholders of the stack files are not in this file: stage 2 sets them.
+#
+# Rules:
+# - one flat map, KEY: "value"; quote every value, so that numbers and booleans stay strings
+# - a `$` is taken as it is: do not double it
+# - every key is required, unless its comment says optional: a missing or empty one fails the deploy
+#   (`${KEY:?required}` in the stack files)
+# - a value that contains `{{` or `{%` is read by Ansible as a Jinja template
+#
+# The sections follow the anchors of the stack files, in their order. A key is listed once, under the first
+# anchor that uses it. A value that embeds a secret (a URL with a password) is in the secrets file whole.
+
+# ===== lb.yaml =====
+
+# x-env-acme-auth
+AZURE_SUBSCRIPTION_ID: "{{AZURE_SUBSCRIPTION_ID}}"
+AZURE_RESOURCE_GROUP: "{{AZURE_RESOURCE_GROUP}}"
+AZURE_ZONE_NAME: "{{AZURE_ZONE_NAME}}"
+
+# services (not in an anchor)
+# Image names, as `[<registry>/]<path>:<tag>`: pulled by stage 2 before the stacks start. An image of a registry
+# that needs a login: see registries.tmpl.yaml.
+IMAGE_TRAEFIK: "{{IMAGE_TRAEFIK}}"
+# Traefik's port for the Redis admin route. Frontend 2 of the public load balancer maps a port of its own to it:
+# an NSG rule names this port, the admin's client the load balancer's.
+REDIS_TRAEFIK_PORT: "{{REDIS_TRAEFIK_PORT}}"
+ACME_EMAIL: "{{ACME_EMAIL}}"
+# The CA's directory URL and the account file Traefik uses with it: a file name in /opt/cirrus/acme on the VM.
+# Stage 2 puts the four account files of ../acme/ there (decrypted, `.sops` dropped from the name) unless a file
+# of that name exists already, so certificates issued since are kept. A name with no file: Traefik registers a
+# new account. The pairs:
+#   acme-le-staging.json    https://acme-staging-v02.api.letsencrypt.org/directory
+#   acme-le.json            https://acme-v02.api.letsencrypt.org/directory
+#   acme-gts-staging.json   https://dv.acme-v02.test-api.pki.goog/directory
+#   acme-gts.json           https://dv.acme-v02.api.pki.goog/directory
+ACME_CA_SERVER: "{{ACME_CA_SERVER}}"
+ACME_STORAGE_FILE: "{{ACME_STORAGE_FILE}}"
+HOSTNAME_CIRRUS_LB_SWARM: "{{HOSTNAME_CIRRUS_LB_SWARM}}"
+HOSTNAME_CERT_DEFAULT: "{{HOSTNAME_CERT_DEFAULT}}"
+# Traefik's log level: TRACE, DEBUG, INFO, WARN, ERROR (Traefik's default), FATAL or PANIC.
+# ERROR normally. DEBUG for a while to follow the ACME steps (DNS-01 record, validation, issue, renewal); it is noisy.
+TRAEFIK_LOG_LEVEL: "{{TRAEFIK_LOG_LEVEL}}"
+
+# ===== backend.yaml =====
+
+# x-env-python
+PYTHONUNBUFFERED: "{{PYTHONUNBUFFERED}}"
+
+# x-env-sentry
+RAVEN_ENV: "{{RAVEN_ENV}}"
+
+# x-env-dart-api
+DART_API_URL: "{{DART_API_URL}}"
+
+# x-env-api-django
+DJANGO_SETTINGS_MODULE: "{{DJANGO_SETTINGS_MODULE}}"
+
+# x-env-api-alerts
+BUILD_LABEL: "{{BUILD_LABEL}}"
+DART_FRONT_URL: "{{DART_FRONT_URL}}"
+SITE_URL: "{{SITE_URL}}"
+
+# x-env-graylog-search
+GRAYLOG_URL: "{{GRAYLOG_URL}}"
+
+# x-env-influxdb
+INFLUXDB_DATABASE: "{{INFLUXDB_DATABASE}}"
+INFLUXDB_DISABLED: "{{INFLUXDB_DISABLED}}"
+INFLUXDB_HOST: "{{INFLUXDB_HOST}}"
+INFLUXDB_PORT: "{{INFLUXDB_PORT}}"
+INFLUXDB_USER: "{{INFLUXDB_USER}}"
+
+# x-env-backend-app
+CORS_ORIGIN_ALLOW_ALL: "{{CORS_ORIGIN_ALLOW_ALL}}"
+
+# x-env-vigil
+VIGIL_NODE_ID_QUEUE_STUCK: "{{VIGIL_NODE_ID_QUEUE_STUCK}}"
+VIGIL_NODE_ID_ZOMBIES: "{{VIGIL_NODE_ID_ZOMBIES}}"
+VIGIL_PROBE_ID: "{{VIGIL_PROBE_ID}}"
+VIGIL_URL: "{{VIGIL_URL}}"
+
+# x-env-cirrus-master
+# also the backend-app labels, and Traefik's network alias in lb.yaml
+HOSTNAME_CIRRUS_INTERNAL: "{{HOSTNAME_CIRRUS_INTERNAL}}"
+
+# x-env-graylog-gelf
+GRAYLOG_HOST: "{{GRAYLOG_HOST}}"
+GRAYLOG_PORT: "{{GRAYLOG_PORT}}"
+
+# x-env-worker-thumb
+PROCESSING_QUEUE: "{{PROCESSING_QUEUE}}"
+# Only used for the worker's disk-usage report to Vigil: /mnt is the disk that WORK_DIR fills, and it always
+# exists in the container (backend.yaml mounts the VM's /mnt).
+SHARED_DIR: "/mnt"
+# Optional. "" or left out: /app/media/workdir (the image's default, set in backend.yaml), on the OS disk.
+# The worker's scratch space: one folder per task, created by the worker and deleted when the task succeeds
+# (a failed task leaves its folder). /mnt is the VM's temp disk where the size has one (Standard_B2s: 8 GiB,
+# Standard_B4ms: 32 GiB), wiped when the VM is deallocated, which also clears those leftovers; a size without
+# one (e.g. the *_v2 B sizes) gives a plain folder on the OS disk.
+WORK_DIR: "/mnt/cirrus-worker/workdir"
+STATUS_UPDATE_MODE: "{{STATUS_UPDATE_MODE}}"
+
+# x-env-sbs-outgoing
+SBS_QUEUE_OUTGOING: "{{SBS_QUEUE_OUTGOING}}"
+
+# x-logging
+GELF_ADDRESS: "{{GELF_ADDRESS}}"
+GELF_ENV: "{{GELF_ENV}}"
+
+# services (not in an anchor)
+# Image names (see IMAGE_TRAEFIK): names that a registry serves, not tags that exist on one machine only.
+# - backend-app
+IMAGE_CIRRUS_API__A: "{{IMAGE_CIRRUS_API__A}}"
+# - backend-queue
+IMAGE_CIRRUS_API__Q: "{{IMAGE_CIRRUS_API__Q}}"
+# - worker-thumb
+IMAGE_CIRRUS_WORKER: "{{IMAGE_CIRRUS_WORKER}}"
+# - backend-redis: a version that reads the users file (see redis_users.tmpl.yaml)
+IMAGE_REDIS: "{{IMAGE_REDIS}}"
+# the backend-redis command and labels; also inside the HUEY_REDIS_URL* values of the secrets file
+REDIS_INTERNAL_PORT: "{{REDIS_INTERNAL_PORT}}"
+HOSTNAME_CIRRUS_EXTERNAL: "{{HOSTNAME_CIRRUS_EXTERNAL}}"
+# the certificate for the external hostname. One of:
+# - the value of HOSTNAME_CIRRUS_EXTERNAL: a certificate of its own (the hostname must be in the ACME zone)
+# - the value of HOSTNAME_CERT_DEFAULT: none of its own; it is served Traefik's default certificate
+HOSTNAME_CIRRUS_EXTERNAL_CERT_CN: "{{HOSTNAME_CIRRUS_EXTERNAL_CERT_CN}}"
+# temporary Redis admin route (commented-out labels)
+HOSTNAME_CIRRUS_REDIS: "{{HOSTNAME_CIRRUS_REDIS}}"

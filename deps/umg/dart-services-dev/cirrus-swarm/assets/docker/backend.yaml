@@ -1,0 +1,416 @@
+version: '3.8'
+
+# Secrets: every secret value is a swarm secret, created on the swarm before the stack starts, from the
+# environment's secrets file (see envs/secrets.tmpl.yaml): one secret per key. A service lists the ones it reads
+# (`secrets:`), and its containers get each as a file under /run/secrets/, named as the key. No secret value is in
+# this file or in a service definition, so `docker service inspect` and `docker inspect` do not show one.
+#
+# A swarm secret cannot be changed, so stage 2 (../ansible/stage2/site.yml) creates each as `<key>_v<n>` and makes
+# a new version when the value changes. It passes the current name of each as `SWARM_SECRET__<key>`: those
+# variables are not in the values file. The next deploy moves the services to the new versions.
+#
+# cirrus-api and cirrus-worker read env vars, so their services start through this loader. It exports every
+# secret file whose name is an env var name (upper case, digits and `_` only), then starts the command that
+# follows it. A `$$` is a literal `$`, kept away from the stack file's own `${...}` placeholders.
+#
+# A secret with one value per service is named `<ENV VAR>__<SERVICE>`. The service lists it with the env var
+# name as `target`, so the file under /run/secrets/, and the env var, has the name the code reads.
+x-load-secrets: &load-secrets >-
+  for f in /run/secrets/*; do
+  n=$${f##*/};
+  case "$$n" in *[!A-Z0-9_]*) continue ;; esac;
+  export "$$n=$$(cat "$$f")";
+  done;
+  exec "$$@"
+
+# Env var groups: one anchor per concern, grouped into common blocks to be shared across services as relevant.
+# The secret env vars of a group are not set here: a `# secret:` comment names each one in its group, and the
+# `secrets:` list of each service passes it.
+
+# Shared by cirrus-api (backend-*) and cirrus-worker (worker-*)
+x-env-python: &env-python
+  PYTHONUNBUFFERED: "${PYTHONUNBUFFERED:?required}"
+
+x-env-sentry: &env-sentry
+  RAVEN_ENV: "${RAVEN_ENV:?required}"
+  # secret: RAVEN_DSN (worker-thumb: RAVEN_DSN__WORKER, see "Per service" below)
+
+x-env-dart-api: &env-dart-api
+  DART_API_URL: "${DART_API_URL:?required}" # API is on 8081 port
+  # secret: DART_API_KEY
+
+x-env-common: &env-common
+  <<:
+    - *env-python
+    - *env-sentry
+    - *env-dart-api
+
+# cirrus-api only
+x-env-api-django: &env-api-django
+  DJANGO_SETTINGS_MODULE: "${DJANGO_SETTINGS_MODULE:?required}"
+  # secret: DATABASE_URL, SECRET_KEY
+
+# Slack task alerts; BUILD_LABEL and SITE_URL are also required at start-up
+x-env-api-alerts: &env-api-alerts
+  BUILD_LABEL: "${BUILD_LABEL:?required}"
+  DART_FRONT_URL: "${DART_FRONT_URL:?required}" # Frontend Dart is on default port
+  SITE_URL: "${SITE_URL:?required}"
+  # secret: SLACK_HOOK_URL
+
+x-env-graylog-search: &env-graylog-search
+  GRAYLOG_URL: "${GRAYLOG_URL:?required}"
+  # secret: GRAYLOG_AUTH
+
+x-env-influxdb: &env-influxdb
+  INFLUXDB_DATABASE: "${INFLUXDB_DATABASE:?required}"
+  INFLUXDB_DISABLED: "${INFLUXDB_DISABLED:?required}"
+  INFLUXDB_HOST: "${INFLUXDB_HOST:?required}"
+  INFLUXDB_PORT: "${INFLUXDB_PORT:?required}"
+  INFLUXDB_USER: "${INFLUXDB_USER:?required}"
+  # secret: INFLUXDB_PASSWORD
+
+x-env-cirrus-api-common: &env-cirrus-api-common
+  <<:
+    - *env-api-django
+    - *env-api-alerts
+    - *env-graylog-search
+    - *env-influxdb
+
+x-env-backend-app: &env-backend-app
+  CORS_ORIGIN_ALLOW_ALL: "${CORS_ORIGIN_ALLOW_ALL:?required}"
+
+x-env-vigil: &env-vigil
+  VIGIL_NODE_ID_QUEUE_STUCK: "${VIGIL_NODE_ID_QUEUE_STUCK:?required}"
+  VIGIL_NODE_ID_ZOMBIES: "${VIGIL_NODE_ID_ZOMBIES:?required}"
+  VIGIL_PROBE_ID: "${VIGIL_PROBE_ID:?required}"
+  VIGIL_URL: "${VIGIL_URL:?required}"
+  # secret: VIGIL_TOKEN
+
+# cirrus-worker only
+x-env-cirrus-master: &env-cirrus-master
+  # Reaches Traefik inside the swarm: the lb stack gives Traefik this hostname as an alias on internal-backend-worker
+  CIRRUS_MASTER_URL: "https://${HOSTNAME_CIRRUS_INTERNAL:?required}"
+  # secret: CIRRUS_API_TOKEN
+
+x-env-graylog-gelf: &env-graylog-gelf
+  GRAYLOG_HOST: "${GRAYLOG_HOST:?required}"
+  GRAYLOG_PORT: "${GRAYLOG_PORT:?required}"
+
+x-env-worker-thumb: &env-worker-thumb
+  PROCESSING_QUEUE: "${PROCESSING_QUEUE:?required}"
+  SHARED_DIR: "${SHARED_DIR:?required}"
+  # Optional. Empty or unset: the image's default, set here because the code takes an empty value as it is.
+  WORK_DIR: "${WORK_DIR:-/app/media/workdir}"
+  # 'combined' = updates over sb and api; 'api' = updates over api only
+  # also see x-env-sbs-outgoing for Service Bus outgoing configuration
+  STATUS_UPDATE_MODE: "${STATUS_UPDATE_MODE:?required}"
+
+x-env-sbs-outgoing: &env-sbs-outgoing
+  # outgoing Service Bus configuration for STATUS_UPDATE_MODE=combined
+  SBS_QUEUE_OUTGOING: "${SBS_QUEUE_OUTGOING:?required}"
+  # secret: SBS_CONN_EXTERNAL
+
+# Per service, so in no group: the huey queue URLs. Each is backend-redis over the service's own redis network,
+# as the service's own Redis user (envs/redis_users.tmpl.yaml).
+#   secret: HUEY_REDIS_URL__API | __QUEUE | __WORKER    as env var HUEY_REDIS_URL
+#   secret: HUEY_REDIS_URL_SPECIAL__API | __QUEUE       as env var HUEY_REDIS_URL_SPECIAL
+#     only used if SPECIAL_QUEUE_ENABLED=True (defaults to off); the worker has none
+# Also per service: worker-thumb's own Sentry DSN, in place of RAVEN_DSN.
+#   secret: RAVEN_DSN__WORKER                           as env var RAVEN_DSN
+
+# common configuration for logging
+x-logging: &gelflogging
+  driver: "gelf"
+  options:
+    gelf-address: "${GELF_ADDRESS:?required}"
+    tag: '{{index .ContainerLabels "com.docker.swarm.service.name"}}/${GELF_ENV:?required}'
+
+# One network per allowed flow: services that share no network cannot reach each other.
+networks:
+  # Created on the swarm before the stacks start (shared with the lb stack):
+  # Traefik -> backend-app; a normal overlay, so it is also backend-app's outbound route
+  web-backend-app:
+    external: true
+  # worker-thumb -> Traefik (-> backend-app); created with --internal
+  internal-backend-worker:
+    external: true
+  # Traefik -> backend-redis, for temporary admin access; created with --internal
+  web-backend-redis:
+    external: true
+
+  # backend-redis and one client each; internal, so no outbound route through them
+  internal-backend-redis-app:
+    driver: overlay
+    internal: true
+  internal-backend-redis-queue:
+    driver: overlay
+    internal: true
+  internal-backend-redis-thumb:
+    driver: overlay
+    internal: true
+
+  # Outbound only (database, Dart API, Sentry, Slack, Graylog, InfluxDB, Vigil, Service Bus, Blob storage); one member each
+  egress-backend-queue:
+    driver: overlay
+  egress-backend-thumb:
+    driver: overlay
+
+# Created on the swarm before the stack starts, each under a versioned name (see "Secrets" at the top)
+secrets:
+  # the Redis config, from envs/redis.sops.conf (decrypted); its `aclfile` names the users file below
+  secfile_redis:
+    external: true
+    name: "${SWARM_SECRET__secfile_redis:?required}"
+  # the Redis users (ACL file), rendered from envs/redis_users.sops.yaml (decrypted) with envs/redis_users.acl.j2
+  secfile_redis_users:
+    external: true
+    name: "${SWARM_SECRET__secfile_redis_users:?required}"
+  # one per key of the environment's secrets file
+  RAVEN_DSN:
+    external: true
+    name: "${SWARM_SECRET__RAVEN_DSN:?required}"
+  DART_API_KEY:
+    external: true
+    name: "${SWARM_SECRET__DART_API_KEY:?required}"
+  DATABASE_URL:
+    external: true
+    name: "${SWARM_SECRET__DATABASE_URL:?required}"
+  SECRET_KEY:
+    external: true
+    name: "${SWARM_SECRET__SECRET_KEY:?required}"
+  SLACK_HOOK_URL:
+    external: true
+    name: "${SWARM_SECRET__SLACK_HOOK_URL:?required}"
+  GRAYLOG_AUTH:
+    external: true
+    name: "${SWARM_SECRET__GRAYLOG_AUTH:?required}"
+  INFLUXDB_PASSWORD:
+    external: true
+    name: "${SWARM_SECRET__INFLUXDB_PASSWORD:?required}"
+  VIGIL_TOKEN:
+    external: true
+    name: "${SWARM_SECRET__VIGIL_TOKEN:?required}"
+  CIRRUS_API_TOKEN:
+    external: true
+    name: "${SWARM_SECRET__CIRRUS_API_TOKEN:?required}"
+  # outgoing Service Bus connection for STATUS_UPDATE_MODE=combined
+  SBS_CONN_EXTERNAL:
+    external: true
+    name: "${SWARM_SECRET__SBS_CONN_EXTERNAL:?required}"
+  # per service: the huey queue URLs (see "Per service" above)
+  HUEY_REDIS_URL__API:
+    external: true
+    name: "${SWARM_SECRET__HUEY_REDIS_URL__API:?required}"
+  HUEY_REDIS_URL_SPECIAL__API:
+    external: true
+    name: "${SWARM_SECRET__HUEY_REDIS_URL_SPECIAL__API:?required}"
+  HUEY_REDIS_URL__QUEUE:
+    external: true
+    name: "${SWARM_SECRET__HUEY_REDIS_URL__QUEUE:?required}"
+  HUEY_REDIS_URL_SPECIAL__QUEUE:
+    external: true
+    name: "${SWARM_SECRET__HUEY_REDIS_URL_SPECIAL__QUEUE:?required}"
+  HUEY_REDIS_URL__WORKER:
+    external: true
+    name: "${SWARM_SECRET__HUEY_REDIS_URL__WORKER:?required}"
+  # per service: worker-thumb's own Sentry DSN
+  RAVEN_DSN__WORKER:
+    external: true
+    name: "${SWARM_SECRET__RAVEN_DSN__WORKER:?required}"
+
+services:
+  backend-app:
+    image: "${IMAGE_CIRRUS_API__A:?required}"
+    environment:
+      <<:
+        - *env-common
+        - *env-cirrus-api-common
+        # backend-app specific environment variables
+        - *env-backend-app
+    # the secrets loader, then the image's own start command
+    command: ["bash", "-c", *load-secrets, "load-secrets", "./deploy/docker/web-entrypoint.sh"]
+    secrets:
+      # Do not set uid/gid/mode: this container runs as root. Only change if its user becomes non-root.
+      # x-env-common
+      - RAVEN_DSN
+      - DART_API_KEY
+      # x-env-cirrus-api-common
+      - DATABASE_URL
+      - SECRET_KEY
+      - SLACK_HOOK_URL
+      - GRAYLOG_AUTH
+      - INFLUXDB_PASSWORD
+      # backend-app specific
+      - source: HUEY_REDIS_URL__API
+        target: HUEY_REDIS_URL
+      - source: HUEY_REDIS_URL_SPECIAL__API
+        target: HUEY_REDIS_URL_SPECIAL
+    stdin_open: true
+    tty: true
+    networks:
+      - web-backend-app
+      - internal-backend-redis-app
+    hostname: '{{.Service.Name}}-{{.Task.Slot}}'
+    deploy:
+      mode: replicated
+      replicas: 1
+      labels:
+        - traefik.enable=true
+        - traefik.http.services.backend-app.loadbalancer.server.port=9050
+        - traefik.swarm.network=web-backend-app
+        # One router per hostname, each only on the entry point of the load balancer frontend that serves it (see lb.yaml).
+        # Hosts that do not match a router on an entry point receive a cert via SNI, or the default cert, but a 404 for content.
+        # Internal hostname: the internal load balancer, and worker-thumb inside the swarm. Its certificate comes from
+        # the resolver set on this entry point.
+        - traefik.http.routers.backend-app.rule=Host(`${HOSTNAME_CIRRUS_INTERNAL:?required}`)
+        - traefik.http.routers.backend-app.entrypoints=https
+        - traefik.http.routers.backend-app.service=backend-app
+        # External hostname: frontend 1 of the public load balancer only, through the WAF where there is one.
+        - traefik.http.routers.backend-app-external.rule=Host(`${HOSTNAME_CIRRUS_EXTERNAL:?required}`)
+        - traefik.http.routers.backend-app-external.entrypoints=https-external
+        - traefik.http.routers.backend-app-external.service=backend-app
+        # Its certificate, per environment: tls.domains replaces the domain taken from the router rule, and
+        # HOSTNAME_CIRRUS_EXTERNAL_CERT_CN (values file) is one of
+        # - the value of HOSTNAME_CIRRUS_EXTERNAL: the hostname gets a certificate of its own.
+        # - the value of HOSTNAME_CERT_DEFAULT: no certificate is issued for the hostname, and it is served Traefik's
+        #   default certificate, set in lb.yaml. For where none can be issued: the hostname is not in the ACME zone,
+        #   and a WAF in front may redirect ACME HTTP-01 requests and terminate TLS-ALPN-01 requests itself.
+        #   The WAF tolerates mismatched certs in legacy "non-SNI" mode.
+        - traefik.http.routers.backend-app-external.tls.certresolver=dnsresolver
+        - traefik.http.routers.backend-app-external.tls.domains[0].main=${HOSTNAME_CIRRUS_EXTERNAL_CERT_CN:?required}
+    logging:
+      <<: *gelflogging
+
+  # Cirrus periodic tasks (monitoring mainly)
+  backend-queue:
+    image: "${IMAGE_CIRRUS_API__Q:?required}"
+    # the secrets loader, then the queue's start command
+    command: ["bash", "-c", *load-secrets, "load-secrets", "./deploy/docker/queue-entrypoint.sh"]
+    environment:
+      <<:
+        - *env-common
+        - *env-cirrus-api-common
+        # backend-queue specific environment variables
+        - *env-vigil
+    secrets:
+      # Do not set uid/gid/mode: this container runs as root. Only change if its user becomes non-root.
+      # x-env-common
+      - RAVEN_DSN
+      - DART_API_KEY
+      # x-env-cirrus-api-common
+      - DATABASE_URL
+      - SECRET_KEY
+      - SLACK_HOOK_URL
+      - GRAYLOG_AUTH
+      - INFLUXDB_PASSWORD
+      # x-env-vigil
+      - VIGIL_TOKEN
+      # backend-queue specific
+      - source: HUEY_REDIS_URL__QUEUE
+        target: HUEY_REDIS_URL
+      - source: HUEY_REDIS_URL_SPECIAL__QUEUE
+        target: HUEY_REDIS_URL_SPECIAL
+    stdin_open: true
+    tty: true
+    networks:
+      - internal-backend-redis-queue
+      - egress-backend-queue
+    hostname: '{{.Service.Name}}-{{.Task.Slot}}'
+    logging:
+      <<: *gelflogging
+    deploy:
+      mode: replicated
+      replicas: 1
+
+  # This worker only handles thumbnails.
+  # Layout preflights, pdf preflights and separations are done on Macs,
+  # on workers installed manually and kept under supervisor.
+  worker-thumb:
+    image: "${IMAGE_CIRRUS_WORKER:?required}"
+    environment:
+      <<:
+        - *env-common
+        # worker-thumb specific environment variables
+        - *env-cirrus-master
+        - *env-sbs-outgoing
+        - *env-graylog-gelf
+        - *env-worker-thumb
+    # the secrets loader, then the image's own start command
+    command: ["bash", "-c", *load-secrets, "load-secrets", "honcho", "-f", "Procfile.docker", "start"]
+    secrets:
+      # Do not set uid/gid/mode: this container runs as root. Only change if its user becomes non-root.
+      # x-env-common (its RAVEN_DSN is RAVEN_DSN__WORKER, below)
+      - DART_API_KEY
+      # x-env-cirrus-master
+      - CIRRUS_API_TOKEN
+      # x-env-sbs-outgoing
+      - SBS_CONN_EXTERNAL
+      # worker-thumb specific
+      - source: HUEY_REDIS_URL__WORKER
+        target: HUEY_REDIS_URL
+      - source: RAVEN_DSN__WORKER
+        target: RAVEN_DSN
+    stdin_open: true
+    volumes:
+      # The VM's /mnt: its temp disk, or a plain folder on the OS disk on a size without one. It exists on every
+      # size, so the mount always starts (swarm does not create a missing bind source). WORK_DIR and SHARED_DIR
+      # point into it (values.tmpl.yaml). Nothing is shared between replicas: each task has its own folder.
+      - /mnt:/mnt
+    # dns:
+    #   - 1.1.1.1
+    tty: true
+    networks:
+      - internal-backend-worker
+      - internal-backend-redis-thumb
+      - egress-backend-thumb
+    hostname: '{{.Service.Name}}-{{.Task.Slot}}'
+    logging:
+      <<: *gelflogging
+    deploy:
+      mode: replicated
+      # for prod: replicas: 4
+      replicas: 1
+
+  # Task queue backend for Cirrus API
+  backend-redis:
+    image: "${IMAGE_REDIS:?required}"
+    # --port ${REDIS_INTERNAL_PORT}: non-standard port; arguments after the config file override it. e.g. --port 6379
+    command: redis-server /run/secrets/secfile_redis --port ${REDIS_INTERNAL_PORT:?required}
+    stdin_open: true
+    tty: true
+    secrets:
+      # the Redis config; readable only by the redis user of the image
+      - source: secfile_redis
+        uid: '999'
+        gid: '999'
+        mode: 0400
+      # the Redis users, at the path of the `aclfile` setting of the config: /run/secrets/redis_users.acl
+      - source: secfile_redis_users
+        target: redis_users.acl
+        uid: '999'
+        gid: '999'
+        mode: 0400
+    networks:
+      - internal-backend-redis-app
+      - internal-backend-redis-queue
+      - internal-backend-redis-thumb
+      - web-backend-redis
+    logging:
+      <<: *gelflogging
+    deploy:
+      mode: replicated
+      replicas: 1
+      # TEMPORARY ADMIN ACCESS ONLY: routes Traefik's `redis` entry point (TLS, port ${REDIS_TRAEFIK_PORT}) to Redis.
+      # - Keep these labels commented out except during an admin session.
+      # - Must be used with a corresponding temporary NSG rule (admins to port ${REDIS_TRAEFIK_PORT}), for defence-in-depth.
+      # - Access is through frontend 2 of the public LB only (admins), never another frontend or the ILB. It maps a port
+      #   of its own to ${REDIS_TRAEFIK_PORT}: the client uses the load balancer's port.
+      # These are service labels: adding or removing them does not restart Redis.
+      # Client: redis-cli --tls --sni ${HOSTNAME_CIRRUS_REDIS} -h ${HOSTNAME_CIRRUS_REDIS} -p <the load balancer's port> --user <admin user> --askpass
+      # labels:
+      #   - traefik.enable=true
+      #   - traefik.tcp.routers.backend-redis.rule=HostSNI(`${HOSTNAME_CIRRUS_REDIS:?required}`)
+      #   - traefik.tcp.routers.backend-redis.entrypoints=redis
+      #   - traefik.tcp.routers.backend-redis.tls.certresolver=dnsresolver
+      #   - traefik.tcp.services.backend-redis.loadbalancer.server.port=${REDIS_INTERNAL_PORT:?required}
+      #   - traefik.swarm.network=web-backend-redis
