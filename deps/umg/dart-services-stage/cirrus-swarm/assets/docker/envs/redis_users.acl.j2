@@ -1,0 +1,11 @@
+{#- Renders the Redis ACL file from `redis_users` (redis_users.tmpl.yaml): one `user` line per user and nothing else.
+    `u.get('keys', [])`, not `u.keys` or `u['keys']`: for a user without keys those give the `keys` method
+    of the mapping. -#}
+{%- for u in redis_users -%}
+user {{ u.name }} {{ 'on' if u.enabled else 'off' }}
+{%- if u.password_sha256 is defined %} #{{ u.password_sha256 }}{% endif %} resetchannels
+{%- for c in u.get('channels', []) %} &{{ c }}{% endfor %}
+{%- for k in u.get('keys', []) %} ~{{ k }}{% endfor %} -@all
+{%- for c in u.get('commands', []) %} +{{ c }}{% endfor %}
+{{- "\n" -}}
+{%- endfor -%}
