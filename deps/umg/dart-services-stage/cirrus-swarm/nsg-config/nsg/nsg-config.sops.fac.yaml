@@ -1,0 +1,43 @@
+# Terraform will be unable to decode this file if it does not contain valid YAML
+# You can retain `---` (start of the document) to indicate an empty document.
+# TODO: replace 0000 - see comment by table.
+# TODO: remove a_i_fe3_... rule after cutover
+inbound_rules:
+    inbound_rules:
+        #ENC[AES256_GCM,data:xnSAscS7sEqq2naZI+KanMToiHuszCttuNob6XVFn+YtfDHZwl8ONwW278eEreAaopDdWqLc2wvYjhfwZ9u4Tmpnvrf1Jl+0T+/X685HbMY6FzxKm731pq8M2poL3eCD,iv:3gfSy/9gBzRxxjk1d0DQ9myHP0mB07i2uae9zCgt84g=,tag:wrQ2HhnS6WR2te0FotVE1Q==,type:comment]
+        #ENC[AES256_GCM,data:wl+mf4Ptf2gaOYJCR67PAHAa6GtevECATeuXWGWUum3nhbM1nB+SFQ==,iv:P/cL7cc+8ObXr2BBJGQ3BEr+PNUuy/9dKPVmOnhzZOY=,tag:uGp65ZrTcewBe/A06vFtgA==,type:comment]
+        #ENC[AES256_GCM,data:magSFk4oyvTWlK0zGNR/3GnSywj9zBtcAbeu5mv2qZn4mXONautixzvevc6S4bP8fghtDos=,iv:bhrSHFvhA7TeBSJCu6gTGVGo81rnyMrmtM6fkEWzdWA=,tag:bdmvGUEmaQw73tcNnmr70g==,type:comment]
+        rules_table: ENC[AES256_GCM,data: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,iv:S0pSBA73OyrCzBeImZF5cWIsuvczHdNSE3xLLJW8TyQ=,tag:s4VyJDz58MC+C4zhaNguew==,type:str]
+        associations:
+            subnets:
+                - ENC[AES256_GCM,data:EAT9,iv:8Zy7JbW5MzHeKaYZJIRggW9Ie2gQ/3ck0A/lRZh2dOc=,tag:BgXpyVDPUaR29r87arX49g==,type:str]
+outbound_rules:
+    outbound_rules_table:
+        rules_table: ENC[AES256_GCM,data:OErVortlcqlepXQy5MdN6slaWMO3nYeOuzs5B/88dqe11RDUV1XzWBjnxe30I9pr8W/citFWXU0C94YK8NyhwjG8kPl9ffF7NLAniZf5OdvKnZCXCaQlOXbZbb9V3AyxVz1T1boFqPjoJbFbKr5QfcJVbKrUqJLjzXxlBRlxp1QskDz5s313xB1sv93dL7x4O+5CuetH3z6eOUSJbvYE1NScCh6BNcCE6YWAPsaXw0eunMUoHNHCPChMdM+aiQ3zrqD+iAzqyupuYAWm1RIKbrUwk3gzsxHy2Na60zOrC6/IlwbOrp6x1u9jpSKkTrq/qWjtwD+wbK0xnbbEjphSVm28mU8ipFoY142L5Hig7QQiPToEuTttTBx2q2Vki6SgEqiDMn28E8D6OjInSw1yfpQt+Ln+KGQ/kypAcfY4+W4YVRP8GmdvnJa7Ig542XNtNZ7iaLVwGVr3M/pbhA8rdim7vd4Er9FuyDSEoZvrqXuN7MMR/v+c6oxJ/GS1/ATgbHw+0L0UOXBPw19pRWoRh+N64k96UApIyAnKeywdV59pOsjufnuDw+SxapEAe0VpnReoWLJ/IZKLYg0VemUpeQPspf4nF2aCwHz5VKAh0oKqX/yrS/GYuCFejB4tR2JLKK3TOr82xgCVEBG3xDRpXPjPUxO6qPqCYwg14vpzgYD6S9R71R06l2vV7ZFoIhfh0DBPfmABgFq2HZM1mtv6WCpkw2dGhe6oFJZiVusGO5ys8KLKGmERkuPYGd+U5C5aeEuesJgBvO4R9pUu+fgZnCxnXIUSaoX6xUcFBNFv8jLsN4C7vBKITmQKyVvhYOodEySYpb/zJ1U=,iv:d4oE+6/HQSGMIj0DkqRuRiLETunOJ2RUyskGX9by2kE=,tag:dwhgJX1o3RggjUu14KYUfg==,type:str]
+        associations:
+            subnets:
+                - ENC[AES256_GCM,data:osRK,iv:W1IvXS3MI6X92+YGCeuDDnJkxMCMjakeYCWXCrFNgkQ=,tag:c2x0fx/NUpDLt7pzWfl6xA==,type:str]
+sops:
+    lastmodified: "2026-12-16T13:26:14Z"
+    mac: ENC[AES256_GCM,data:iTEkDEMRxh0+jxmK60YneQYE1adI05OXeqN4c+KxfLpvTUYWCfbDSdJmzoeDLw9gMlnaDW5CGEf/8vFuNEn2qlSieKZL2N91rh2iYsRws7zhNg5Mrq7DvFMtx/3U4rqOsYwUC0g4P6Uv9O27rhLGa0q2y8fMR+tTdNPodu25m7Y=,iv:5gz6ebeEEMfdfuMadBdAJWCHkZcmCsEqWAEIO2k0bwE=,tag:6Nq7qbt0uCg7Xu1XQmXz9g==,type:str]
+    pgp:
+        - created_at: "2026-05-14T22:51:17Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hQGMA4KMO5ZgOOZwAQwAth4+UpgRxi3h0ePQRKruo6pZYwu2UWcNFSokG1SPGwUs
+            ydJQ4WB4TGxRnEjksvzgEtVgwp8mtu1ZrokDlNCzWchO+yiw8xuv/BkT2oFTcDVP
+            1QF6ytnSXt9ZC/0sIKnHJgElzqMzMnms4aBOznqijOTmM2robA1W9u/79aCoT+IE
+            NVSuJy7TZ/47qggAQLJOyfbBZMxlrHCGAp0P7EW9o7G3dflLHmEUdT6Q/84pOKr7
+            5ISEYstRXqkTIC3FyjXQiF29XkIHzVhPDyk/AcVVfdn+Iwy+xcmfnEjHs7D+/1ym
+            uBL7On2n2ZnCP9ZQ5zExmshY/5N2GjJbIKTJC4psQi3CU/IWHAhCDUwI7W4ohoDg
+            gbFvLudJyZvQli87WscPslEVIfg/WwjPFvPKhyot1808pi1HUcsfPQLejEDhiXQZ
+            scgF72cQuRPLD2qZrfWceEoG4avSi9iQLbmtoVHGMcnFtIbxkSl/fXW9Q//UUSwb
+            IQob1Ps7TALb7hs+8Ddj0lwBrX4PL+bazS4LRRObB+HaxHVPNSTAcaeKjaYjcRYR
+            x5KcjfyTUvZ6Okx/o2+CM/5RB1mVBLWwCb/MIGHPi6bKuC2fYQaPuDmksw9RlAEy
+            QYgvxBZBsGd8ELNKRA==
+            =D1mg
+            -----END PGP MESSAGE-----
+          fp: E751B57856FF4B3B7B4C7F5F3E041E30885ADDC3
+    encrypted_regex: ^.+$
+    version: 3.12.1
