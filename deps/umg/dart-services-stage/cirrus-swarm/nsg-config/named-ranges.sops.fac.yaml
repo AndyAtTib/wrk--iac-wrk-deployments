@@ -6,9 +6,6 @@ snet_vms:
 snet_wcfrole:
     - description: ENC[AES256_GCM,data:dZjCu01TJLhK0sA6lwJEx+Bj1c4h+HMFs6DyLYKW9n95rFx33Snoexs=,iv:tCgp1Qf0DppwjvXn5WKFqxQnzUrkPh6Lt176nCE25sQ=,tag:4ZGcwMCCqQsQWaLepmR8Jw==,type:str]
       value: ENC[AES256_GCM,data:c7+mzljXb1pdBZbR,iv:Hufoi7SJh7lyicfBFZM2OOfg5vXRjjiyaOC2WZVzMkQ=,tag:ds4wFjCZ2tucdsWYYGwPPw==,type:str]
-drtmvc:
-    - description: ENC[AES256_GCM,data:QYsiHS6Utf22dfIM0kZpsx1mlZTD77itCTlVoyWRBw==,iv:75nmHjLUoTw+ThC68uZqmzAqFgBiicJa+nlSbYn9F5Q=,tag:jfaO+cIeaJf6Kq1zJzUlzw==,type:str]
-      value: ENC[AES256_GCM,data:fGbqXENk8V7q06vVv5k=,iv:CH6x7mpRLzL2BSw8GQvDhyq+/wrNQXhmrkb987R6Oyc=,tag:7dpvGXgrcEDtg9237oHH6w==,type:str]
 traefik_admins:
     - description: ENC[AES256_GCM,data:RBmD8DJjnETMzdq2On8I,iv:UePIzfNNKc7x935eY4bIMqD3G3vyYK/BKO4jRCJSp/s=,tag:6osuNmfWi9zSlv3hGgRQ8Q==,type:str]
       value: ENC[AES256_GCM,data:nHMWBIHWl9rjo0shitQ=,iv:E+7BqSsmNpUzFQ3gw6Hx8iwbh95A+NeoD8VzQ0LvN0g=,tag:zpeVPfMJCpWjJ5xE0scJgg==,type:str]
@@ -80,8 +77,8 @@ umg_scan:
     - description: ENC[AES256_GCM,data:Oio8PuhXOml0,iv:D+TQLQb+gzKSuHUL21TLGmGGBV4yLNOviMqJfIQH4Lo=,tag:Gu7G+Cm3HXJVrZXrcrp7sw==,type:str]
       value: ENC[AES256_GCM,data:GP54rjTa0uSfOTvIiRy0,iv:Lb0HT+9MlSCLijcmD8HQjHBmWgXuMfe0JFJC0L8iqIk=,tag:qQbU4E93GfWNalGMN9GNIQ==,type:str]
 sops:
-    lastmodified: "2026-12-16T13:26:37Z"
-    mac: ENC[AES256_GCM,data:KkxoMrypgWOWIKpo902QGl//hAupGjAVzrl0VJHRzDUZEblwGa/Of8uUVvmepGELSTJGPS/523sghIn7GAzusgQOWWTQvZz0yhoTy/PuCQl2v2klmlsPz1kZ8OJd3s02cyBLJph0V4S+Sm/pZbiDjZ9x44s9/jCrk/URXHICYro=,iv:bvPplQraV8aMBJXxmG8pI5xe9tXNuMkVQsvtvajCo0o=,tag:nZO4eVgnqxtOic9AE8c6tw==,type:str]
+    lastmodified: "2026-12-16T23:23:11Z"
+    mac: ENC[AES256_GCM,data:Js9ej/Bt0IJBg8AvI3A4XxxozxH+l+D2KWEjzrYa5nWkpCVHhc6cy4hIy6Zg6AL83m/FsENM95ZsVeQCM90d6mSL9UN3xnDrat3VPZa7h5bK8F3i2fY38vtqN/yKGc7Oacgi2E44X6i3St44ZqO0gzp4g2p/I2qllUquXkVhupM=,iv:Lg494L9nONyAvcMRbdqnL9uC9vbrYabZcAcGcyYQjm8=,tag:luYkXJG8v6lQc3G613MWdQ==,type:str]
     pgp:
         - created_at: "2026-05-14T22:51:16Z"
           enc: |-
