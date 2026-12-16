@@ -73,12 +73,12 @@ records:
     - zone_def: ENC[AES256_GCM,data:2yPebfz19ERDpE1R47mm8hmpzbWTeSqSe7FGmYb12gvzW81991jQUYvg+ZxqXp8zvcBzt2yk0aOQfW5U4V0kJRLNlaNSwKM=,iv:sffmvAh18m+pR7B8aoFxhT3KLRl5X1GTdvrpAgmvKLQ=,tag:XO1amGYrwO+swMTwQmNvMQ==,type:str]
     - ENC[AES256_GCM,data:6r/LoOokKhrQVyuSm8b2YvaXyPE=,iv:Omq1QvM7ttGQHOJG1TxJNrEILSnB4lFNQ+OQGHM5ZjQ=,tag:njuCH+Zlup7QPWprZ4nEsw==,type:comment]
     - ENC[AES256_GCM,data:h767QHybs1gQAkCCf6J8QlBFtbt1gW8io/O+GVjfFwicDb4dF6HI6OLb/AuGTNrmq7L+i3Zdv7S2QUZTUwEoQOs05Q==,iv:V7ii7LzkW8e7QUmFlgrh5kf9/9byHOwN5ruffG/t6LQ=,tag:tyXmGZoa9a6DCLOXaBn2aA==,type:comment]
-    - zone_def: ENC[AES256_GCM,data:B8uVKY500ig0PfvSKaeF5K1CgTNM2q8ppL+riWhNwe6568GUKc6Kj2EixU6OUROmJNmt,iv:OK8zWND1kpwEUkV2c9LwVh7ne47K+9mvyxkr9WTxgxA=,tag:Zg+GO/gB+M5TaOZNwy12Kg==,type:str]
+    - zone_def: ENC[AES256_GCM,data:TcmJd6v75I/i6ZxvDNpMIBUVdH59TUIvJOV9vDY8a849b8Q8oTWl2LW44CTDnpX2Zp7eXyM=,iv:pL3l94cr48f+9OAUFjIQE0F1NsLByNGM5oVJBSTNimo=,tag:5qLGThcK7q+CT6+X3jTNkw==,type:str]
     - ENC[AES256_GCM,data:AqNw8915HU9s7dQVqObMXSeADEGTyW4w2up+hYKQSFly9bKOokLoWlcAHQ==,iv:kfZRCd482zmaVEs7bummuJhL0x4FdDmPovDfF0jujB0=,tag:soNby1x3Upg1lCpP7PY7JQ==,type:comment]
     - ENC[AES256_GCM,data:NcZ0UnKKCtBDLuRLd3p5V+dhUDsCL0GSXCAPUEsdUWcnAq6A5Lg=,iv:6hJJr1k/JrpmMjp3gSGxDTeDbCdzwPULNmlhQiAAGFk=,tag:mMRDwWLJ0V4bnN/txEzZKQ==,type:comment]
-    - zone_def: ENC[AES256_GCM,data:dsa0fQgvmRio+FuNpIdlcn2oOvJeVYSfxIqAQKQWlxuZiqBdiqZn4Z+ZV1U=,iv:KeBaAjbZix7j5X+c1CWEPRuDFlEHXyGOQJLzK3avVUQ=,tag:mxSRmwaKLulC3iHXn0Z9Pw==,type:str]
+    - zone_def: ENC[AES256_GCM,data:jqfaM5vUveQZICGZxEvLM3l8zhnjsQux6CrHgP01lK9jEhXwvTm61FOC7U9T1A==,iv:M5IKVryUgyZVe/HVnjAfFwMQmqI1uRYFZborzuobieA=,tag:TF8fsO408wmjKxPipKT/Mg==,type:str]
     - ENC[AES256_GCM,data:d6Qj2UKJHrirxkwSV6M5ufwigXmI6wlb3n0hi/qCZ8ANIEso,iv:CN4Wfx1ZHDxTQ/KqKCtEEpzLQmOwUR22ciPStXwCBp4=,tag:ANTt8HhxjBEmr3mLyyU0tQ==,type:comment]
-    - zone_def: ENC[AES256_GCM,data:O2qxOWOguj1lSgXNEvd1gNKwli+BXBrbdm11F28GlAX1aqNQa+pe3enqx+M=,iv:xuV2kHBb8soqkIgdeGT/8S6jFBs1pROSQkkXV88H4wo=,tag:28HOL9lqCt9CUzydi9wX/g==,type:str]
+    - zone_def: ENC[AES256_GCM,data:CBUBpCA+u1if3gO+mNPEqiXOtfTYYbdFqGyjHmkcatrVPaGWu/FYUenDyxNGcQ==,iv:FYbrbmLKlmQ/Jb9tSR4A26Lvc33hrwlCli0z2TaTKMY=,tag:0gvuJSrBcfI4rlasYJo/5w==,type:str]
     - ENC[AES256_GCM,data:lS4QU+IlenOS9OknXrEq4cKPuOJL21pg5bXkwWEkRwzpT6yNEVYZVwwcIn7kYQvTDWrfe5+r4U3sJRqZlQ==,iv:C2Fp5g1M4G4xawVJpi4lsTuqhsS7e4J0eAQx5QIzeQA=,tag:Rs3vqli9D5SEwoGXENU3jQ==,type:comment]
     - zone_def: ENC[AES256_GCM,data:89hU0XHS2TRN6LSDuAh0OEJDws6BZj87a/sHuY2AQ7LE6HFxfpULkRcj6vAQ3txK+9q/KiXecUdyULOO5UcQ4nJHkKAuDIhkitqgQtGH9wbJfQh3tQQM+yTk0w==,iv:pMouaIXCUgLfOZqx5I9wt1r+7BbQMwtx/ickdWoMRuU=,tag:Q7lzjJjr84D53tyiZYOj9g==,type:str]
     - zone_def: ENC[AES256_GCM,data:m6BjGLnoCLaq1hqZuVLktsS8LbD736mC9j68/onnfWC0+g1Pjnumv0n7pXuurh/WV/mfGgoVC+sum7GwetxbIErUyDjP0bAb6iXHbBzfDH7AxlYEQPp1Jkg=,iv:7flqAtnODZe0I1qSlGYszIs0tujjFY40OgZeRAoKLyU=,tag:pqxSWdpjpA0HXPqHEby9EQ==,type:str]
@@ -160,8 +160,8 @@ records:
     - zone_def: ENC[AES256_GCM,data:Uq/OuCNtV64D2KAAlw7NF1iDWmfkkg4qIIL3aBN95hJ1g1t3lwUavY/ZfTQqvvoSkKGKfVzDyJiB7hz7MlItZ753s3vxcoY+i0nJ2OXbYXcsnQAv6eMij+FJCV/J56+qzaJa9Jevrngm,iv:KwlBPB/ANCHC2oPSQibx31R98N3oXNV8N53urJeRDRI=,tag:TKrkAfzUut6W9axODlDpGQ==,type:str]
     - zone_def: ENC[AES256_GCM,data:/niWcRuGPUjoYbbgFdu+qtbT8/OgzGmH/Ef9nILxmR4kQt7qF1IpXcMUi0pa7lJBzo7m7I/SfzJ79Zi1M2MIksyO5IjnBiNnQ7azTEubll09F5SkDIPELBPh+IKGzVy7TxhWh2Y7xIvwhYwiyHz8XpoWo0egp44Dpw==,iv:2etqe1X6b5vw0NH2foj/76p9KjOTv+F0G9mgREC0kHE=,tag:HHSIYt6Mc7iyFwcSkxjUKw==,type:str]
 sops:
-    lastmodified: "2026-12-16T18:41:23Z"
-    mac: ENC[AES256_GCM,data:MvcekFqPTrxdVE77l6Z4s0eB1+0l7f1LPpFyB7/w7aJMsrUxh+5qSHkb5+RMHhumdGv+w13WGAfLOFeEanR3MjNevKvOvMqivksm4nsxnTqC+ZEll9hQnRkYZG8jwFjtiNcLKJcimau+W7bVXM6dPM0MQORXLgrRlDC1DNi0fh4=,iv:hneh/+DBR3VJNVdUf1NKsX+pus9Rr9DPgJgeoeQYJws=,tag:pkOlJDtw//oONFLl6rCJHg==,type:str]
+    lastmodified: "2026-12-16T23:37:20Z"
+    mac: ENC[AES256_GCM,data:1l01IVYe2cXVczJum7IX1i3z+FCZqlV60FTl8Aq7StPkOzo4+1u0Pmsf3BcHimumdgOPsgq9uN85uZKxYLrf3yhMkkxCZvdo6rrCBuESNIYyLCVRNgEBrfgGdT4USgP6ifXYqsUf//u0CIGysBnOwvTF9/41HawoNZXZ/JaJBvU=,iv:9wQv+iE+cyc3bmvh8aBk0VANbi8rdLqNCrNUnl41WHI=,tag:YOOhhVY3DsmH2kp6tEdWQw==,type:str]
     pgp:
         - created_at: "2026-05-14T22:08:04Z"
           enc: |-
