@@ -113,8 +113,8 @@ services:
       - TRAEFIK_DASHBOARD_USERS # the dashboard's basic auth users file
     deploy:
       mode: replicated
-      # one replica only: the ACME account file is in a folder of the manager node
-      replicas: 1
+      # 0 or 1, never more: the ACME account file is in a folder of the manager node
+      replicas: "${REPLICA_COUNT__TRAEFIK:?required}"
       placement:
         # the swarm provider reads the swarm API through docker.sock, which only manager nodes serve
         constraints:

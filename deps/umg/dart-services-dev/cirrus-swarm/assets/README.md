@@ -149,6 +149,7 @@ Copy each template to its `*.sops.*` name, replace every `{{NAME}}`, and encrypt
   | Images | `IMAGE_TRAEFIK`, `IMAGE_CIRRUS_API__A`, `IMAGE_CIRRUS_API__Q`, `IMAGE_CIRRUS_WORKER`, `IMAGE_REDIS` | step 1 |
   | Hostnames | `HOSTNAME_CIRRUS_EXTERNAL`, `HOSTNAME_CIRRUS_EXTERNAL_CERT_CN`, `HOSTNAME_CIRRUS_INTERNAL`, `HOSTNAME_CIRRUS_LB_SWARM`, `HOSTNAME_CERT_DEFAULT`, `HOSTNAME_CIRRUS_REDIS` | step 1 |
   | Ports | `REDIS_INTERNAL_PORT`, `REDIS_TRAEFIK_PORT` | step 1 |
+  | Replicas | `REPLICA_COUNT__TRAEFIK`, `REPLICA_COUNT__API`, `REPLICA_COUNT__QUEUE`, `REPLICA_COUNT__WORKER`, `REPLICA_COUNT__REDIS` | `"1"` each; the worker more for load; traefik, queue and Redis 0 or 1 (`values.tmpl.yaml` says why) |
   | Shared by API and worker | `PYTHONUNBUFFERED`, `RAVEN_ENV`, `DART_API_URL` | the environment's Sentry name and Dart API |
   | API | `DJANGO_SETTINGS_MODULE`, `BUILD_LABEL`, `DART_FRONT_URL`, `SITE_URL`, `CORS_ORIGIN_ALLOW_ALL` | the image (settings module), the release, the environment's URLs |
   | Monitoring | `GRAYLOG_URL`, `INFLUXDB_DATABASE`, `INFLUXDB_DISABLED`, `INFLUXDB_HOST`, `INFLUXDB_PORT`, `INFLUXDB_USER`, `VIGIL_NODE_ID_QUEUE_STUCK`, `VIGIL_NODE_ID_ZOMBIES`, `VIGIL_PROBE_ID`, `VIGIL_URL` | the Graylog, InfluxDB and Vigil set-up of the environment |
