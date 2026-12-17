@@ -1,7 +1,7 @@
 deployment_name: dsd-cirrus-swarm
 configs:
-    description: 1.7.0-alpha.95+Branch.develop.Sha.4892c48f5eb39d74163a2238ef6aa46844267ef6
-    version: 4892c48f5eb39d74163a2238ef6aa46844267ef6
+    description: 1.7.0-alpha.113+Branch.develop.Sha.f37f972885c6cb58ff9f97d5b789ecdbb053c0cb
+    version: f37f972885c6cb58ff9f97d5b789ecdbb053c0cb
 layers:
     "1":
         config: az/c-cirrus-docker-vm
@@ -12,8 +12,8 @@ layers:
         apply_args:
             e: layer01
 sops:
-    lastmodified: "2026-12-15T14:55:13Z"
-    mac: ENC[AES256_GCM,data:8xFp+bpS8eOAEy21oVTHIBFbZTxBQz/1kYhY0E7T6xS1KdzEzxul1VTNwaSfFf/eCl+77P6J4tgO/hpMeZDcC4tcjW+6TCI3+Xws6YfoGi/5wvseQ0kgx6WApu0TAyV3JpLKipyR5VCk8xHZZHHQokUhVtxaZcbRNrsUxC7phpc=,iv:1//b9FToCb3Ca8UGtcAV5OtWZ+cNxnJg+hamyjD+3LU=,tag:Ri5OaCFOemU3AVwJ9V8IFg==,type:str]
+    lastmodified: "2026-12-17T16:46:24Z"
+    mac: ENC[AES256_GCM,data:Ai/uLX14/gUyCll3SrgDWN+dOUyNC4M8/0mxKpKjgGGmQ7z9J3wfs6XNvGLHOFJ+SvCNa6ZuMM0pn/YXN7BcxlcS91DoQcZU9fwyoWq4rGw4/OyMmXVbcR/5lQ7EhChfS0tH/mDJKRkXCXv8/QptWTOypd6js7QYMqUFPTQZ0J4=,iv:7iVW+YGqB0L+Xo2CVYV247P0Z+ztz3xydVyH8aNdri4=,tag:6HxO7lhAec8R8Xib8wZylg==,type:str]
     pgp:
         - created_at: "2026-05-14T23:05:25Z"
           enc: |-
