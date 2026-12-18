@@ -36,7 +36,8 @@ subnet_address_prefixes:
     - ENC[AES256_GCM,data:FTQBU23J/2UifB+IWA==,iv:G9Czly72O9TV8Q3l8b3gCGbcKpvXtfQDAxNGyoQylg0=,tag:QIUC62N90ufFmYjUnihlzg==,type:str]
 internal_lb_config: null
 nsg_config: null
-peering_config: null
+peering_config:
+    remote_vnet_id: ENC[AES256_GCM,data:X9mij0lxvkpGnyyC/ZrvWsJeKGq3PEIjQF+FepKx4rqNlRhlPK3OUIi38mTTqx6VT2FMFRZn6iSURmrOoP+HLcM7smfp9r+oUd6VhaoiRakXgUg7bmyHM8CZ2DS1kFizRg0Cm7GyOGmp091P5JpBvdrK/F8ysFoMM/qpHATv7TpxQIwFgtgm2RL8XFfOEHmb/lbkIkXc/p98leZw,iv:JEbpOBELDcK8NqIJF7+M3A5vPyAOAv8cOSC09Sc210c=,tag:7k42jZ/Hvq1UuoaCgU+bqw==,type:str]
 #endregion Network Inputs
 #region Storage Inputs
 storage_blob_owner_principal_ids: []
@@ -85,8 +86,8 @@ naming:
         - ENC[AES256_GCM,data:1jV8,iv:jM23on+9hM33sKWb6VoMTokjGP5ZS2Halon1lOqc+Mc=,tag:Qn0ebL/Hta1/mEr//UA0pw==,type:str]
 #endregion Naming Inputs
 sops:
-    lastmodified: "2026-11-10T10:15:36Z"
-    mac: ENC[AES256_GCM,data:a1ylN1/KQA4UzgkQCpFxfCwQXGNV7btE4v2ulVF4FmjyQU6U5SsWsYo9E0yuuBjxu8TiTvzvdLdovnfWjd8eeVB5bJL0LUG70wf7sq85VrmOSYwBl8/FNm7sNwiFJm+PL0swNSI+hO+MgWL6jGA4/RxQ4dZTGI+G2glx8frbb9g=,iv:HGdnyTqUGV1vwGzUeACOucjPiAzb8MHytOZvYaqkvbk=,tag:OWjcMjK0qPCh6DQDvM3+jw==,type:str]
+    lastmodified: "2026-12-18T15:52:34Z"
+    mac: ENC[AES256_GCM,data:gjyyimaEy60oPlMbWbo/wOb6hiGn/FXvGrwIHvlnQl5du3V+WzQP9YOngV8Q1xY+/2GPnZfj5vvhot20wwl5ae/9czc69+R9ezOhiTXFXKRIYDDlpO5NtBxGlPiIzj+hyB4+VWgecrryQTjyYo/1yaVyzVBQjHbXewolc4s336Y=,iv:Sd26GFYHjOoKi/nsqqwDzMIl21xbD1ZY8zhtfzEKbNc=,tag:K7TlIWomoNK/RscrP7KCAw==,type:str]
     pgp:
         - created_at: "2026-05-14T23:22:25Z"
           enc: |-
