@@ -6,9 +6,6 @@ snet_vms:
 snet_wcfrole:
     - description: ENC[AES256_GCM,data:dZjCu01TJLhK0sA6lwJEx+Bj1c4h+HMFs6DyLYKW9n95rFx33Snoexs=,iv:tCgp1Qf0DppwjvXn5WKFqxQnzUrkPh6Lt176nCE25sQ=,tag:4ZGcwMCCqQsQWaLepmR8Jw==,type:str]
       value: ENC[AES256_GCM,data:KK9IzdfK/SzxXZusiA==,iv:i5c9U2jvDddzgWrvmGiJfRBOgFUFkckhLhEFnbUZp90=,tag:Kk5rmikvBfS/MShbWCZ9zQ==,type:str]
-drtmvc:
-    - description: ENC[AES256_GCM,data:hzX6V+Z8HPkEb7JCwwC4Y4RWmK+CYktgsfFhNPXBXA==,iv:5fWbLIa7OEDMKXictM9Qx1VbkydJN1cEsjQ71U0R3k0=,tag:Y4ei1hZF7lOOMs3z+9Mgvw==,type:str]
-      value: ENC[AES256_GCM,data:AbQ3D8QBIOAo8eBxr/k=,iv:9Jnn1rXCZ2TpiAK0ON+SsC85+pgomF1oHdO6hPRRSnU=,tag:r6vZhSTfYhCgKomA8JeIFA==,type:str]
 traefik_admins:
     - description: ENC[AES256_GCM,data:RBmD8DJjnETMzdq2On8I,iv:UePIzfNNKc7x935eY4bIMqD3G3vyYK/BKO4jRCJSp/s=,tag:6osuNmfWi9zSlv3hGgRQ8Q==,type:str]
       value: ENC[AES256_GCM,data:nHMWBIHWl9rjo0shitQ=,iv:E+7BqSsmNpUzFQ3gw6Hx8iwbh95A+NeoD8VzQ0LvN0g=,tag:zpeVPfMJCpWjJ5xE0scJgg==,type:str]
@@ -80,8 +77,8 @@ umg_scan:
     - description: ENC[AES256_GCM,data:Oio8PuhXOml0,iv:D+TQLQb+gzKSuHUL21TLGmGGBV4yLNOviMqJfIQH4Lo=,tag:Gu7G+Cm3HXJVrZXrcrp7sw==,type:str]
       value: ENC[AES256_GCM,data:GP54rjTa0uSfOTvIiRy0,iv:Lb0HT+9MlSCLijcmD8HQjHBmWgXuMfe0JFJC0L8iqIk=,tag:qQbU4E93GfWNalGMN9GNIQ==,type:str]
 sops:
-    lastmodified: "2026-12-18T12:23:50Z"
-    mac: ENC[AES256_GCM,data:b0389Igw6+02XkhqZFx5yrevCarQXTt2PhmDu28ZMJt2RUQRIDIVLsYgMrXvl0frWYGifGgEEgDDfRdUJjPN0vcs8Z9Wpw7wCHhloOudToYh/qsPcZxjyVGkyJqUNMjVWwSMQUu5QPOFos4lsSwdQzRY2j+MBh9WwEcHJTU4rDc=,iv:sTlYLGFeLd1Iot79l9OGFzNEwaDHZ7BEW9OdvQlm+rM=,tag:sISsvvfbzoZ8FpsdnZZrCQ==,type:str]
+    lastmodified: "2026-12-18T23:34:19Z"
+    mac: ENC[AES256_GCM,data:MkmybjuxZDA0cKPUdo77IeOFGaKXuEmnLs5RxPPGFPtn0Lykemd4SMn0D2XkpY8H7MKIqb2lB8tOcJHrEbWJ5TwZexG7hJAYQ9WJSFGLp/+yeqxdCrd5hLaI8YuW3kRTe70r/8V6IAS02Fc+5u/QCrlKpdgSikGzZ5a+j2XcQ8I=,iv:k8GQ06/t3zFXkdrhVx06gFyZoRCvwC5aPgBbeMpitH0=,tag:ev3c9Q+s4PNxIPJ5E1KzLA==,type:str]
     pgp:
         - created_at: "2026-05-14T22:51:16Z"
           enc: |-
