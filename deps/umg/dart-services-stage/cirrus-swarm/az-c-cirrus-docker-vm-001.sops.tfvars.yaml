@@ -92,7 +92,7 @@ private_dns_config:
 private_dns_link_config: null
 #endregion DNS Inputs
 #region VM Inputs
-vm_size: ENC[AES256_GCM,data:4oUIhAvnEvJB6hnm,iv:STRCu/uirjK7P4DZzGHUf/vNlk0677tlhLIva0oPmc0=,tag:TTyYQnoCfsZ9rJh5x3JWyQ==,type:str]
+vm_size: ENC[AES256_GCM,data:59+0VqKE3jSaXrJiYg==,iv:/dSTzzMFZ6WIgGGFZNtBJLF7S5S9vQQGsyaSVmkKDVY=,tag:XVqB8/R8/ABiuQuAKf24lQ==,type:str]
 vm_tags:
     deployed_os: ENC[AES256_GCM,data:aE/z25tuuXmRfA==,iv:9q6t8XerhZkRzEqwHFj8YCgGg5H++h+REV26adc0qK0=,tag:hwqPmW3Xc3G2QdHqNaM5Pg==,type:str]
 admin_username: ENC[AES256_GCM,data:2T0cxM/qTlur,iv:kFILl0HPGnxIW/iknoC8M497u+aFeFVyhVkGwwVjpMg=,tag:dJzARy4grI+Q8gifwjO+9w==,type:str]
@@ -145,8 +145,8 @@ vm_init_files:
 vm_init_manifest_file: ENC[AES256_GCM,data:0VyRtjBIRNwz9yWK9zLNVu+HEfZ9WHyXZ0ow1jth18YZeBxZzi0=,iv:5azlAvKo6uEkpP3MzK/GDDqUpIjPiuRHIVOGU0yT2FY=,tag:ixlOhud2r8NmQ3USdEnpoQ==,type:str]
 #endregion VM Init Files Inputs
 sops:
-    lastmodified: "2026-12-16T23:21:07Z"
-    mac: ENC[AES256_GCM,data:ednrZY7Ri+0c+7/U+xzUE3FZiaC/WOWZvQYvynhJIOoOOBuyxLQZJULX3GHnjIIrc97SsuB96TbUBOxnZjJnkBCsWoCJpWIqm5zuMhEjjIxNwpiWxXDhSRJ/Gu+3u1XbBWkwa+blZrkuN9NTglMK0LT+Ywtwgsnttco6NfEYoU8=,iv:c5mYK2Bfml3qZwzlowxPwExLNcAZ8npvVOMma8r2Rcs=,tag:nkjrTgJMETcjvmJKUoUHbg==,type:str]
+    lastmodified: "2026-12-17T21:38:44Z"
+    mac: ENC[AES256_GCM,data:j59wbizyIiWrr0sHw6kThh5EkLlDzg9JVapb0GfWMs0stDdR0USSoGQWj7bLQkwW2NsPu4CLlWeqztCS5wYy+eBE6U7Vc8UKvJDRR3pI7gSkk7+qGSU/9EM9Zqx4/D46wLaaPCa01qDi6u9n8qQKKrJO2uH7giBkw7EQr1Sofe4=,iv:4sIXTv2P695bXHoIcJnHz+R5MLRSmwGShW7gxmzhypc=,tag:1iqBlp/i1O23tAvM0nRMvw==,type:str]
     pgp:
         - created_at: "2026-05-14T23:05:20Z"
           enc: |-
