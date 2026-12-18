@@ -10,7 +10,7 @@ tag_contact_name: ENC[AES256_GCM,data:WKO+hu+E1Fcg3KA=,iv:narOIOdjblpEWmtbc6tCQd
 project_name: ENC[AES256_GCM,data:OgTo,iv:7Zt5sldnBJKgmPGwmGI2qdr7GaRbj17dk22uulQ1Gk0=,tag:TpLidtKRstfJ0lgte2Mvtg==,type:str]
 #endregion Project Inputs
 #region Phase Control
-phase: ENC[AES256_GCM,data:CP0OsrFbHjJm9Q==,iv:PHkfxihjnqm0dlI6bERC6cILHN4Fl+VGJc3Q9T7sq3A=,tag:KdfU+7KsGMfcEHV1OODPlg==,type:str]
+phase: ENC[AES256_GCM,data:LFA8eydNxE5T/g1//w==,iv:dEP/TAd7GeP/fdWWB5azVQd0xoZa8lTzqx7H7lEMhXU=,tag:jZB2WxhZxTmc4kFXIA+i4w==,type:str]
 #endregion Phase Control
 #region NSG module pass-through variables
 nsg_default_rules_config:
@@ -150,8 +150,8 @@ vm_init_files:
 vm_init_manifest_file: ENC[AES256_GCM,data:0VyRtjBIRNwz9yWK9zLNVu+HEfZ9WHyXZ0ow1jth18YZeBxZzi0=,iv:5azlAvKo6uEkpP3MzK/GDDqUpIjPiuRHIVOGU0yT2FY=,tag:ixlOhud2r8NmQ3USdEnpoQ==,type:str]
 #endregion VM Init Files Inputs
 sops:
-    lastmodified: "2026-12-18T19:02:39Z"
-    mac: ENC[AES256_GCM,data:UEIQRJ+spIGAKBk/b0qJ3g/AKBH+VF7dNh2BHdrAELfejIknfPzqt22UFpYUelK35+bDEVTAyjspWKCMYiBOfVBM1NeXZ6AApCcGTzooGbuiLA+EZNhOftLhuB1XlOZqOgMJtHfjC+1W2B/fejobUQUbKfUXUl6MYM12pRX7N34=,iv:hIcD8KLl73WNizkZREsYk5N4LKnNcB00Fh34O3lEGH0=,tag:KRh5cyDicI5hFRsJuXJt/Q==,type:str]
+    lastmodified: "2026-12-18T19:03:23Z"
+    mac: ENC[AES256_GCM,data:+I05xr0mn0+jgl2qAdAA5Ok+X9wAbnRe3523FYcG/eogSv7kspbXialK1VBKtNhA8ZTIDfq2tE3XclWmY+T7OROcOCZWrLLTMa/E1RMc9dNp1ATJjNzcJZJzwAttncwH1nIeZ+wfJeUyRzQhaSU6+52kLHDRMlqNJSKtuegXi28=,iv:NqwiQG3tGQI/6EQFNYyxjihO7KrAcCvgSsunxChHrHY=,tag:Xl6zd9MduC8LVOn+qATC9A==,type:str]
     pgp:
         - created_at: "2026-05-14T23:05:20Z"
           enc: |-
