@@ -1,7 +1,7 @@
 deployment_name: meteo-web-dev-vmh1
 configs:
-    description: 1.3.0-alpha.59+Branch.develop.Sha.01a8bbe0d394e491a9ab39b2a10f8ad5cb26a6fb
-    version: 01a8bbe0d394e491a9ab39b2a10f8ad5cb26a6fb
+    description: 1.7.0+Branch.master.Sha.db8aa45719b72e48485d2f03edd126266be1570a
+    version: db8aa45719b72e48485d2f03edd126266be1570a
 layers:
     "1":
         config: az/c-hopp-vm
@@ -11,8 +11,8 @@ layers:
         apply_args:
             e: layer01
 sops:
-    lastmodified: "2026-10-31T14:43:34Z"
-    mac: ENC[AES256_GCM,data:cRdXRdY50+ShR14wwXacLLYsQO4NN9e/q0jo04MiIt29UvDZPSrQTjGf8j+xbWgj9nJKDEKrtZbkk5WJPCa3VkUQR3TRGTP8cvP1UIkioIliJT4a9icE4BfbteQZtqjg9LzoqUneqP11uLRfPK2bi801I8LkQD4RDqWmq/e2XlE=,iv:LJ8GmIpKMiTHk0y221saizLVxVg+qKLKp9/SJHO1xmQ=,tag:ZRTaavWitkLxK2hQTg003A==,type:str]
+    lastmodified: "2026-12-19T14:31:57Z"
+    mac: ENC[AES256_GCM,data:GBKL9LqnaBn85ma5eG/LituSGN8apOxi1xwDAGJMbbIpAXC0EXl6FejMEClyHxIsLVp/pvcFr5Rxquxf7w8Sfwgj8VrfY76WdtCZBmJgkeLZDMfqkiOiCOzAtkczxs2ZXKwjxjb9OK8Cz9UFuFV9MvHMIxBMvw19bALspKeRKFU=,iv:4njLFzVahb2Hxs0ocemFWBjPq0bhg1+S3cJ+wT3RJ1c=,tag:59wX52ICRNe8koBirt2doA==,type:str]
     pgp:
         - created_at: "2026-05-14T23:05:25Z"
           enc: |-
