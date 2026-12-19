@@ -1,7 +1,7 @@
 deployment_name: spin-web-dev-st-test-artifacts
 configs:
-    description: 1.6.0-alpha.24+Branch.develop.Sha.3e335c097c7c61fdded769720c68ce0bb2c88b71
-    version: 3e335c097c7c61fdded769720c68ce0bb2c88b71
+    description: 1.7.0+Branch.master.Sha.db8aa45719b72e48485d2f03edd126266be1570a
+    version: db8aa45719b72e48485d2f03edd126266be1570a
 layers:
     "1":
         config: az/c-st
@@ -12,8 +12,8 @@ layers:
         apply_args:
             e: layer01
 sops:
-    lastmodified: "2026-11-16T15:54:00Z"
-    mac: ENC[AES256_GCM,data:g4PH9CGoQg5NO6cCdWngq5RQPeP0rqB8wwGe9I7v3ds4LzcXr3lrCVOvzaPTJqyKVhtGGkiJioFg5xCXu9DlQTapv6mnbx+2UUdLAnnLGpjr9pHCQN+PrQJvyWtW+uU/Z9MI8m2GCYttFvRIaXHny0iqjwojGc83wpDwhd+ro2w=,iv:KWCVyP76sVWJV9fd103GzCGDgOQrbynmVOJDlKGKlIM=,tag:+hmjH5k/qdNgDcgUdOaqvQ==,type:str]
+    lastmodified: "2026-12-19T14:32:01Z"
+    mac: ENC[AES256_GCM,data:Hfg0STSBUi9xM9GfpfBbWkuiLgtXwu0TEywT4rMNigIWbTgorXbaYjKd++eXjd4ahpt4Dmk61hSfIwBPMvQyfFOQgCmHNbL01/NwZC920ZrCQWi85A+o5kGHYu/zhrmju7pGbC+yr0c5iulV4DsqCWkGcwCvrt3bdwbfEf54wj8=,iv:eHuBUrBDnMZ8w0+BwLnduz85i1XmotORBwHe8vh3w0I=,tag:JRwzZVqNMXiXjOiE9Eg9Gw==,type:str]
     pgp:
         - created_at: "2026-05-14T22:06:30Z"
           enc: |-
