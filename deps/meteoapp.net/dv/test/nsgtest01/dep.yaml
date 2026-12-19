@@ -1,6 +1,6 @@
 configs:
-    description: 1.7.0-alpha.113+Branch.develop.Sha.f37f972885c6cb58ff9f97d5b789ecdbb053c0cb
-    version: f37f972885c6cb58ff9f97d5b789ecdbb053c0cb
+    description: 1.7.0+Branch.master.Sha.db8aa45719b72e48485d2f03edd126266be1570a
+    version: db8aa45719b72e48485d2f03edd126266be1570a
 layers:
     "1":
         config: az/test/c-nsg-test-01
@@ -11,8 +11,8 @@ layers:
         apply_args:
             e: layer01
 sops:
-    lastmodified: "2026-12-13T13:31:08Z"
-    mac: ENC[AES256_GCM,data:ZIifBizSjXrXuwzr0vYns6UBgjjPfkQ+eEDOcNVviSJ7S7EzaxXKXF+EF8PaoLGeILPF2L6PoFJuam9s1wbOK0VM1uAOVHeBNdV5chbq1Mu5t6UsLSqbYxvAV4FZBAyN5mOk6+ygnVfRFlLlpOw5hwyrlveJaQkes/hQ0yvgHqE=,iv:1YXvlSoiheSFZORueMCNfWyHPGxggqllTN2zZ+9OubA=,tag:JOh/Y9Rr6oU8ZvSff/XwSw==,type:str]
+    lastmodified: "2026-12-19T14:32:00Z"
+    mac: ENC[AES256_GCM,data:YF1sObU3+GZ+WCuDMdbyyaOZG+K5La8JuTMsTMp6a3Ly7SfgbvXu4JRwM2g4PJ59djlUxx0IB/x0/k+e3bCY9tnHDop8aBnpVTjn6BCS+ssmL3ToHgG1NUZb8Q/1epYBmIlskPVAvHD8eNVWTeiDUKf4GGgA7aduuMWbYEB9CKQ=,iv:stn0BvGsUGQ8Ae9RtNXHueGm9JFGs/H/l1gATh3xB2k=,tag:153mZ4ulDCcFER3jYX1/lA==,type:str]
     pgp:
         - created_at: "2026-05-14T21:51:57Z"
           enc: |-
