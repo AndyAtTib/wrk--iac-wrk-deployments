@@ -1,7 +1,7 @@
 deployment_name: spin-web-dev-csspn2
 configs:
-    description: 1.7.0-alpha.113+Branch.develop.Sha.f37f972885c6cb58ff9f97d5b789ecdbb053c0cb
-    version: f37f972885c6cb58ff9f97d5b789ecdbb053c0cb
+    description: 1.7.0+Branch.master.Sha.db8aa45719b72e48485d2f03edd126266be1570a
+    version: db8aa45719b72e48485d2f03edd126266be1570a
 layers:
     "1":
         config: az/c-pip-basic
@@ -18,8 +18,8 @@ layers:
         apply_args:
             e: layer01
 sops:
-    lastmodified: "2026-12-13T11:14:12Z"
-    mac: ENC[AES256_GCM,data:yBoh9/EZLsuxeWLjTQwvf+/pwd8bNteHAa/P2jPC0pow9dV3Q+kQ37oe0d53uEBDzyLTKoK2aELLwvl/HSSpu5Hvv4K1832bShePapu7feWfx6jbVrkKVNMyO+V8GaO64ke1WVLtAohsPIZEkX6GLI/KD5KRtR9tHjPaet9Hq+g=,iv:LqpFOSELYTdTSwekIas8O46HiUbeHn3KxL+udw+x6ZI=,tag:ThV9s5A4wEOlK2f9+lLqVA==,type:str]
+    lastmodified: "2026-12-19T14:32:00Z"
+    mac: ENC[AES256_GCM,data:KE8pgaSixvflHGGIjB1szI/QilMDiuSYoT4dLa7XmFafnadg67uiCZCesMuBnrgOJz3DVK8ItOPU9yvneTO/JSVCN0NkL8tvogQ0qi7qn+bVhDhJj8rkwaksiRHspER+unVJNbfmVsEGk4abue0ek4cs7EMKFlIOAexren4XmXE=,iv:XUvLikxlwOEVYw0YyTLHYU4fGLL9ajlZ6zVJ2Pek4Ow=,tag:VlPU0u6b4pSof8HkDuzI8g==,type:str]
     pgp:
         - created_at: "2026-05-14T22:56:12Z"
           enc: |-
