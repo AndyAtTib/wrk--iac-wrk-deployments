@@ -2,8 +2,8 @@ deployment_name: dsp-pdns-switch-cirrus-pw
 notes: |
     Live private DNS zone used by prod deps of c-cses (drtmvc), c-cirrus-docker-vm
 configs:
-    description: 1.7.0-alpha.61+Branch.develop.Sha.b4ec682a5bb4ff9f068647ef275706d84428b9fc
-    version: b4ec682a5bb4ff9f068647ef275706d84428b9fc
+    description: 1.7.0+Branch.master.Sha.db8aa45719b72e48485d2f03edd126266be1570a
+    version: db8aa45719b72e48485d2f03edd126266be1570a
 layers:
     "1":
         config: az/c-dns-private-zone
@@ -14,8 +14,8 @@ layers:
         apply_args:
             e: layer01
 sops:
-    lastmodified: "2026-12-08T08:59:39Z"
-    mac: ENC[AES256_GCM,data:KigRdLPBn6BRat0dyiJCFKGKi77nO9P9AACjRwaH5jB55LMUgYZWS4Vr/nR1StP4BuurtMzs/UQehvmFX/6a0+CHRZvr7dDZQqg7x0UVDv8cjJGNCgX79r5092OR76rdVFQ8cos+A57x8Abv3aAEA+Bug6N7VLqzTSYWU9y7UXo=,iv:OXUPI2NAgw4tYRyVaW5psSkLsdripcIO4gAAK6Q74T4=,tag:25wlj2NxHBMnQJNsgpOVNw==,type:str]
+    lastmodified: "2026-12-19T14:31:49Z"
+    mac: ENC[AES256_GCM,data:PWtcmtEibHjd6yGowEGaNOTyzj3Zsr73PcKV0TCtozz5NCdIH6ugDBOCMVdJuOHpumWDvqADqzi1DFkqoAhwZLJnmgUpWOZb7REtvgY3xXzA9xYrbAZK7y+6P+0YXPHzsVLIrPHkoyU4AalAM+rqwmoKWtWe4D68/QuTFr7C5LA=,iv:+Fm6sA8ZgDu6oj8LGhfQ5ags/pqpzT2R+lnxEsUVAao=,tag:Qx3eEuLzRFznVhpxFMRAxQ==,type:str]
     pgp:
         - created_at: "2026-05-14T22:07:54Z"
           enc: |-
