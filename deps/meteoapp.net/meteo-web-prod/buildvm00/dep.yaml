@@ -1,7 +1,7 @@
 deployment_name: meteo-web-prod-buildvm00
 configs:
-    description: 1.7.0-alpha.113+Branch.develop.Sha.f37f972885c6cb58ff9f97d5b789ecdbb053c0cb
-    version: f37f972885c6cb58ff9f97d5b789ecdbb053c0cb
+    description: 1.7.0+Branch.master.Sha.db8aa45719b72e48485d2f03edd126266be1570a
+    version: db8aa45719b72e48485d2f03edd126266be1570a
 layers:
     "1":
         config: az/c-build-vm
@@ -11,8 +11,8 @@ layers:
         apply_args:
             e: layer01
 sops:
-    lastmodified: "2026-12-13T13:28:51Z"
-    mac: ENC[AES256_GCM,data:KNWCDFBx0nPWQP5I63CwoF4mvWCE/BBoqKtTI65FOMAZ7915pJAKjhzP9xJaKUrDIiLwBS2yV74T5eSnGJyipl1r/0jEge7BKEuHkcfIVVW+fj+bLBa3d7Jkzhvd8r9zPKSj/cBd9XbvDcb7wXdleqTerMFxuXer4uuC9ww+ZVg=,iv:eKdaZ/xnyzHq1Pl0DeEE98PdclEgU1GZ0epmLw9BNcY=,tag:Fw5oxCgBB0PauL5OpX8rmA==,type:str]
+    lastmodified: "2026-12-19T14:31:59Z"
+    mac: ENC[AES256_GCM,data:1JWCve0NWpgwrQ9StOsFsmhAFEsUvS7vl7o6upDnhYEQlZUb3GJL2ioLC5J8zCGbrGxHG2vM9lG6wLpQENBcG1VDKktRECA8mZqF8PZb6z2Va/Sm8XOxs46WQt3FZSQtGTWbfLf3zxUuhpCvN1hwtd5rEzNnDPkEaD9yqIvZ4SY=,iv:7RrvaOZrX69dhXfNLzKV62SLZgZEZPP5bsXUq6Vr1UM=,tag:ZpbiBIr7Hy5OnovrDJhUsA==,type:str]
     pgp:
         - created_at: "2026-05-14T22:51:14Z"
           enc: |-
