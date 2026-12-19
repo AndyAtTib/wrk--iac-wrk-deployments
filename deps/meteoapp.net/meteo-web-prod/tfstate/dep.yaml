@@ -1,7 +1,7 @@
 deployment_name: meteo-web-prod-tfstate
 configs:
-    description: 1.6.0+Branch.master.Sha.4969002ea8c179ae2da3a7b249611cbf819889fa
-    version: 4969002ea8c179ae2da3a7b249611cbf819889fa
+    description: 1.7.0+Branch.master.Sha.db8aa45719b72e48485d2f03edd126266be1570a
+    version: db8aa45719b72e48485d2f03edd126266be1570a
 layers:
     "1":
         config: az/c-tf-remote-state-acc
@@ -11,8 +11,8 @@ layers:
         apply_args:
             e: boot
 sops:
-    lastmodified: "2026-11-25T21:24:36Z"
-    mac: ENC[AES256_GCM,data:O201yU8c8tvsJD4riIBOnCxv6TjpCQ6LSXYjV9NDpP06MmFRmkQ79GKGv98rpGK0eWg3iCANAJgWsX/cm8Ug5lOFT+KRYs4R2rz5oGllZ5OgXJRPDFA74mZLtTLTa3/93WWZJ/toqSG4tL3+NhgRoj1rdqfehfxvO5gUp37wdgM=,iv:e6Z9Eqd1KK23JPXhJhSr/eJ5MysJdBHA/xIF71RW9xU=,tag:nmt8PU3/rW1KO9TOMFpVAw==,type:str]
+    lastmodified: "2026-12-19T14:31:58Z"
+    mac: ENC[AES256_GCM,data:ZC31B+zQ3pXyOhmIG15Gi+CljyWyTNd0kqcmScCopSjp7oQS7EektzN5LGvJV6IxjsVa5ySgArhxgxTVlqo/Ua5kf3PArGb0BKM0Jhio8Snc4pkOlJly4DhXqWjmuzrFHFP0bv5Hu0v2iHxdUYqOvUz6YK78mUagtmfH95Bkhg0=,iv:rBPzrOhyonLrqM8vGQxDhyAm2T6VVXBoiskXD/PFgHQ=,tag:4BPfTOC6dARrxfKphDH+Fw==,type:str]
     pgp:
         - created_at: "2026-05-14T22:06:30Z"
           enc: |-
