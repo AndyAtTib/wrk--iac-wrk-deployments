@@ -1,7 +1,7 @@
 deployment_name: odyssey-web-dev-csody2
 configs:
-    description: 1.7.0-alpha.113+Branch.develop.Sha.f37f972885c6cb58ff9f97d5b789ecdbb053c0cb
-    version: f37f972885c6cb58ff9f97d5b789ecdbb053c0cb
+    description: 1.7.0+Branch.master.Sha.db8aa45719b72e48485d2f03edd126266be1570a
+    version: db8aa45719b72e48485d2f03edd126266be1570a
 layers:
     "1":
         config: az/c-pip-basic
@@ -18,8 +18,8 @@ layers:
         apply_args:
             e: layer01
 sops:
-    lastmodified: "2026-12-12T16:38:50Z"
-    mac: ENC[AES256_GCM,data:q5y6H5hUo4Ike8UfXQwxIuEaIJOcjH5W1K2BGY+Y83tYhKsGaydXhwcaqvGD3CsLAT1B+y7ZzO/nJogjc6div+F7Gh6gVnZdRZ+1ApBhVaDzp8CS4BZiqbX6hloZ3Ee+2KKsrikMzfO3XOg6t0Hz0lkmIscI81Ns2R1RXQ+vQRU=,iv:SCkC6tCbeNe1cF8G2KXHdniNO1nNbkUH3mXUgDEkJwM=,tag:E0eBbTKfH+UAscqeZ5axiw==,type:str]
+    lastmodified: "2026-12-19T14:32:01Z"
+    mac: ENC[AES256_GCM,data:+aHSX32VI7/Sphr+X6ncGDkMhowhcputTnWwgwaQCNXKdAU7ZIhokVF3AN5tXoalUlf/ltk5mTriY+81jBJhBMeCvXhkOrH+zDGfXteZBjBsK8thypzCyR3EADFzClolyF8Vu4FEoJTmkgyKtRiuPQmj78AAU2Scd5sAXzv4FL0=,iv:XI4A2ZkKnrTAq6TLu4hqOe4V5swty4qLkyKfNm7Z0rA=,tag:f8BwkkYCiyh7vZvGZY8n2g==,type:str]
     pgp:
         - created_at: "2026-05-14T22:42:28Z"
           enc: |-
