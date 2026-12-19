@@ -1,7 +1,7 @@
 deployment_name: dsp-dns-pd-dart-cpw
 configs:
-    description: 1.7.0-alpha.71+Branch.develop.Sha.7869c265b5e4c3c6bb837d616582fbd3fbf23a43
-    version: 7869c265b5e4c3c6bb837d616582fbd3fbf23a43
+    description: 1.7.0+Branch.master.Sha.db8aa45719b72e48485d2f03edd126266be1570a
+    version: db8aa45719b72e48485d2f03edd126266be1570a
 layers:
     "1":
         config: az/c-dns-zone
@@ -12,8 +12,8 @@ layers:
         apply_args:
             e: layer01
 sops:
-    lastmodified: "2026-12-10T13:03:03Z"
-    mac: ENC[AES256_GCM,data:l1iRWGJPv605XvxDyO0y2m3qirIxeTa2vEUeHntvlkI57qzxG9O2CdGfjLVgAaCrGkHH0Eb04GcP0By6xZYrv12ZFVXl56Djcp9y7QzQ2+YEOIrXrF18iu9S8x0riUUFEyMh4DgwYGIjBJa3uwiwyivR1IcZm5JP6eKazGBF8qg=,iv:Dz++n658b6l2ZMf4zwgzb3KUEg8N6kU8Pj3T7Rg6dAA=,tag:mlNe9w1FehuO0Y8J3hqApA==,type:str]
+    lastmodified: "2026-12-19T14:31:50Z"
+    mac: ENC[AES256_GCM,data:akknqFaS30ocoLrndWoLVS2rhYDtJvsIn85/MBbweVS2dLokQ+WfPMF+4N/SCAQDFzgF6/maPOfzOIq6lPS9I1MHlHCMUVAQ+7++2rBi9ibqnDZfFzq+3ON6EekfRmygdK86MV9OzUFJQt69T7wplpUM2jQbJOF6R6E33pOurGg=,iv:3bALupP7O5cLk/exFCLIbB2RzBudto4exeed+1bdBdY=,tag:AQVKdysw9aAxvk4PQY6NQQ==,type:str]
     pgp:
         - created_at: "2026-05-14T22:08:03Z"
           enc: |-
