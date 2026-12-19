@@ -1,7 +1,7 @@
 deployment_name: dart-web-stage-drtecs
 configs:
-    description: 1.7.0-alpha.63+Branch.develop.Sha.0964900502c41af1acbf7b0ce3b570fb4ed549ef
-    version: 0964900502c41af1acbf7b0ce3b570fb4ed549ef
+    description: 1.7.0+Branch.master.Sha.db8aa45719b72e48485d2f03edd126266be1570a
+    version: db8aa45719b72e48485d2f03edd126266be1570a
 layers:
     "1":
         config: az/c-pip-basic
@@ -18,8 +18,8 @@ layers:
         apply_args:
             e: layer01
 sops:
-    lastmodified: "2026-12-08T15:52:38Z"
-    mac: ENC[AES256_GCM,data:MrXKWhbLboTtLOUAb4aXmQ3adubHuFmZ+/Mw4ot9jppEz8NRRsB7waRrSV68dDAfnD3fu6jUQPbTgtqTZLLzYma3ZxApzqAWe8HfVF2D8da1R2+conhWVRlDsMf+aqP7kCOzJ6tMfI1QLgqcS8U4C9Se9ZSrUM4JXuP7ox+xdLc=,iv:e8VV5mTo5yTYVPwaX4GvT59dSn/XYi09gRDLan/SPlk=,tag:h1RmDGuZEJeKCdXzmtsGrA==,type:str]
+    lastmodified: "2026-12-19T14:31:54Z"
+    mac: ENC[AES256_GCM,data:U0AM6WOXao/waC64X0S8IbHbDxD5lbWOzpcpO4C+b5fwIZjY+855zHb4Et+DW3nOM2H01MH+Searnx8aqY8BGHv+uAdIwXQnhxnOgcyZip6kRSqQRXP9kaHDVOug6E3EjeAIqHlrhCTZ07zFvoctzBAnm7LKp/pu3XRstcLhchM=,iv:4oCZMQgfFNaLgA8G+WDJSYmn8JR4c9APxGlzrGCfj/s=,tag:8L1mNylA7NXt0mG+PrqeUQ==,type:str]
     pgp:
         - created_at: "2026-05-14T23:22:28Z"
           enc: |-
