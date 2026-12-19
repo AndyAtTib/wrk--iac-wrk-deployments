@@ -1,7 +1,7 @@
 deployment_name: spin-web-stage-tfstate1
 configs:
-    description: 1.6.0+Branch.master.Sha.4969002ea8c179ae2da3a7b249611cbf819889fa
-    version: 4969002ea8c179ae2da3a7b249611cbf819889fa
+    description: 1.7.0+Branch.master.Sha.db8aa45719b72e48485d2f03edd126266be1570a
+    version: db8aa45719b72e48485d2f03edd126266be1570a
 layers:
     "1":
         config: az/c-tf-remote-state-acc
@@ -11,8 +11,8 @@ layers:
         apply_args:
             e: boot
 sops:
-    lastmodified: "2026-11-25T21:22:07Z"
-    mac: ENC[AES256_GCM,data:/EP4oSElXImoy6AmYjKMJjH+Z+oMnOr0M5GCDYeRyuUPGKHzkhPFl3SM36lAi82GwxYqnPHJEpG+S0MDWpM8fLIw+vqiG7uNerXjW0nU8PMYHrfOZFxeGgOo2g4IO+5Dj9kDwoMbJMl9TYKap2OfOOcRCRPXV3O6RqV52H4jeos=,iv:ZcoZxOeV6E/z9JgM9n+I+wHyb2e+R5tIY4CKNZuQhaA=,tag:GIZGHgu60NAY17S+oVZDCg==,type:str]
+    lastmodified: "2026-12-19T14:32:03Z"
+    mac: ENC[AES256_GCM,data:BSF6bElFQpTrA0G+FV/ELYRZ4ulWoolA5fVaSROxes7Kp5UBm5W0QQBhFXd0IQAeVMAS+EA3Fu+92sB0pD6TKMZ6K8cAqzEbshl9vXDk3rEob8iUDRHZeN0i6A0Dz0AvKmpMh8z9FDGm6s5gzAhXna9RO2iLYZQUYIm4nwNNmoM=,iv:I4coMp1NRwVZEXTKXk1YDq2HPX2zQ50uI0WAaI55WI0=,tag:K+KRH/fIxmoQIJMSYFMVYQ==,type:str]
     pgp:
         - created_at: "2026-05-14T22:06:30Z"
           enc: |-
