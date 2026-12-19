@@ -1,7 +1,7 @@
 deployment_name: meteo-web-dev-dns-dv-meteoapp-net
 configs:
-    description: 1.3.0-bump-ver.1+39.Branch.bump-ver.Sha.702e95943ff5059e86608207260524a0d1a44a5c
-    version: 702e95943ff5059e86608207260524a0d1a44a5c
+    description: 1.7.0+Branch.master.Sha.db8aa45719b72e48485d2f03edd126266be1570a
+    version: db8aa45719b72e48485d2f03edd126266be1570a
 layers:
     "1":
         config: az/c-dns-zone
@@ -12,8 +12,8 @@ layers:
         apply_args:
             e: layer01
 sops:
-    lastmodified: "2026-10-26T17:49:41Z"
-    mac: ENC[AES256_GCM,data:kMT5rx4C9+leJh5Tl8itLxMMnNmDwstQxM+kmqkSmBxkSysIne5Uq49UrptgcFojhuh82H77wRfYOUFqddQdfVYE+7uME2Bp6MkiJOkmvK2BLgK1lzqwCjsVfS2JDjoQw2c8jgY2F6rQf+4E0M65eZc/rfdhUx4FKniLhrAjqxA=,iv:1SQEmg/t+TdaEA5lTeOEdh/YyYq+gEgr9aft6moF+CU=,tag:SVL2XbyW4AFhG+5fynBkQA==,type:str]
+    lastmodified: "2026-12-19T14:31:55Z"
+    mac: ENC[AES256_GCM,data:VASgMC9jCoDlC/CnBNYlPNBSntb7ojrUZOFlQPmq6eVb6f+MG7DbLa1kaFso7MCPk6WFlXmYP6s8bo0YC6cKW2AhDhU4As6KbfFKtISqU8YmR/d/8FU9qWcmQBc+3b9jwCWxXyy2fLQaRKQzOrvW2cTNgeXdWbdeMj1JqJf6oJc=,iv:FS8ylhOtW5zXkmvCw0lC0YJkRquLTwT4coienSm5JYk=,tag:ndVi9AzoMZFv+eiDt/Outg==,type:str]
     pgp:
         - created_at: "2026-05-14T22:07:54Z"
           enc: |-
