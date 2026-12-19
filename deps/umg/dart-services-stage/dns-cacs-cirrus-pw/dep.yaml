@@ -3,8 +3,8 @@ notes: |-
     This domain is used by the cirrus-swarm for ACME _acme-challenge records
     cacs = (c)irrus swarm, version (a), acme (c)hallenge , (s)tage
 configs:
-    description: 1.7.0-alpha.71+Branch.develop.Sha.7869c265b5e4c3c6bb837d616582fbd3fbf23a43
-    version: 7869c265b5e4c3c6bb837d616582fbd3fbf23a43
+    description: 1.7.0+Branch.master.Sha.db8aa45719b72e48485d2f03edd126266be1570a
+    version: db8aa45719b72e48485d2f03edd126266be1570a
 layers:
     "1":
         config: az/c-dns-zone
@@ -15,8 +15,8 @@ layers:
         apply_args:
             e: layer01
 sops:
-    lastmodified: "2026-12-09T11:36:29Z"
-    mac: ENC[AES256_GCM,data:1IRKJ+do7qGsyz23hwdvnK3T3HuTtnnwBwYZMeRIPlTCm2YltvNL1Y5ojGs5LrQWW83q6sPflJpBcmbmtLWrk2bCpUgBufyr8Ts0XRmYXXOdKYYlz8X0O0j34cINfpG3y//Vo23bTMYApHOJVKYyxlbaW30meHlYAskM5sefjGI=,iv:uT2YiEEhO8LgDaPgx1v17mHwCMSx7aB3ZHQ3GrLgf9k=,tag:io4SvENSTPyj3GpaU+dxrA==,type:str]
+    lastmodified: "2026-12-19T14:31:52Z"
+    mac: ENC[AES256_GCM,data:3c6Swqe+/pucxla9mVHOW2IRTyTO+qe+aLcoA+haQxaVIGauznS7Tqc/5ZRgIouIi6LDQ8aq3PVsnYRO5uOan8LVjyVxd3k8II7/H3U6o3BI2xYfxK8dN+wrrFMVV8rA537CZM3mpokGZ/P01an7Li6/3FU3a79OFt0/6XWtfig=,iv:0Tzl4Krt+phWcTr4t/0Bv7OClr4LJRQa9zfSWFW5aK4=,tag:oPM42IDcckoAr0Iu8BRKEw==,type:str]
     pgp:
         - created_at: "2026-05-14T22:08:03Z"
           enc: |-
