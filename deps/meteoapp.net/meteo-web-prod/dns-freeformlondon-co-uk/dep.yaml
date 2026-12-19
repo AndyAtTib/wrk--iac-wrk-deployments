@@ -1,7 +1,7 @@
 deployment_name: meteo-web-prod-dns-freeformlondon-co-uk
 configs:
-    description: 1.7.0-alpha.113+Branch.develop.Sha.f37f972885c6cb58ff9f97d5b789ecdbb053c0cb
-    version: f37f972885c6cb58ff9f97d5b789ecdbb053c0cb
+    description: 1.7.0+Branch.master.Sha.db8aa45719b72e48485d2f03edd126266be1570a
+    version: db8aa45719b72e48485d2f03edd126266be1570a
 layers:
     "1":
         config: az/c-dns-zone
@@ -12,8 +12,8 @@ layers:
         apply_args:
             e: layer01
 sops:
-    lastmodified: "2026-12-13T12:38:31Z"
-    mac: ENC[AES256_GCM,data:8dUqpbL0WZsvtZLJM7X27dtBZIQbxKOeV2yv0I/790wf8h65KLX8+brk46Q7dxUo5cze+92Tz6xXfbXcD5KRVvTF+SqH/UqT7al/eG/NOFExkhiwc/9X2aBiBAgQ0SvB9icmAiX5dMD5MaVzEoI1r6Nn2Qq+FKgo3dK3xzj01n0=,iv:WpunH3XBbgwMuMPDb2SfIddd4UhodngR1IExmMB1lZY=,tag:bGae6DTazDv0103khjdXKA==,type:str]
+    lastmodified: "2026-12-19T14:31:57Z"
+    mac: ENC[AES256_GCM,data:jlBQIt3h/plhzoyZRL1XqvK39V2qGokglY5DeZ0WqHyQQB5Sg+6wZWxpeBi4vnKhI7UGddMu4YljdIWoAUzVpytpmxmowV0uRkJMw8SxxsuaeYYdTYO/TpLeiEStNXxVh9oApesaCA2rtp6axHRS8Emf2YqCu92yYiLorO6M2sM=,iv:RAZx0+9bK5vYR19nonrOom+JIvRRRymMQd8eMudQEb4=,tag:ouX2Wq9qkZdQTpWeq1DRaA==,type:str]
     pgp:
         - created_at: "2026-05-14T22:08:03Z"
           enc: |-
