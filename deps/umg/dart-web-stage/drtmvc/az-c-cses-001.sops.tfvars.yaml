@@ -36,7 +36,8 @@ subnet_address_prefixes:
     - ENC[AES256_GCM,data:GPJcD3e9yPa7jUGa,iv:14scn2HJIvdaVkbfnyIaZR0PCzV69tU8z1c5w1+rEDw=,tag:c9PZRd/sTcVjas99gOLhmg==,type:str]
 internal_lb_config: null
 nsg_config: null
-peering_config: null
+peering_config:
+    remote_vnet_id: ENC[AES256_GCM,data:k2I2Sj8Pq191KLKcG/v3IkfHRwZhJ0mQEmgaYfBHppO4VrvDPZhaTY6L8bWprTbyWsu4R50dQ3/w2AKYbIPIp2CtYQ1KIX77dw5+aohHs7Wac8PIFDj1oUTPn96V54cIRGnhcJDMY4ygtt/ky6uHDSjJO1NckDj3vyrG7La6XhCkGQ+mzsdJBqJAIVQfP3wVBAW7i/3Q7NWKPw75,iv:yTU8jki2TbxIKGOJfJx0OPYmCWqRWuUp9dxtN9rzNpA=,tag:zzXopOm5xWun1+hwHh3Jbw==,type:str]
 #endregion Network Inputs
 #region Storage Inputs
 storage_blob_owner_principal_ids: []
@@ -67,7 +68,8 @@ public_dns_config:
     record_name: ENC[AES256_GCM,data:Ly8s,iv:637idYYYWDzuP6DhFL/6uwpITYoXgmy3YXlSFpiJVMo=,tag:4PSCkKyPgYkjojGISoXBZg==,type:str]
     record_ttl: ENC[AES256_GCM,data:hDDwPQ==,iv:VKyy3Z8BYfjzGUh/BKjPw7UXEkukK4/zCmoFls7rY7w=,tag:SEhk/H52UTPrwzpkKXxGkA==,type:int]
 private_dns_config: null
-private_dns_link_config: null
+private_dns_link_config:
+    zone_id: ENC[AES256_GCM,data:kGwzC17kUl1cD+4s7Yk6lJFH38czTcSiZ9KMbaFqG2wlYTx/p+QDE2jy/prjdftAwdrmVqY7Ra8zW/f4DFGUGN6awCpUvQzbB/K/+aAsdFdTxklTQvbTLj9bSZcpn+n2buiRdGsY1/LT5nsfu2+sQuM3LC9bbAF7CdIQwnwOX2mKpKdSgXExSMK0xwIG0Aa83IBUULGJ5T6Kmg==,iv:X3l9z+pb0TAvMgOr9JJaTf6kHFaYZt+uk6aEvg9PwCw=,tag:kz4mcsMIAx89UgMm1OpYpg==,type:str]
 #endregion DNS Inputs
 #region Shared resource group and public IP Inputs
 pip_basic_config:
@@ -85,8 +87,8 @@ naming:
         - ENC[AES256_GCM,data:aBk4,iv:OKRD3I3bMbbVA+g2EklT6xMGM/iTTxmCVaj4Oid3aH8=,tag:PzLkO1fuyJLHCdpRVXXNXA==,type:str]
 #endregion Naming Inputs
 sops:
-    lastmodified: "2026-11-10T10:06:28Z"
-    mac: ENC[AES256_GCM,data:RgsNL7T0JzO52F9z7zwMxhQ7X+jYjR7BeANca32zyKHRPkK69HuVaSeu9JCGbeW6ooEy1a734L8E6o7mgJ3YYmJHXTU8Jdsi3oF0VNl9sWb/iuDvlW44FAdaETqsKI6W1PE+U1ODORdeO7kctl0ZefTAPvQKrixizprf62Hi1aE=,iv:+WeZDjx5/OS7N6EjdmVk4FVZIVuWGr+H4CZCnOEMmLM=,tag:I/wUY8AAaI3AFLPX+lSI8g==,type:str]
+    lastmodified: "2026-12-16T22:58:03Z"
+    mac: ENC[AES256_GCM,data:3tmAlCoMpXYTReI3AuadLdKIHxEzpxxjDWi4fGRNbnOJazKOCDqRqgzSjbBwosH5dhV4zzaQshG9eD838aAc4t81PUOFsfw7uJGmMenPFA+t5coxeT8p6Bc05Ef/4pd6UhpVLpvxvd3BJKFY5iSV5EY2FKH7CUgV3DO3xgU8thc=,iv:9jfkm23QQXJf5jF1rXqz5nLZl7CxJdRBH71WTVpRkdc=,tag:xHgY0xR9GzhGIdTUVBeVtA==,type:str]
     pgp:
         - created_at: "2026-05-14T23:22:12Z"
           enc: |-

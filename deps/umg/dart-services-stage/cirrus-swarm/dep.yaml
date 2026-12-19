@@ -1,0 +1,37 @@
+deployment_name: dss-cirrus-swarm
+configs:
+    description: 1.7.0-alpha.113+Branch.develop.Sha.f37f972885c6cb58ff9f97d5b789ecdbb053c0cb
+    version: f37f972885c6cb58ff9f97d5b789ecdbb053c0cb
+layers:
+    "1":
+        config: az/c-cirrus-docker-vm
+        tfvar_files:
+            - az-c-cirrus-docker-vm-001.sops.tfvars.yaml
+            - az-c-cirrus-docker-vm-001-peering.sops.tfvars.yaml
+        st_id: ENC[AES256_GCM,data:VAdXucAg4ncdo4GQdMY3U/HF/I5XM3+yXy633gkHDXaPzo5PxYRGGuQyCmbg23CwxDrr4g74xnSJACQY0f0SXKFj/ZvzvO8j6ZPJJHwLJdp2gQ92fb16HKtsiySl/S7hY3/OdeuSWGSoXso1BV6svLEjVx94Z2TJzRAB3ZcEphOXkojziJNPOFFvoFg++9jObq2KmB8n85Tp1g4=,iv:U89JCTGXf3IjHbOe6rKEnmZkgxvj+XJolI2aY7/Gd/U=,tag:LQqzqETherGdCNUw6JP9bw==,type:str]
+        apply_args:
+            e: layer01
+sops:
+    lastmodified: "2026-12-15T22:04:54Z"
+    mac: ENC[AES256_GCM,data:zzrRUsQWp5oiK67FwEKfn0+eqBqzgeScX52m3bBvNhWROEXah2/yVi3zGDkqD9TiwHaOeGJ2ViVv5YO9czM00OSe8sv17xpZWmRf+KOML1Zw2lhI8NEzN5RCHNzuOKZ78hcy1nO2CAKJtwS95ChzN7WDtxxgcCpVQtl2uEvZRbo=,iv:G+XE/CuKIGrnflczPhi32alYyIcSP7ULeNg9R106oH8=,tag:Ijg1pgMyidPZ8taP+Pb8Dg==,type:str]
+    pgp:
+        - created_at: "2026-05-14T23:05:25Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hQGMA4KMO5ZgOOZwAQv+J9aV6d3hHBslLXx44EJ/NyzEeCbEd41RYrsFHCztVeLm
+            P5Iccu4acWHKdxkqBChJT1ED+gzqrlodxfUQzQko3jKD9tgswvKKzM57qvAhU+XL
+            qeAFvXiwWi2HSmHiq6Jxucr+3tpP7EMj8fKNbMc4Rm61eEs6B08A4aLI52GeCuSd
+            DvKnHkcVOde/5CB5F7FsH50qiua+DTVJouK+cKHtr6L0MRAoq8VTjzIPHVTSfhRU
+            HubbU2QvUSOSPkgre7yLiEpURK4oouSW3cuYQgebTbI8/ZBrLwVM5h2ecYWND2yS
+            vnsXNSHdda292NPZK/L9jd4WHnSYYTFR1gFSNZYJPpUS58D0KItqDv11omwBe9pN
+            wMpbm2ZOOsLajdzJHRywygGkngpTudfFBVK7gT3JG2zFdFSVKuds2gkSA2ndkL1g
+            H0rZFu1AsekEjc7YiVAxywDFfvvNF9ZdzmdxP5ed7JvBLhXMIYE/N0S169lr5BCO
+            5LxjWFXGHUeL3z7V0u4m0lwBDXnytEBZv+3pWcjZosaZzXQAmZ10Zoi4rwO9Ny9t
+            9s59ZmP/7537VV7Z2jnW+XBaOrjx3PcZS5R0IHte2eya9SyjlrBQfzBXbWgHKGDf
+            GBO4RjMCkXKOjAwG3A==
+            =Zj5L
+            -----END PGP MESSAGE-----
+          fp: E751B57856FF4B3B7B4C7F5F3E041E30885ADDC3
+    encrypted_regex: ^( |st_id| )$
+    version: 3.12.1

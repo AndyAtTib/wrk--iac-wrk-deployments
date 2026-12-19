@@ -253,7 +253,7 @@ services:
     hostname: '{{.Service.Name}}-{{.Task.Slot}}'
     deploy:
       mode: replicated
-      replicas: 1
+      replicas: "${REPLICA_COUNT__API:?required}"
       labels:
         - traefik.enable=true
         - traefik.http.services.backend-app.loadbalancer.server.port=9050
@@ -320,7 +320,7 @@ services:
       <<: *gelflogging
     deploy:
       mode: replicated
-      replicas: 1
+      replicas: "${REPLICA_COUNT__QUEUE:?required}"
 
   # This worker only handles thumbnails.
   # Layout preflights, pdf preflights and separations are done on Macs,
@@ -368,8 +368,7 @@ services:
       <<: *gelflogging
     deploy:
       mode: replicated
-      # for prod: replicas: 4
-      replicas: 1
+      replicas: "${REPLICA_COUNT__WORKER:?required}"
 
   # Task queue backend for Cirrus API
   backend-redis:
@@ -399,7 +398,7 @@ services:
       <<: *gelflogging
     deploy:
       mode: replicated
-      replicas: 1
+      replicas: "${REPLICA_COUNT__REDIS:?required}"
       # TEMPORARY ADMIN ACCESS ONLY: routes Traefik's `redis` entry point (TLS, port ${REDIS_TRAEFIK_PORT}) to Redis.
       # - Keep these labels commented out except during an admin session.
       # - Must be used with a corresponding temporary NSG rule (admins to port ${REDIS_TRAEFIK_PORT}), for defence-in-depth.

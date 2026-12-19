@@ -26,12 +26,17 @@ AZURE_RESOURCE_GROUP: "{{AZURE_RESOURCE_GROUP}}"
 AZURE_ZONE_NAME: "{{AZURE_ZONE_NAME}}"
 
 # services (not in an anchor)
+
 # Image names, as `[<registry>/]<path>:<tag>`: pulled by stage 2 before the stacks start. An image of a registry
 # that needs a login: see registries.tmpl.yaml.
 IMAGE_TRAEFIK: "{{IMAGE_TRAEFIK}}"
+# Replica counts, one per service: a whole number; 0 stops the service and keeps it on the swarm.
+# - traefik: 0 or 1 (one ACME account file)
+REPLICA_COUNT__TRAEFIK: "{{REPLICA_COUNT__TRAEFIK}}"
 # Traefik's port for the Redis admin route. Frontend 2 of the public load balancer maps a port of its own to it:
 # an NSG rule names this port, the admin's client the load balancer's.
 REDIS_TRAEFIK_PORT: "{{REDIS_TRAEFIK_PORT}}"
+
 ACME_EMAIL: "{{ACME_EMAIL}}"
 # The CA's directory URL and the account file Traefik uses with it: a file name in /opt/cirrus/acme on the VM.
 # Stage 2 puts the four account files of ../acme/ there (decrypted, `.sops` dropped from the name) unless a file
@@ -43,8 +48,10 @@ ACME_EMAIL: "{{ACME_EMAIL}}"
 #   acme-gts.json           https://dv.acme-v02.api.pki.goog/directory
 ACME_CA_SERVER: "{{ACME_CA_SERVER}}"
 ACME_STORAGE_FILE: "{{ACME_STORAGE_FILE}}"
+
 HOSTNAME_CIRRUS_LB_SWARM: "{{HOSTNAME_CIRRUS_LB_SWARM}}"
 HOSTNAME_CERT_DEFAULT: "{{HOSTNAME_CERT_DEFAULT}}"
+
 # Traefik's log level: TRACE, DEBUG, INFO, WARN, ERROR (Traefik's default), FATAL or PANIC.
 # ERROR normally. DEBUG for a while to follow the ACME steps (DNS-01 record, validation, issue, renewal); it is noisy.
 TRAEFIK_LOG_LEVEL: "{{TRAEFIK_LOG_LEVEL}}"
@@ -125,6 +132,17 @@ IMAGE_CIRRUS_API__Q: "{{IMAGE_CIRRUS_API__Q}}"
 IMAGE_CIRRUS_WORKER: "{{IMAGE_CIRRUS_WORKER}}"
 # - backend-redis: a version that reads the users file (see redis_users.tmpl.yaml)
 IMAGE_REDIS: "{{IMAGE_REDIS}}"
+
+# Replica counts (see REPLICA_COUNT__TRAEFIK)
+# - backend-app
+REPLICA_COUNT__API: "{{REPLICA_COUNT__API}}"
+# - backend-queue: 0 or 1 (each replica would queue every periodic task again)
+REPLICA_COUNT__QUEUE: "{{REPLICA_COUNT__QUEUE}}"
+# - worker-thumb: e.g. 4 for prod
+REPLICA_COUNT__WORKER: "{{REPLICA_COUNT__WORKER}}"
+# - backend-redis: 0 or 1 (replicas would not share their data)
+REPLICA_COUNT__REDIS: "{{REPLICA_COUNT__REDIS}}"
+
 # the backend-redis command and labels; also inside the HUEY_REDIS_URL* values of the secrets file
 REDIS_INTERNAL_PORT: "{{REDIS_INTERNAL_PORT}}"
 HOSTNAME_CIRRUS_EXTERNAL: "{{HOSTNAME_CIRRUS_EXTERNAL}}"

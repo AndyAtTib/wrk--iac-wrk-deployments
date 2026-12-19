@@ -17,9 +17,10 @@ records:
     - ENC[AES256_GCM,data:aYhV/QRRgdPrKgDq0xDvmi0vpmkmjYz50fVJcaU=,iv:tX6nNEg/ARZ070qKFcerg+3N3CATeI5DAhrSCr1O38Q=,tag:yTtRDF7iE0x3WvkoJv98lg==,type:comment]
     - ENC[AES256_GCM,data:+sf0uqafz8FouTbNWXnN61Rt,iv:f/1vinguXdCNK5JnNDMKVpfEYmiQamtBG+lDP86SI2o=,tag:d8AQmRjp5jHVYi6MLnU3XQ==,type:comment]
     - zone_def: ENC[AES256_GCM,data:xyhNGKj2MC31DJkrKu/5LF5vE7o9yeEhyVnJWqn89aSUiG+95OU7hFzTsqGCz9Ipea8=,iv:b1PfuICY+KhkUo/Av5IUWwPjRCuo23KdgQfadmay7+w=,tag:xqStoamsHmrRo+34jyohZw==,type:str]
+    - zone_def: ENC[AES256_GCM,data:E/Fk14CR3PhUInM42FGv2vPgvOKiisSWevjfJO53UiHHf+/tOtkQDpacRmbHtVQs8yCJ7Q==,iv:wWx6qGQIXexlwMTZkkDfpG9Tur7RrfG+g1rztsoH30g=,tag:/JZiF4T9CCfCVDjP43abxw==,type:str]
 sops:
-    lastmodified: "2026-12-10T18:17:50Z"
-    mac: ENC[AES256_GCM,data:oYJ16wSBNrjsEaLR4mArpepBNq12tlyjI0n5Ea0ipyVUKkMv2+bMkAT9MtNjNDLGkHmg1I41d7QQZzHBipiVXzGglNngdXsf3zmv+EjqTOGWI3fTR/u7rdZREupjCHNrySTVXRszcRHNIjFIy++Bef+bv0nYTLcYgGW+WSp4fkM=,iv:X6YRnBTWxq0Ugk+jE496TE94e3zdoFBDTBdKAXwbpjY=,tag:vkbDt3ieCNNblIPCjZfp3A==,type:str]
+    lastmodified: "2026-12-16T23:11:24Z"
+    mac: ENC[AES256_GCM,data:MajLpuxWO+PStb5rwfPLZBjbkOuwWrUJE4WMQHHS41+CXjvnkL+PD6QydFvPgqCkkgGnsbzmxYfGAp7NicfDM1MyyeTEoJVU04Tf6ex9cQ5p7KC/wbUWPGDYD0qAN/qMWdny07gYPHc8k/CNZF8syqdm15VSjoBeqrSIjbwbGno=,iv:/GbmFJWsFySQeVSej1fep23PWxCJbYjsigQgubDZv30=,tag:UpOWMrAns3KHWuKzmBIh7w==,type:str]
     pgp:
         - created_at: "2026-05-14T22:01:53Z"
           enc: |-
