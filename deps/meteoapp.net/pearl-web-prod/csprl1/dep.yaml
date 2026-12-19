@@ -1,7 +1,7 @@
 deployment_name: pearl-web-prod-csprl
 configs:
-    description: 1.2.0+Branch.master.Sha.6c0bc2d333d0fc6d1172ed432284fa5f9e9c4ddf
-    version: 6c0bc2d333d0fc6d1172ed432284fa5f9e9c4ddf
+    description: 1.3.0+Branch.-no-branch-.Sha.98fbc8ab7804490a49d83264156edb174c17d60b
+    version: 98fbc8ab7804490a49d83264156edb174c17d60b
 layers:
     "1":
         config: az/c-cses
@@ -11,8 +11,8 @@ layers:
         apply_args:
             e: layer01
 sops:
-    lastmodified: "2026-08-10T17:57:13Z"
-    mac: ENC[AES256_GCM,data:Nygz3fenyA+hPBAkFRmcMKYc8EHgyFtpR4n+zrBWPxf60X8TGz7vFQrymYthtRAzeYEhqXPQ+FmqG9BYKdtE+HneIxqarFzJhw17SDGnwGSSd4jV7Q/QulaznvvG1bd9PpxitSwOAuzF12MdwZcLierWabT5v4++VaSURbA4dUU=,iv:ZWmPJ1zcUDpDQbDaQ04fu9QLJcZRw7i/8QbowwG5+04=,tag:HBx9VpEKHwwguVn/kUmjDw==,type:str]
+    lastmodified: "2026-12-19T15:08:31Z"
+    mac: ENC[AES256_GCM,data:maDi7m4C0Roj3sjDN7usaDhnT3ar2SXbbYQiTPOIdIvgx8tI/oRHNaTmhzGvI1SqYJ+/H7i3wOK/moc0iIuQdMXsA3dGCE4YodYGFICFcWxvvlkLueuszrDBX9O9X6xtPsoUyRRUvIe0JJqijQyc9vYNC1uygAY5n7yQyWEksXQ=,iv:9+JDPBdCvzz9kscNnLaNAPXsda6G7QOZ5UkoIFnlqEE=,tag:tl+RGnItz8ZYaJ2jNXhU/Q==,type:str]
     pgp:
         - created_at: "2026-05-14T22:53:35Z"
           enc: |-
