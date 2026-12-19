@@ -1,7 +1,7 @@
 deployment_name: dart-web-prod-drtmvc
 configs:
-    description: 1.7.0-alpha.63+Branch.develop.Sha.0964900502c41af1acbf7b0ce3b570fb4ed549ef
-    version: 0964900502c41af1acbf7b0ce3b570fb4ed549ef
+    description: 1.7.0+Branch.master.Sha.db8aa45719b72e48485d2f03edd126266be1570a
+    version: db8aa45719b72e48485d2f03edd126266be1570a
 layers:
     "1":
         config: az/c-pip-basic
@@ -19,8 +19,8 @@ layers:
         apply_args:
             e: layer01
 sops:
-    lastmodified: "2026-12-18T13:35:46Z"
-    mac: ENC[AES256_GCM,data:hrZCs1VUDeXTdlje2POJYOh1ht1BferMe79VTLUJxE0EMKsNUgfDI6SW0TnUYECge1YHiFyAqO74U6YCBtsyQAPdSIF8sWaWvTKXcOU2RzOA0UIiVbqu0aDjs2dWY/wtMasPYLKYlnHTqvazBS59gh1l7UxNaSEMLeUN0vI+CR8=,iv:/UIvLXm45+PNNi394x4pureIiZOy/98DX/eELhRa1sk=,tag:nq9Xj/gslmptYP2GqrkIAQ==,type:str]
+    lastmodified: "2026-12-19T14:31:51Z"
+    mac: ENC[AES256_GCM,data:4ruhZrlCwYsFvOVNo4kOTJ8tbd2mrfaWcO4poImEeD6fZbDb43Qz5rtsWQc6vt1BMCqNoqqPjSvJU6SzBG709F2l+FD7DXCSw1zAi8R3gbiI9HywfixmI3afeBRx+yXFAW8oE2z4mKOoeeKBr/3xV+g1GbGnrCj2sTaaBBe6Gos=,iv:LYVIESYNZvc1xorpnZPNLYokDjqvaEVgtiybBxpQjI4=,tag:npB9ZjxrFhR4FH7ATaFddg==,type:str]
     pgp:
         - created_at: "2026-05-14T23:22:28Z"
           enc: |-
