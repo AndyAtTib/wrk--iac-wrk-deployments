@@ -4,8 +4,8 @@ records:
     - zone_def: ENC[AES256_GCM,data:8N8emMQuOlNmwPy3JKJ57JK3gksrTitI,iv:iK9CubM7I7QU3u2ZrMUOiOOqtkJooiAbiTbChBBH9+A=,tag:oC0f+62kfsa6HUPpSnd8OQ==,type:str]
       disabled: ENC[AES256_GCM,data:+MvcYXI=,iv:NIS67VJHUG7Tv+dIEqzyIemP/2moFdq1f5Mem/tLkoU=,tag:no8atJ85tgepnt6pquhtgQ==,type:bool]
 sops:
-    lastmodified: "2026-12-10T14:05:40Z"
-    mac: ENC[AES256_GCM,data:HergYUDXOJ78MpoJ3wQyA9y7X/CZvsCehpvqLthizonhYXCgNCkThqWDWl5bxASEYxOzkdDK7E90oiFjh34iPWUynrauGn9LVPkFHJ7/ydpz2u8GMhuyISXFb0XrP9Quuy8jTgAymhADYsTDZdebvqmq2O+3N0VUyJY7SMHbjwo=,iv:uBbRkm1QMXpNl0sH1oS/sxJlkAFVS8ha4Yk79sfqDOY=,tag:26OLETkkYqGwfkl0vqZYMg==,type:str]
+    lastmodified: "2026-12-19T00:10:03Z"
+    mac: ENC[AES256_GCM,data:IwhxXOk5+Nldz5upabF+Uq5zu57w/ivj1ADushLCbgSqg7N3b+J/xLqxf3Ijm2Sp5q01hBconcY+bcPzvrUfyOAgdt2nfAlopFg4FjhB5w7TQvsxTA+osyOYXTArHkmNUYsYm2oS6x5ha7e8Mxfe8a5FDRkdf/Du2kltcHKtEXo=,iv:zPy2ARL3rOI9SwbsyJy2deO1uwRbRpD2Ua3eWGs5CgQ=,tag:mrDxcgyMubQVPHI0epE/mA==,type:str]
     pgp:
         - created_at: "2026-05-14T22:08:04Z"
           enc: |-

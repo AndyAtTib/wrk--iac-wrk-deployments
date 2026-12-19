@@ -27,7 +27,7 @@ summaries:
     - ENC[AES256_GCM,data:gNpHGnsN1/fXJ+itqm4zvjT2,iv:Cq6/rilkgb5cL4d5isLDYnKwlE/E/PQGLgpiwM/V7Mk=,tag:fgMFPov63KBgDpJYsfjY6w==,type:comment]
     - ENC[AES256_GCM,data:HF+Mm5ygHjVvTB01SfjNw08HZPADNNRfifFOx4ZqCnMrKSFKd2tYbfQpiGcMwAGqLk7sc1tA/6WdJi35shTmfpA=,iv:tbe3jpFlK7lveDYoLx2Fl53WkViKbfozrYSXFxGV9+8=,tag:jHe/avyoytToDJ1FzsnrnA==,type:str]
     - ENC[AES256_GCM,data:YKigg3aP4f8LbpbBM1AgL7mrUmwL3SJaFw7nXGkks08yK90J0RC7Pb+IFy4xTndhcvhsJuE3XuC5yLyfk6llPFYG,iv:F3QZpGPEscNM1xWB6mQw5vmO/c9PZLDKkipoVpfbPvw=,tag:LioO3WWfDsk0jtEd4CjUsw==,type:str]
-    - ENC[AES256_GCM,data:8K8ICZ+zETPprYpxm3JSdLji998MVaNDi124hsj/+WGoiLN6LMCc+A4KwLkfhqa5WiY=,iv:pA1Xy/wKu5V2gG4efV1LscjxIBOOsUY/nZJQcmLaA4U=,tag:kWDcJTb9HX9WLGY3d6jLjA==,type:str]
+    - ENC[AES256_GCM,data:+dVPmZWDRocdvQO0E+1e6yE/njiZxugpEcKVLkhHS8Uh8nJEKVOQi4Yb/eseoJ/ABcw67tLw7zccNKxttXPsp6Zngg==,iv:lf3AmVhT6R5pB+dhJ0Ku3vuHyfwMDGMJl09cRQ+QvH8=,tag:SjcALuHTJdRgYibjeHcsIg==,type:str]
 reservations:
     - cidr: ENC[AES256_GCM,data:0ejyhGDOY1niRBY=,iv:yqPZU/pF0iRHIop91KERMfC1pMJoAmPAGElz1MtDMjQ=,tag:xHZS+xCuOsIWB7rE7csk/Q==,type:str]
       description: ENC[AES256_GCM,data:lP4uXiwTf40F3ohm4vN0lbuVAY+PMbha1OT4xMnMegdAM+DF90G0uhqyyA==,iv:KohwDR0tlCfWR+ZnUUaas7+nOnQOQGUDZBp9IaMwUuw=,tag:RD83gWpv3yqziKS8XwruLg==,type:str]
@@ -148,8 +148,11 @@ deployments:
         - ENC[AES256_GCM,data:p2pqkIjMpc7/yTaG,iv:Ty7OeY40L1mha+xXqn9ot3slSm1tMBuzTj9ggJR2q68=,tag:emaARmoRrwa4GgidgXTMAQ==,type:str]
     - name: ENC[AES256_GCM,data:4CSHbxNU7jbcT5yIpN3DyNYdF+2mDdAVYsRh/g==,iv:STir0+2PqZcx3FYeL00bzOKLhapI6L9YFAbz36zNkc4=,tag:iH3dkVxMAeS544K0TbnnTw==,type:str]
       notes: ENC[AES256_GCM,data:XtLqyPgKSqqWagIxv0uZjDmhVYNR/3NzEA==,iv:MislpabgO/k/hxsftDuOGM/qY0X6Rovlvb//COHT3FY=,tag:csS2bcujVOpQZQxu/sZ3SA==,type:str]
-      cidr: ENC[AES256_GCM,data:vWv0m33M48hGt6aX,iv:AP9hk17b1K73yW+v+4XEcMpEoddemMJmDdtke4ZWrzw=,tag:bWlDbRAawZqrMzv/5znnzw==,type:str]
+      cidr:
+        - ENC[AES256_GCM,data:svOv6n/MTtcEf1WF6k+S,iv:ZKbUCxEaN/SofpWUqMw5kQC7Exlxxac9TPNbwW3iwA4=,tag:TNRKKkw3LA2bj9PKsNr4Aw==,type:str]
+        - ENC[AES256_GCM,data:o/wZklNdErUOKGc=,iv:Fv2BJBo0maOCbQ+QgWZUpftoxmimmYobBwJi2KFI9qg=,tag:fM/1JwsNwCPEcem4jPhKjg==,type:str]
       subnets:
+        - ENC[AES256_GCM,data:g9XKTRFXCBlM0PEwEOCJ,iv:ThVaxIdnt3NzaGHRpgfxzcmdFT7Ovu/cAyOl7k0EwFo=,tag:H9rbfDgbScqFJpKtChL/kw==,type:str]
         - ENC[AES256_GCM,data:D+V9ZNLPuB/ZtDP9,iv:nF1Hgkv4teNoOEEFRlP8K9SxsAOb4lq8Za67ahq30Hw=,tag:jg2X1Zms6HRFe1cy/b3oQw==,type:str]
     - name: ENC[AES256_GCM,data:6MkNL22cw4Zvtdi0OBzcKCrQ1xP9BJftfA==,iv:jEbwpYvLiQ9nm5VSM+hBSiW95DHbMFpMQf/zlR0ZqoE=,tag:JN5Skteuz6QRMsNKnjZUBQ==,type:str]
       notes: ENC[AES256_GCM,data:tP4yvf4PCMuQCQBOteDz1uC9wId4qEos,iv:TxhKMmt4X26wDW/6g7Jst24RuZMtCxejbXSpq4qpAOI=,tag:b2quS10dINnHIvJ59lVAAA==,type:str]
@@ -231,8 +234,8 @@ deployments:
         - ENC[AES256_GCM,data:LC4u8KaWqXSCSy65ZA==,iv:IO7kMPhSk0I1p8LPhqmBBAiJ74f8xmhrAJO8k+GoAlg=,tag:HKtYqoiDw2qY9X7UxL2BeQ==,type:str]
         - ENC[AES256_GCM,data:YO82F5ZZb7dJac2Dvg==,iv:fhWjK7ZUcw82Trc2TPU5lsTcXq123D2aR7MyNcLN0BY=,tag:PTH6ulEweWCoEAidNnO+ZQ==,type:str]
 sops:
-    lastmodified: "2026-12-17T08:00:00Z"
-    mac: ENC[AES256_GCM,data:sewlV0mqurszSvk+/5I/0CiyAkngGwzaGnDaWAGbLxS3qRzdlol4PfdFaA7a2lxqtzcWuCvmsu+Yae6jK1AElKp/zK9ZFoaOeA/t6UiC8xvGvbrPAXSPYiGmcnanfJUA0OJnB3X38TBJ7hRTtaWnsyPWq4cfVUeMIoSnsSjRo40=,iv:0bu+6okszXucJVOoTOh8pRw9xeRDqfFh8ab63bOsuJE=,tag:ebYpoAgSYZIX8w8Fi/uIjw==,type:str]
+    lastmodified: "2026-12-17T08:02:13Z"
+    mac: ENC[AES256_GCM,data:c1eB9K906ECLhB48xq6SJwYMzeap3jROWlfPl0Y65MurozyzARPao6FXzKwvK6t/5VZIDPAU6dnrGBDDsIbUDff5OjceuIiBpABctGRnxxXr7QvtLy+4rfMRR6H74L0oqBdplfXNdrfQ2h0ZVBtMQCpyz86e1GyV77X8lFYMs7o=,iv:XupZ9nZ1WcC6CPmqvxPY2HsWka4k74rvo8Qv3aj7J+M=,tag:wyP9ABEwhIGXEqraB7RCnw==,type:str]
     pgp:
         - created_at: "2026-05-14T21:49:26Z"
           enc: |-

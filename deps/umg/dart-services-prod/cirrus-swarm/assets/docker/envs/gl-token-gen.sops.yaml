@@ -1,0 +1,50 @@
+# The request for a GitLab fine-grained personal access token: read by gl-token-gen.sh, which sends it to
+# POST /user/personal_access_tokens (the token is for the user of the master PAT) or
+# POST /users/:id/personal_access_tokens (for another user; the master PAT must be an administrator's).
+# A {{NAME}} placeholder must be quoted: a bare {{NAME}} is not valid YAML. The script refuses a value that still
+# holds a {{...}} placeholder.
+gitlab_url: ENC[AES256_GCM,data:gABLOc72cwR0KjbkmJcMC08A,iv:QOm7/eSr3DRjOr8IcTjWa//+v2/IYY6H3VM7k4F31ic=,tag:8GIMpCclW3oiekPfsl43Mw==,type:str]
+# Name of the token, as shown in GitLab
+name: ENC[AES256_GCM,data:YYD5VOo5GrSIRHo9mdYg2M0=,iv:kNnG6kGKIFJeBcsGJ+8IBJdSSKSE0gbHdE7ESGGKT6k=,tag:MvVbOZoxsFjfI7bpnzh7MA==,type:str]
+# false: a new token each run, named <name>-<UTC time as yyyy-MM-dd-HH-mm-ss>.
+# true: a pair, <name>-a and <name>-b. Each run issues the one that is not active (a first) or, when both are,
+#   rotates the one that expires first (its old value stops working at once; it keeps its permissions and
+#   projects). gl-token-gen.sh -t a|b rotates that one instead; -d revokes one.
+enable_rotation: ENC[AES256_GCM,data:mPeixg==,iv:XexZDO3cO6muo/7WeL9OHIWEzsB6spCXmtubw3b0OZ0=,tag:+3+aGoonAVxCWuIT04D2sQ==,type:bool]
+# The expiry date is UTC today plus this many days. Required with enable_rotation: true (a rotated token without a
+# date expires in one week). Otherwise optional: left out, the instance's maximum lifetime (365 days by default).
+expires_in_days: ENC[AES256_GCM,data:rZDD,iv:pmjooMpYNFREFl5Vq2MSkHPvDvIKRBIt72H0hDl/9Vc=,tag:q8Y6qvCjRCql/S9/YlDeAA==,type:int]
+# Up to 255 characters
+description: ENC[AES256_GCM,data:wawvUc6Lx4IzZAB61xrzK3twRJQqxbd2Sq8gXwkV3wRkl4808iX5i/XOtgqjEASxB1y/UzrV7v9+MzxQPQwC5trp9ykgEKmuBKE0d9QXqOWQ3ZL4/G9Zaj73zRxgI+8w5l26gpGCZ8u6CMW8pez2iL4wP6BGwlH4CPMw/pA=,iv:qPrFtXqAxeh0C+ruDGiUKn/cjm5Jfp2I/zd+X9ttpec=,tag:9rn9eG3grIjLpVWlf9Rw+w==,type:str]
+# 1..n projects, each its full path (group/subgroup/project) or its numeric ID
+projects:
+    - ENC[AES256_GCM,data:TZQuSyawq0DHcQ1eg0DFQYfXIINBCeCD,iv:n1X4pV3I+KbGkreAAqe84wJJyNRoOXyMirs8JcDiJ64=,tag:6SHBjyKP761FpU2hXl8oig==,type:str]
+    - ENC[AES256_GCM,data:jc1we2mTYth0XksECWxdSKBjN+Uy3vN8pMl/,iv:UJNhPIAyS4zLXJV9Emy15gSnIVBRUyJ3SDuCxjJUHQA=,tag:xNz5FfOv0AIQkpyFX6ToTw==,type:str]
+# 1..n permissions, by their API name (granular_scopes[].permissions)
+permissions:
+    - ENC[AES256_GCM,data:ImRGWzH8ZL+7GoTD4UCd0NkkG7bhObyXI48ZMSUoSsHKHXOf2NdWfa/HxeAx50VKAwxu,iv:8WxEP0p02htzhPsI+gfhbKZzYjylfbPXnrYr57amzNI=,tag:L+drUb7Hb91AItSgpLdQyQ==,type:comment]
+    - ENC[AES256_GCM,data:2A6UB0QdPUi2+hOm9zeaAKNiLCF/eMdMQA==,iv:EXoEIcNBNciwJ1jW5E3BXplTh9Mzl93Czan+qecADvs=,tag:W7O6TMCvwXYmG38hBtS0CQ==,type:str]
+sops:
+    lastmodified: "2026-12-18T17:20:52Z"
+    mac: ENC[AES256_GCM,data:Yq1K3w7xzS5izCFZQDyoJ07rjk0tGaWve20Aop5xSo1gg50K+VWNVJyZNzGEQvFYEu5An6Qjy0NIH/cEGJ9uY7ic84fL2M56WJ7ZP1DP9Uw5HgYR08NMgPDcYhrwmDbrA+2BIximZoMVw6xGMWk8IGBnYfWcumtEtqV5RNIXDjg=,iv:ZCyf07qA8Fra75gZgCmwx4tmExze3TwvFtvIfZDhiJ4=,tag:kv6BL54v+USsIN7NSQ1HdA==,type:str]
+    pgp:
+        - created_at: "2026-12-16T16:19:26Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hQGMA4KMO5ZgOOZwAQwAnMZ1s1swhp8CxiBjl5s904RHVAS/J6QDy04jQtDvtzqE
+            PtzoahR3mdpy0QH+zc0fo6aUykMMT7m+wIkF/J4IRAJ0S3lLBcG7OWCO7gTSHQZ2
+            1h4BxHM1Hyrz60OregEcI8JDnlLnT0Chrm9qBOe6eOC04NVHTB+SFKpcp6paLaa8
+            Ci+gzmyerIGFeqfHuK9gP1aDpXEQHtumJB1mwN/43Kvy7OKecxQF/n38tqEtoRvs
+            4tSKA72/c3AjMTsXRjMwIsqQ1r9YsibLqt6pJmgWKe0PqQ1Sco1VhILihFok+WtI
+            oE0IMjyZKg7sQ+VxnhzTVacY7t356CornWLQlbDTzIDEMqAg1sMEsmsrvva5Rrtr
+            z0G0S3+24SlChyfFJR2rtYVVccj86KPEwDtphvoQaq0AfTY1I1DOiJ7uNXGmmj3R
+            V9BJbqC7POriuS6m96adHv2u01mhYpmXtui8eehutlfvJrExSp4D8Ea5kHKLNRWM
+            L5wVihgX2NkKMPRZfCeh0l4BO50miVPyAN0J6MFQpavkggKCmFnOXIATPzr/oOzG
+            5Y2/le9nAAW5+lBJ807lGahEl4Wp63uio2jk2Prfy9MZ+RhPkyeZxDZlBmgdcuPx
+            cVvwGwI0p5bBlIuxuYha
+            =FxmH
+            -----END PGP MESSAGE-----
+          fp: E751B57856FF4B3B7B4C7F5F3E041E30885ADDC3
+    encrypted_regex: ^.+$
+    version: 3.12.1

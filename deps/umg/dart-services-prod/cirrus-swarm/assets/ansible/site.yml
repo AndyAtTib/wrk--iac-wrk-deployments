@@ -1,0 +1,181 @@
+---
+# First playbook of the cirrus-swarm deployment: it installs the VM init files and does nothing else. It is the
+# first playbook of the c-cirrus-docker-vm sample, unchanged but for this header, so it can be replaced by a newer
+# sample as it is.
+#
+# Shipped to the VM as the `ansible_site` entry of vm_init_files in the layout file; run-ansible.sh (cloud-init)
+# downloads it to /opt/cirrus-ansible/site.yml and runs it in a one-off Ansible container. Every task runs on
+# the host through the community.docker.nsenter connection. It is uploaded as it is, not as a Terraform template.
+#
+# The list of files is the manifest (../manifest.tmpl.yml), which Terraform renders and uploads. One of the files
+# is the second playbook (stage2/site.yml), which run-ansible.sh runs after this one. See ../README.md.
+- name: Install the VM init files
+  hosts: all
+  gather_facts: false
+  vars_files:
+    - /ansible/vars/vm-init-files.yml
+  vars:
+    # Public-cloud blob endpoint of the init-files storage account.
+    vm_init_blob_base: "https://{{ vm_init_storage_account }}.blob.core.windows.net/{{ vm_init_storage_container }}"
+    # Blob REST with the bearer token, which needs only Storage Blob Data Reader on the account.
+    vm_init_blob_headers:
+      Authorization: "Bearer {{ imds_token.json.access_token }}"
+      x-ms-version: "2023-11-03"
+    # One file under two paths. The download task runs on the host, where the directory of
+    # run-ansible.sh is /opt/cirrus-ansible. include_vars reads on the controller, where the
+    # container has that directory mounted as /ansible.
+    vm_init_manifest_dest: /opt/cirrus-ansible/vars/manifest.yml
+    vm_init_manifest_file: /ansible/vars/manifest.yml
+  tasks:
+    # The VM's single user-assigned identity is what IMDS serves by default, so no client id is
+    # needed. Retried: IMDS can lag a few seconds after boot.
+    - name: Get a storage access token for the VM's managed identity from IMDS
+      # checkov:skip=CKV2_ANSIBLE_1:Review regularly - IMDS is HTTP only and never leaves the host
+      # Check: CKV2_ANSIBLE_1: "Ensure that HTTPS url is used with uri"
+      #   FAILED for resource: tasks.ansible.builtin.uri.Get a storage access token for the VM's managed identity from IMDS
+      #   Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/ansible-policies/ansible-networking-policies/ansible-2-1
+      # The skip must sit inside the task: checkov ignores it above the task or at the top of the file.
+      ansible.builtin.uri:
+        url: http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&resource=https%3A%2F%2Fstorage.azure.com%2F
+        headers:
+          Metadata: "true"
+        return_content: true
+      register: imds_token
+      retries: 10
+      delay: 15
+      until: imds_token.status == 200
+      no_log: true
+
+    # The first download, so it is the one that waits for the identity's role assignment, which
+    # can take minutes to propagate after a from-scratch apply. no_log keeps the Authorization
+    # header out of the output; the rescue reports what failed.
+    - name: Download the manifest as the VM's managed identity
+      block:
+        - name: Download the manifest
+          ansible.builtin.get_url:
+            url: "{{ vm_init_blob_base }}/{{ vm_init_manifest_blob | urlencode }}"
+            dest: "{{ vm_init_manifest_dest }}"
+            headers: "{{ vm_init_blob_headers }}"
+            force: true
+            owner: root
+            group: root
+            mode: "0600"
+            timeout: 60
+          register: vm_init_manifest_download
+          retries: 20
+          delay: 15
+          until: vm_init_manifest_download is succeeded
+          no_log: true
+      rescue:
+        - name: Report the failed manifest download
+          ansible.builtin.fail:
+            msg: >-
+              manifest download failed - {{ vm_init_manifest_blob }}:
+              {{ vm_init_manifest_download.msg | default('no message') }}
+              {{ vm_init_manifest_download.response | default('') }}
+
+    - name: Load the manifest
+      ansible.builtin.include_vars:
+        file: "{{ vm_init_manifest_file }}"
+
+    # The plan checks the template variables in the manifest, not its shape, so a malformed one
+    # is named here instead of failing in a later task.
+    - name: Check the manifest
+      ansible.builtin.assert:
+        that:
+          - vm_init_files is defined
+          - vm_init_files is mapping
+          - >-
+            vm_init_files | dict2items | map(attribute='value')
+            | selectattr('blob', 'defined') | selectattr('dest', 'defined')
+            | selectattr('mode', 'defined') | selectattr('mode', 'string')
+            | list | length == vm_init_files | length
+          - >-
+            vm_init_files | dict2items | map(attribute='value')
+            | selectattr('dir_mode', 'defined') | rejectattr('dir_mode', 'string')
+            | list | length == 0
+        fail_msg: >-
+          the manifest {{ vm_init_manifest_blob }} needs a vm_init_files map in which every entry
+          has blob, dest and mode, with mode and dir_mode as quoted strings
+        quiet: true
+
+    # One directory per file: the file's directory takes the file's owner and group (root unless
+    # the entry says otherwise) and the entry's dir_mode (0700 unless it says otherwise). The
+    # list starts empty, so a manifest that lists no file passes the tasks below.
+    - name: Start the list of destination directories
+      ansible.builtin.set_fact:
+        vm_init_dirs: []
+
+    - name: Work out the destination directories
+      ansible.builtin.set_fact:
+        vm_init_dirs: >-
+          {{ vm_init_dirs + [{
+            'path': item.value.dest | dirname,
+            'owner': item.value.owner | default('root') | string,
+            'group': item.value.group | default('root') | string,
+            'mode': item.value.dir_mode | default('0700')
+          }] }}
+      loop: "{{ vm_init_files | dict2items }}"
+      loop_control:
+        label: "{{ item.key }}"
+
+    # Two files in one directory that disagree on it would leave the directory as the last one
+    # set it, so that is refused.
+    - name: Check that files in one directory agree on its owner, group and mode
+      ansible.builtin.assert:
+        that:
+          - vm_init_dirs | unique | length == vm_init_dirs | map(attribute='path') | unique | length
+        fail_msg: >-
+          the manifest {{ vm_init_manifest_blob }} has entries that share a directory but differ
+          in owner, group or dir_mode
+        quiet: true
+
+    - name: Create the init files' destination directories
+      ansible.builtin.file:
+        path: "{{ item.path }}"
+        state: directory
+        owner: "{{ item.owner }}"
+        group: "{{ item.group }}"
+        mode: "{{ item.mode }}"
+      loop: "{{ vm_init_dirs | unique }}"
+      loop_control:
+        label: "{{ item.path }}"
+
+    # Retried like the manifest download; the rescue names what failed.
+    - name: Download the init files as the VM's managed identity
+      block:
+        - name: Download each init file
+          ansible.builtin.get_url:
+            url: "{{ vm_init_blob_base }}/{{ item.value.blob | urlencode }}"
+            dest: "{{ item.value.dest }}"
+            headers: "{{ vm_init_blob_headers }}"
+            force: true
+            owner: "{{ item.value.owner | default('root') }}"
+            group: "{{ item.value.group | default('root') }}"
+            mode: "{{ item.value.mode }}"
+            timeout: 60
+          loop: "{{ vm_init_files | dict2items }}"
+          register: vm_init_download
+          retries: 20
+          delay: 15
+          until: vm_init_download is succeeded
+          no_log: true
+      rescue:
+        - name: Report the failed downloads
+          ansible.builtin.fail:
+            msg: >-
+              init file download failed -
+              {% for r in vm_init_download.results | default([]) if r is failed %}
+              {{ r.item.key }} ({{ r.item.value.blob }}): {{ r.msg | default('no message') }}
+              {{ r.response | default('') }};
+              {% endfor %}
+
+    - name: Report the downloaded init files
+      ansible.builtin.debug:
+        msg: >-
+          {{ item.key }}: {{ item.value.blob }} -> {{ item.value.dest }}
+          ({{ item.value.owner | default('root') }}:{{ item.value.group | default('root') }}
+          {{ item.value.mode }})
+      loop: "{{ vm_init_files | dict2items }}"
+      loop_control:
+        label: "{{ item.key }}"
