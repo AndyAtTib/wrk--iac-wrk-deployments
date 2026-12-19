@@ -2,8 +2,8 @@ deployment_name: dss-pdns-switch-cirrus-pw
 notes: |
     Live private DNS zone used by dv, sg x c-cses (drtmvc), c-cirrus-docker-vm deps
 configs:
-    description: 1.7.0-alpha.61+Branch.develop.Sha.b4ec682a5bb4ff9f068647ef275706d84428b9fc
-    version: b4ec682a5bb4ff9f068647ef275706d84428b9fc
+    description: 1.7.0+Branch.master.Sha.db8aa45719b72e48485d2f03edd126266be1570a
+    version: db8aa45719b72e48485d2f03edd126266be1570a
 layers:
     "1":
         config: az/c-dns-private-zone
@@ -14,8 +14,8 @@ layers:
         apply_args:
             e: layer01
 sops:
-    lastmodified: "2026-12-08T08:57:45Z"
-    mac: ENC[AES256_GCM,data:tA7RM6TZ/1WZZ9Mc1DoqVAVVH846/TeWozY7JUTEI77pK0GggkE7lVCRYAiAjDU9QbIhvo5BYOlYJu1Wvcd/onMvAnJf2uQYvXqtove9Dcj3eU1LVEub87xYXsFDS8zK9sgTNS6nk/PLFmDhj3yV6d4Y3d+wB/pB6UPBaPbeMmI=,iv:vdRKmGk+07PJUkXaRAlLI7Ik1WTiNKioV6mdgBFnT3I=,tag:skyxyUEvMebgVHWarAZfRA==,type:str]
+    lastmodified: "2026-12-19T14:31:52Z"
+    mac: ENC[AES256_GCM,data:/b02VNgroBeU99onchkLdA6FEQsJGvc3ngjuRX1zCKdaCftyNzo0SyU5lPFz0vFDG7khWSLRzL2NkMFLVdf5llMQqXbNFfOLSzL4OqmmRTMUkCj+IE2o5AqK6acoERQTZs6/nj4YrGdhL2yyJX0lv91624RsRKK9Ttfbbrvq4Kc=,iv:Pbd7DBZEku+8FwUuqDS9FAEuD1NA3f8anrv+eTOPANI=,tag:YKCESeX2U1YVCj/gcAcx5A==,type:str]
     pgp:
         - created_at: "2026-05-14T22:07:54Z"
           enc: |-
