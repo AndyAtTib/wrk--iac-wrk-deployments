@@ -1,7 +1,7 @@
 deployment_name: dart-services-prod-dns-switch-cirrus-pw
 configs:
-    description: 1.7.0-alpha.61+Branch.develop.Sha.b4ec682a5bb4ff9f068647ef275706d84428b9fc
-    version: b4ec682a5bb4ff9f068647ef275706d84428b9fc
+    description: 1.7.0+Branch.master.Sha.db8aa45719b72e48485d2f03edd126266be1570a
+    version: db8aa45719b72e48485d2f03edd126266be1570a
 layers:
     "1":
         config: az/c-dns-zone
@@ -12,8 +12,8 @@ layers:
         apply_args:
             e: layer01
 sops:
-    lastmodified: "2026-12-07T23:47:38Z"
-    mac: ENC[AES256_GCM,data:WEe9PgXvlkL2/FOcW0GdbAUi+edifrJCxqfdZei5X8wcBETyp2zJySmDGIuVpjMaNom50BDCi0Mto3jmKSrbxHO35QoPJX4ofI9CFR/cNNRgIANKYCyJGdm7u6w6DqNRRhhR14VwhVpgAc49Sb5cgz9gfpj8ckk6DWPxy0ckq18=,iv:iTnYFkILIADon15POyRJaCnXA31DUdEDOvJt9lXMFc8=,tag:UsTVq4/moJ+Z4rJqc0lTcA==,type:str]
+    lastmodified: "2026-12-19T14:31:49Z"
+    mac: ENC[AES256_GCM,data:oTxWWBE78S0HPCRKrflt5u3fP4G1eKGA7DyKn+YhT3+PQ/kIwBhb5Iv3gnfhUMYFZjI4W5HeSsNmFp5zbCyJ20aCoQSO4/GSElkCoTnlEZcnhh4T3zClk/t4pOB42aBKjTIuQiWXJqBwFdQkEQ/PYt+BcLBakfSDHRYdMLlehhs=,iv:Hmh/1m7mXI/xQNjGpJa4zpDB6smS9qtevDyGHiV7K9c=,tag:ol1D4hdZ/If1nrplMq8DIA==,type:str]
     pgp:
         - created_at: "2026-05-14T22:08:03Z"
           enc: |-
