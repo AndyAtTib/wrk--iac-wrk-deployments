@@ -1,7 +1,7 @@
 deployment_name: dart-web-stage-tfstate
 configs:
-    description: 1.6.0+Branch.master.Sha.4969002ea8c179ae2da3a7b249611cbf819889fa
-    version: 4969002ea8c179ae2da3a7b249611cbf819889fa
+    description: 1.7.0+Branch.master.Sha.db8aa45719b72e48485d2f03edd126266be1570a
+    version: db8aa45719b72e48485d2f03edd126266be1570a
 layers:
     "1":
         config: az/c-tf-remote-state-acc
@@ -11,8 +11,8 @@ layers:
         apply_args:
             e: boot
 sops:
-    lastmodified: "2026-11-25T22:08:20Z"
-    mac: ENC[AES256_GCM,data:KteTlamv2HDk4UhR3eA1QdF5JbR1LlQh9DixTRPwPQKR4cJgNQlb49iBBcIAwyblYYAMiIVqqHZj4Z976U/jLa4H88pmQgbc0RGFjkAREc6cYbxOOf/EOIAkAp9wDKnGEiY314BtgvN9BRNLjiiAuGuod8Pg6Hz+O+wADhwUFaM=,iv:H6H/f4Uhu+f+GQ/AWlNxWELmWArwha8VkJhsC84cjU4=,tag:tZFBts19tYE2Euna9HV/fg==,type:str]
+    lastmodified: "2026-12-19T14:31:55Z"
+    mac: ENC[AES256_GCM,data:J6J+NEGDil+Y936dZ6esBY+KLSmrzAfOv3HKo2aZUXRCqbSOFxKd4zWduY0VkzTw2/eCcf37KuA/E5xs9RcP7xQaA5owJTSSZkCjesfjderKB9cpnEQ6shtsvkF/fuaJiQhTtqrHrVUwN+mT0txrvG7JF+jU/QFlWJ7+kkizLDY=,iv:kemsH9QjWkYdwQ3oD1aUrNWnPkYxuLAfeVe2nVvnjvk=,tag:JARLhMKlplb+F8mOhpCzNQ==,type:str]
     pgp:
         - created_at: "2026-05-14T23:04:54Z"
           enc: |-
