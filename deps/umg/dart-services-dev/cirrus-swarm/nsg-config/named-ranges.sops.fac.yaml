@@ -26,6 +26,10 @@ cirrus_admins:
       value: ENC[AES256_GCM,data:ALrzPr7rHYR4Pefkq24=,iv:pRXgUcjn60v89iSvoo4/ne/YhlQeg5I0KKrwyRbDczk=,tag:muscBB/Z8xuGaSC2A+mHzw==,type:str]
     - description: ENC[AES256_GCM,data:KEciAuabRZ3NraY/nVZV,iv:4YN/J1y8RmhtO2BzKVCih9EY8T4bfoDQ3WEAQ0vhFkI=,tag:HHKPw6Jzo6xWmkqWxYEwkw==,type:str]
       value: ENC[AES256_GCM,data:d4hRkozH7nQ2nqsFaA==,iv:qFBttuDFaPCFICCD32cHyMAl91Vk9v2EsaFt7E5grwM=,tag:Dk1yMph/KX8erAwLEuDxCg==,type:str]
+status_cp3:
+    - description: ENC[AES256_GCM,data:CrdNpDk4oFJ52mKakQ==,iv:Ii46PzXVJtwLjxJRbgGClQ8EYebGvcC9YkjDdE5lNB4=,tag:+3e2UZ1EFgGqiaZEaWIb+A==,type:str]
+      notes: ENC[AES256_GCM,data:ES6wHwDEBwYQ2m8y/hbSvg7mZKgvYE/6SAWw2d+31iH1XNEYvIr7L7UOirLxcG49xQ==,iv:YEmn8sJ7rqpASZWaHtSJfPlTUSOvezJNoVR2IJhIqSk=,tag:ONKX7izr6zrZhG80HLj/9Q==,type:str]
+      value: ENC[AES256_GCM,data:ADBgwoi04z1BxGgznw==,iv:c1Hq6oQc/WCefVQX96K6kKHX25665E9mnccfwc6bC6w=,tag:7Cuk8S0+DtJIqIzPX0ZMWQ==,type:str]
 imperva:
     - description: ENC[AES256_GCM,data:3wUKtkPk91EJ9YA=,iv:rdqb5Mek9fJwPLr4HCAVNPS5YRA4YhK26IOXJJmctvs=,tag:srp5TnxcXNcPujnJbwu7fw==,type:str]
       value: ENC[AES256_GCM,data:Mvo1iM9jqsiWXclekVBC,iv:kPanG2juDuW0jlP58mXufDI71cJnhgeEfJXPOPpwyfQ=,tag:BisuilrQYaMFh+uaJc5QRA==,type:str]
@@ -77,8 +81,8 @@ umg_scan:
     - description: ENC[AES256_GCM,data:Oio8PuhXOml0,iv:D+TQLQb+gzKSuHUL21TLGmGGBV4yLNOviMqJfIQH4Lo=,tag:Gu7G+Cm3HXJVrZXrcrp7sw==,type:str]
       value: ENC[AES256_GCM,data:GP54rjTa0uSfOTvIiRy0,iv:Lb0HT+9MlSCLijcmD8HQjHBmWgXuMfe0JFJC0L8iqIk=,tag:qQbU4E93GfWNalGMN9GNIQ==,type:str]
 sops:
-    lastmodified: "2026-12-15T09:07:03Z"
-    mac: ENC[AES256_GCM,data:piENM+/5XbUCXWjnb1YpixrkqIPP4CcJDFkIz4E5rUwCgATSOdB0rFwEQcp/LUIr8ZRFvmQMREnyyuRuQdk+Lh0TTKjdAixBbiwrfbEqjWlT15hJnPcVrm/yiG+HuIsCWniGjjizj92NVY7hxMIiPq/lZrqGVft5FEMu+zwyK+Y=,iv:D7h8/3fz78dn3OTlAHXtEMRwbze3jURkd6mheM+qWNM=,tag:WxrYN1zIfPlXziaI2Uhmbw==,type:str]
+    lastmodified: "2026-12-21T15:29:33Z"
+    mac: ENC[AES256_GCM,data:OT/5FNIgkGN0saQ7zJS/pBN/SPNS5DPKEoo2OPXfTevVWPibTsmlN8yZtkK8hY0IFhj/i/za+2/ZwhyQF7UdKTeo3hPE29F2hUqBwL+3HA4+Tc77/g057d8SwXqVdA6E/VRK6/4pH8cTmz81CvYAKl5nxIOkNMPtHXB4m+uxxDw=,iv:aQR32j/zXFydvOMmvU8HgE+yKGL8i8ONENNrBLSxnwg=,tag:t8OLlAkUi2nZcS7CMkf31A==,type:str]
     pgp:
         - created_at: "2026-05-14T22:51:16Z"
           enc: |-
